@@ -1,17 +1,30 @@
 import { createRoot } from 'react-dom/client'
-import Menu from './Menu.jsx'
+import Header from './Header.jsx'
+import Slider from './Slider.jsx'
 import './menu.css'
 
-document.querySelectorAll('[data-sommerce-menu-root]').forEach((element) => {
-  let items = []
+document.querySelectorAll('[data-sommerce-header-root]').forEach((element) => {
+  let data = {}
 
   try {
-    items = JSON.parse(element.dataset.menuItems || '[]')
+    data = JSON.parse(element.dataset.header || '{}')
   } catch {
-    // Keep an empty navigation instead of breaking the rest of the theme.
+    // Keep a minimal header instead of breaking the page.
+  }
+
+  createRoot(element).render(<Header data={data} />)
+})
+
+document.querySelectorAll('[data-sommerce-slider-root]').forEach((element) => {
+  let slides = []
+
+  try {
+    slides = JSON.parse(element.dataset.slides || '[]')
+  } catch {
+    // Keep an empty slider instead of breaking the rest of the theme.
   }
 
   createRoot(element).render(
-    <Menu items={items} label={element.dataset.menuLabel || 'Menu'} />,
+    <Slider slides={slides} label={element.dataset.sliderLabel || 'Homepage highlights'} />,
   )
 })

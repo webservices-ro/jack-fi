@@ -1,3 +1,71 @@
+------------------ VER 3.5.0 Dec 11, 2026 -----------
+
+Restored the legacy homepage proportions with a 170px widget rail and five-column product grid.
+Restored equal-height product cards, framed imagery, bottom-aligned actions, and responsive fallbacks.
+
+------------------ VER 3.4.2 Dec 11, 2026 -----------
+
+Removed the obsolete standalone navigation mount.
+Positioned the only navigation instance explicitly inside the React header below the logo.
+
+------------------ VER 3.4.1 Dec 11, 2026 -----------
+
+Anchored the React navigation below the logo inside the header so legacy CSS cannot move it into page content.
+
+------------------ VER 3.4.0 Dec 11, 2026 -----------
+
+Rebuilt the complete header as a React component.
+Restored search and WooCommerce cart summary within the React header.
+Added a standalone local header preview server.
+
+------------------ VER 3.3.6 Dec 11, 2026 -----------
+
+Preserved the homepage sidebar selected in the previous theme configuration.
+Uses Home Sidebar only when the page has no selected sidebar.
+
+------------------ VER 3.3.5 Dec 11, 2026 -----------
+
+Added homepage sidebar fallbacks for recent news and product categories.
+Added a dedicated Home Sidebar configurable from WordPress Widgets.
+
+------------------ VER 3.3.4 Dec 11, 2026 -----------
+
+Further reduced desktop navigation and dropdown item dimensions.
+
+------------------ VER 3.3.3 Dec 11, 2026 -----------
+
+Disabled the React homepage slider by default while retaining it for later use.
+
+------------------ VER 3.3.2 Dec 11, 2026 -----------
+
+Raised the desktop navigation into the bottom of the dark header below the logo.
+
+------------------ VER 3.3.1 Dec 11, 2026 -----------
+
+Reduced desktop navigation tab, text, padding, and dropdown dimensions.
+
+------------------ VER 3.3.0 Dec 11, 2026 -----------
+
+Replaced the LayerSlider shortcode with a bundled React carousel.
+Added Homepage Slides management with featured images, captions, ordering, and links.
+
+------------------ VER 3.2.4 Dec 11, 2026 -----------
+
+Moved the primary navigation directly below the dark header.
+
+------------------ VER 3.2.3 Dec 11, 2026 -----------
+
+Fixed desktop navigation placement when an older compiled stylesheet is cached.
+Changed React menu assets to cache-safe hashed filenames.
+
+------------------ VER 3.2.2 Dec 11, 2026 -----------
+
+Fixed the removed WC_Query::price_filter callback on current WooCommerce.
+
+------------------ VER 3.2.1 Dec 11, 2026 -----------
+Changed: Declared PHP 8.4 as the minimum supported PHP version
+Added: React multi-level navigation and restored home storefront layout
+
 ------------------ VER 3.2.0 Dec 11, 2026 -----------
 Added: PHP 8.4 compatibility
 Updated: WooCommerce product, shipping, related-product, and upsell API usage

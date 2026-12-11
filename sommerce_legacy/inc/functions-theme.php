@@ -125,6 +125,7 @@ function yiw_theme_setup() {
     add_image_size( 'thumb_testimonial'     , 147, 147, true );
 
     // sidebars registers
+	register_sidebar( yiw_sidebar_args( 'Home Sidebar', __( 'The widget column shown on the static homepage.', 'yiw' ) ) );
 	register_sidebar( yiw_sidebar_args( 'Blog Sidebar', __( 'The sidebar shown on page with Blog template or on Home Page set with posts', 'yiw' ) ) );
 	register_sidebar( yiw_sidebar_args( 'Shop Sidebar', __( 'The sidebar for all shop pages', 'yiw' ) ) );
 	register_sidebar( yiw_sidebar_args( 'Footer Main', __( 'The footer main section.', 'yiw' ), 'widget', 'h3' ) );

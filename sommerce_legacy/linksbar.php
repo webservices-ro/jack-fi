@@ -1,69 +1,44 @@
-				<?php  
+<?php
+/**
+ * Header utility navigation.
+ */
 
-					if ( ! yiw_get_option( 'show_linksbar' ) )
-						return;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-                     $current_user = wp_get_current_user();
+$account_url = function_exists( 'wc_get_page_permalink' )
+	? wc_get_page_permalink( 'myaccount' )
+	: wp_login_url();
 
+if ( empty( $account_url ) ) {
+	$account_url = wp_login_url();
+}
+?>
+<ul id="linksbar" class="group">
+	<li class="icon lock account-link">
+		<?php if ( is_user_logged_in() ) : ?>
+			<a href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Logout', 'yiw' ); ?></a>
+		<?php else : ?>
+			<a href="<?php echo esc_url( $account_url ); ?>"><?php esc_html_e( 'Login', 'yiw' ); ?> <span>/</span> <?php esc_html_e( 'Register', 'yiw' ); ?></a>
+		<?php endif; ?>
+	</li>
 
-
-                ?>
-				<ul id="linksbar" class="group">
-		            
-
-		            
-		            <?php if ( yiw_get_option( 'show_linksbar_login' ) ) : ?>
-
-		        	<li class="icon lock">
-
-                        <?php if ( $current_user->ID != 0 ) : ?>
-
-                            <a href="<?php echo wp_logout_url( yiw_curPageURL() ); ?>"><?php _e('Logout', 'yiw') ?></a> |
-
-                        <?php else : ?>
-
-                           <?php if (is_shop_installed()): ?>
-
-                           <?php
-
-                                if ( is_woocommerce_installed() ) {
-                                    $accountPage = get_permalink( get_option( 'woocommerce_myaccount_page_id' ) );
-                                }
-                                else if( is_jigoshop_installed() )  {
-                                    $accountPage = get_permalink( get_option( 'jigoshop_myaccount_page_id' ) );
-                                }
-
-                                $link_login='<a href="' . $accountPage . '">' . __('Login', 'yiw') . ' <span> / </span> ' . __('Register', 'yiw') . '</a> |';
-                                echo $link_login ;
-                            ?>
-
-                           <?php else: ?>
-
-                            <?php
-                                $link_login  = '<a href="' . wp_login_url() . '">' . __('Login', 'yiw') . '</a>';
-                                $link_login .= wp_register(' <span> / </span> ','', false);
-                                echo   $link_login;
-                            ?>
-
-                          <?php endif;?>
-
-                        <?php endif; ?>
-					</li>
-
-		        	<?php endif; ?>   
-		        	
-		        	<?php 
-						$args = array(
-							'container' => 'none', 
-							'fallback_cb' => 'wp_page_menu', 
-							'items_wrap' => '%3$s',
-							'after' => ' | ',
-	        				'depth' => 1, 
-							'theme_location' => 'linksbar',
-							'fallback_cb' => ''
-						);
-						
-						wp_nav_menu( $args );
-					?>
-		        
-		        </ul>
+	<?php if ( has_nav_menu( 'linksbar' ) ) : ?>
+		<?php
+		wp_nav_menu(
+			array(
+				'theme_location' => 'linksbar',
+				'container'      => false,
+				'items_wrap'     => '%3$s',
+				'depth'          => 1,
+				'fallback_cb'    => false,
+			)
+		);
+		?>
+	<?php else : ?>
+		<li><a href="<?php echo esc_url( home_url( '/showroom/' ) ); ?>"><?php esc_html_e( 'Showroom', 'yiw' ); ?></a></li>
+		<li class="icon pencil"><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'yiw' ); ?></a></li>
+		<li><a href="<?php echo esc_url( home_url( '/cum-cumpar/' ) ); ?>"><?php esc_html_e( 'Cum Cumpar', 'yiw' ); ?></a></li>
+	<?php endif; ?>
+</ul>

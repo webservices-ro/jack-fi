@@ -11,6 +11,291 @@
 // include all framework
 require_once dirname(__FILE__) . '/core/core.php';
 
+/**
+ * Register the React navigation bundle shipped with the theme.
+ */
+function sommerce_register_react_menu_assets() {
+	$manifest_path = get_template_directory() . '/react-menu/dist/.vite/manifest.json';
+
+	if ( ! is_readable( $manifest_path ) ) {
+		return false;
+	}
+
+	$manifest = json_decode( file_get_contents( $manifest_path ), true );
+	$entry = is_array( $manifest ) && isset( $manifest['theme-src/menu/main.jsx'] )
+		? $manifest['theme-src/menu/main.jsx']
+		: null;
+
+	if ( ! is_array( $entry ) || empty( $entry['file'] ) ) {
+		return false;
+	}
+
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+	$base_url = get_template_directory_uri() . '/react-menu/dist/';
+
+	wp_enqueue_script( 'sommerce-react-menu', $base_url . $entry['file'], array(), $version, true );
+	wp_script_add_data( 'sommerce-react-menu', 'type', 'module' );
+
+	foreach ( isset( $entry['css'] ) ? $entry['css'] : array() as $index => $css_file ) {
+		$style_handle = 'sommerce-react-menu-' . $index;
+		wp_enqueue_style( $style_handle, $base_url . $css_file, array(), $version );
+
+	}
+
+	return true;
+}
+add_action( 'wp_enqueue_scripts', 'sommerce_register_react_menu_assets', 20 );
+
+/**
+ * Preserve the original storefront composition on the static front page.
+ */
+function sommerce_front_page_layout( $layout ) {
+	if ( is_front_page() && 'page' === get_option( 'show_on_front' ) ) {
+		return 'sidebar-left';
+	}
+
+	return $layout;
+}
+add_filter( 'yiw_layout_page', 'sommerce_front_page_layout', 100 );
+
+function sommerce_front_page_body_class( $classes ) {
+	if ( is_front_page() && 'page' === get_option( 'show_on_front' ) ) {
+		$classes[] = 'sommerce-storefront';
+	}
+
+	return $classes;
+}
+add_filter( 'body_class', 'sommerce_front_page_body_class' );
+
+/**
+ * Slides managed in WordPress without the LayerSlider plugin.
+ */
+function sommerce_register_slide_post_type() {
+	register_post_type(
+		'sommerce_slide',
+		array(
+			'labels' => array(
+				'name'          => __( 'Homepage Slides', 'yiw' ),
+				'singular_name' => __( 'Homepage Slide', 'yiw' ),
+				'add_new_item'  => __( 'Add Homepage Slide', 'yiw' ),
+				'edit_item'     => __( 'Edit Homepage Slide', 'yiw' ),
+			),
+			'public'       => false,
+			'show_ui'      => true,
+			'show_in_menu' => true,
+			'menu_icon'    => 'dashicons-images-alt2',
+			'supports'     => array( 'title', 'editor', 'thumbnail', 'page-attributes' ),
+		)
+	);
+}
+add_action( 'init', 'sommerce_register_slide_post_type' );
+
+function sommerce_slide_link_meta_box() {
+	add_meta_box( 'sommerce-slide-link', __( 'Slide link', 'yiw' ), 'sommerce_render_slide_link_meta_box', 'sommerce_slide', 'side' );
+}
+add_action( 'add_meta_boxes', 'sommerce_slide_link_meta_box' );
+
+function sommerce_render_slide_link_meta_box( $post ) {
+	wp_nonce_field( 'sommerce_save_slide_link', 'sommerce_slide_link_nonce' );
+	printf(
+		'<label for="sommerce-slide-url">%1$s</label><input class="widefat" id="sommerce-slide-url" name="sommerce_slide_url" type="url" value="%2$s" placeholder="https://">',
+		esc_html__( 'Optional destination URL', 'yiw' ),
+		esc_attr( get_post_meta( $post->ID, '_sommerce_slide_url', true ) )
+	);
+}
+
+function sommerce_save_slide_link( $post_id ) {
+	if ( ! isset( $_POST['sommerce_slide_link_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['sommerce_slide_link_nonce'] ) ), 'sommerce_save_slide_link' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$url = isset( $_POST['sommerce_slide_url'] ) ? esc_url_raw( wp_unslash( $_POST['sommerce_slide_url'] ) ) : '';
+	if ( '' === $url ) {
+		delete_post_meta( $post_id, '_sommerce_slide_url' );
+	} else {
+		update_post_meta( $post_id, '_sommerce_slide_url', $url );
+	}
+}
+add_action( 'save_post_sommerce_slide', 'sommerce_save_slide_link' );
+
+/**
+ * Return published React slides, with bundled images as first-install fallback.
+ */
+function sommerce_get_react_slides() {
+	$slides = array();
+	$posts = get_posts(
+		array(
+			'post_type'      => 'sommerce_slide',
+			'post_status'    => 'publish',
+			'posts_per_page' => 20,
+			'orderby'        => array( 'menu_order' => 'ASC', 'date' => 'DESC' ),
+		)
+	);
+
+	foreach ( $posts as $slide ) {
+		$image = get_the_post_thumbnail_url( $slide->ID, 'full' );
+		if ( ! $image ) {
+			continue;
+		}
+		$thumbnail_id = get_post_thumbnail_id( $slide->ID );
+		$slides[] = array(
+			'id'          => (int) $slide->ID,
+			'image'       => esc_url_raw( $image ),
+			'alt'         => wp_strip_all_tags( get_post_meta( $thumbnail_id, '_wp_attachment_image_alt', true ) ),
+			'title'       => wp_strip_all_tags( get_the_title( $slide ) ),
+			'description' => wp_strip_all_tags( strip_shortcodes( $slide->post_content ) ),
+			'url'         => esc_url_raw( get_post_meta( $slide->ID, '_sommerce_slide_url', true ) ),
+		);
+	}
+
+	if ( empty( $slides ) ) {
+		for ( $index = 1; $index <= 5; $index++ ) {
+			$filename = sprintf( '%03d.jpg', $index );
+			$slides[] = array(
+				'id'          => 'fallback-' . $index,
+				'image'       => get_template_directory_uri() . '/images/nivo-slider/' . $filename,
+				'alt'         => '',
+				'title'       => '',
+				'description' => '',
+				'url'         => '',
+			);
+		}
+	}
+
+	return apply_filters( 'sommerce_react_slider_slides', $slides );
+}
+
+function sommerce_render_react_slider() {
+	printf(
+		'<div class="sommerce-slider-root" data-sommerce-slider-root data-slider-label="%1$s" data-slides="%2$s"></div>',
+		esc_attr__( 'Homepage highlights', 'yiw' ),
+		esc_attr( wp_json_encode( sommerce_get_react_slides() ) )
+	);
+}
+
+/**
+ * Convert flat WordPress menu items into a tree for the React component.
+ */
+function sommerce_build_menu_tree( $items, $parent_id = 0 ) {
+	$tree = array();
+
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_item_parent !== (int) $parent_id ) {
+			continue;
+		}
+
+		$classes = isset( $item->classes ) && is_array( $item->classes ) ? $item->classes : array();
+		$tree[] = array(
+			'id'       => (int) $item->ID,
+			'label'    => wp_strip_all_tags( $item->title ),
+			'url'      => esc_url_raw( $item->url ),
+			'current'  => in_array( 'current-menu-item', $classes, true ) || in_array( 'current_page_item', $classes, true ),
+			'children' => sommerce_build_menu_tree( $items, $item->ID ),
+		);
+	}
+
+	return $tree;
+}
+
+/**
+ * Return the assigned Navigation menu, falling back to published pages.
+ */
+function sommerce_get_react_menu_items() {
+	$locations = get_nav_menu_locations();
+	$items = array();
+
+	if ( ! empty( $locations['nav'] ) ) {
+		$items = wp_get_nav_menu_items( $locations['nav'] );
+		$items = is_array( $items ) ? $items : array();
+
+		if ( function_exists( '_wp_menu_item_classes_by_context' ) ) {
+			_wp_menu_item_classes_by_context( $items );
+		}
+	} else {
+		foreach ( get_pages( array( 'sort_column' => 'menu_order,post_title' ) ) as $page ) {
+			$item = new stdClass();
+			$item->ID = $page->ID;
+			$item->menu_item_parent = $page->post_parent;
+			$item->title = $page->post_title;
+			$item->url = get_permalink( $page );
+			$item->classes = is_page( $page->ID ) ? array( 'current_page_item' ) : array();
+			$items[] = $item;
+		}
+	}
+
+	return sommerce_build_menu_tree( $items );
+}
+
+/**
+ * Build the data consumed by the complete React header.
+ */
+function sommerce_get_react_header_data() {
+	$account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
+	$utility_items = array(
+		array(
+			'label' => is_user_logged_in() ? __( 'Logout', 'yiw' ) : __( 'Login / Register', 'yiw' ),
+			'url'   => is_user_logged_in() ? wp_logout_url( home_url( '/' ) ) : ( $account_url ? $account_url : wp_login_url() ),
+			'icon'  => 'lock',
+		),
+	);
+
+	$locations = get_nav_menu_locations();
+	if ( ! empty( $locations['linksbar'] ) ) {
+		$links = wp_get_nav_menu_items( $locations['linksbar'] );
+		foreach ( is_array( $links ) ? $links : array() as $link ) {
+			$utility_items[] = array(
+				'label' => wp_strip_all_tags( $link->title ),
+				'url'   => esc_url_raw( $link->url ),
+				'icon'  => false !== stripos( $link->title, 'contact' ) ? 'contact' : '',
+			);
+		}
+	} else {
+		$utility_items[] = array( 'label' => __( 'Showroom', 'yiw' ), 'url' => home_url( '/showroom/' ), 'icon' => '' );
+		$utility_items[] = array( 'label' => __( 'Contact', 'yiw' ), 'url' => home_url( '/contact/' ), 'icon' => 'contact' );
+		$utility_items[] = array( 'label' => __( 'Cum Cumpar', 'yiw' ), 'url' => home_url( '/cum-cumpar/' ), 'icon' => '' );
+	}
+
+	$logo_url = '';
+	if ( yiw_get_option( 'show_image_logo' ) ) {
+		ob_start();
+		yiw_logo();
+		$logo_url = trim( ob_get_clean() );
+	}
+
+	$cart = null;
+	if ( function_exists( 'WC' ) && WC()->cart ) {
+		$cart = array(
+			'count' => (int) WC()->cart->get_cart_contents_count(),
+			'total' => wp_strip_all_tags( WC()->cart->get_cart_total() ),
+			'url'   => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' ),
+		);
+	}
+
+	return array(
+		'siteName'     => get_bloginfo( 'name' ),
+		'description'  => yiw_get_option( 'show_description_logo' ) ? get_bloginfo( 'description' ) : '',
+		'homeUrl'      => home_url( '/' ),
+		'logoUrl'      => esc_url_raw( $logo_url ),
+		'utilityItems' => $utility_items,
+		'searchAction' => home_url( '/' ),
+		'cart'         => $cart,
+		'menuItems'    => sommerce_get_react_menu_items(),
+	);
+}
+
+function sommerce_render_react_header() {
+	printf(
+		'<div data-sommerce-header-root data-header="%s"></div>',
+		esc_attr( wp_json_encode( sommerce_get_react_header_data() ) )
+	);
+}
+
 /*-----------------------------------------------------------------------------------*/
 /* End Theme Load Functions - You can add custom functions below */
 /*-----------------------------------------------------------------------------------*/         

@@ -7,7 +7,7 @@ function MenuItems({ items, closeMenu, depth = 0 }) {
     <ul className="sommerce-menu__list" data-depth={depth}>
       {items.map((item) => (
         <li
-          className={`sommerce-menu__item${item.current ? ' is-current' : ''}`}
+          className={`sommerce-menu__item${item.current ? ' is-current' : ''}${item.children?.length ? ' has-children' : ''}`}
           key={item.id}
         >
           <a
@@ -16,7 +16,10 @@ function MenuItems({ items, closeMenu, depth = 0 }) {
             href={item.url}
             onClick={closeMenu}
           >
-            {item.label}
+            <span>{item.label}</span>
+            {item.children?.length ? (
+              <span aria-hidden="true" className="sommerce-menu__arrow" />
+            ) : null}
           </a>
           <MenuItems items={item.children} closeMenu={closeMenu} depth={depth + 1} />
         </li>
@@ -57,7 +60,7 @@ export default function Menu({ items, label = 'Menu' }) {
         <span>{label}</span>
       </button>
 
-      <div className="sommerce-menu__panel" hidden={!open} id={panelId}>
+      <div className="sommerce-menu__panel" id={panelId}>
         <MenuItems items={items} closeMenu={() => setOpen(false)} />
       </div>
     </nav>

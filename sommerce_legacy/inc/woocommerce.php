@@ -54,10 +54,12 @@ else {
     $woo_shop_folder = 'global';
 
 
-    // price filter
-    if ( ! is_active_widget( false, false, 'woocommerce_price_filter', true ) ) {
-        add_filter( 'loop_shop_post_in', array( WC()->query, 'price_filter' ) );
-    }
+    /*
+     * WooCommerce 3.6+ applies its price filter through the product lookup
+     * table and its own query hooks. WC_Query::price_filter() was removed,
+     * so registering it here causes an invalid-callback fatal error on current
+     * WooCommerce versions.
+     */
 }
 
 

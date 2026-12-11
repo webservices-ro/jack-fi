@@ -69,6 +69,23 @@ WordPress, upload `sommerce.zip` under **Appearance → Themes → Add New → U
 Theme**. If the site currently uses the included child theme, upload and
 activate `sommerce-child.zip` after installing the parent.
 
+### React navigation
+
+The parent theme mounts a bundled React navigation in its header. WordPress
+remains the source of truth: manage the items under **Appearance → Menus** and
+assign the menu to the **Navigation** location. If that location has no assigned
+menu, the component falls back to published pages. The component source lives
+in `theme-src/menu`; `npm run build:theme-menu` writes the production bundle
+into the theme before packaging.
+
+### React homepage slider
+
+The legacy LayerSlider shortcode has been replaced by the carousel bundled
+with the theme. Manage it under **Homepage Slides** in WordPress: set a title,
+optional description, featured image, optional slide link, and order. When no
+slides are published, the carousel uses the five sample images included with
+the theme.
+
 To publish both ZIP files as GitHub release assets, commit all current work and
 run:
 

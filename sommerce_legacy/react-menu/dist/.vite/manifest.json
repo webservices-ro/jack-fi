@@ -1,0 +1,11 @@
+{
+  "theme-src/menu/main.jsx": {
+    "file": "assets/menu-2XxlFk9L.js",
+    "name": "main",
+    "src": "theme-src/menu/main.jsx",
+    "isEntry": true,
+    "css": [
+      "assets/menu-BP_8khto.css"
+    ]
+  }
+}

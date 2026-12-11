@@ -319,146 +319,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 			    <div id="header" class="group">
 
-
-
-					<!-- .inner -->
-
-					<div class="inner group">
-
-
-
-				        <!-- START LOGO -->
-
-				        <div id="logo" class="group">
-
-
-
-				            <a href="<?php echo home_url() ?>" title="<?php bloginfo('name') ?>">
-
-				                <?php if ( yiw_get_option( 'show_image_logo' ) ) : ?>
-
-				                <img src="<?php yiw_logo() ?>" alt="Logo <?php bloginfo('name') ?>" />
-
-				                <?php else : ?>
-
-				                <span class="logo-title"><?php bloginfo( 'name' ) ?></span>
-
-				                <?php endif; ?>
-
-				            </a>
-
-
-
-							<?php if ( yiw_get_option( 'show_description_logo' ) ) : ?>
-
-							<p class="logo-description"><?php bloginfo( 'description' ) ?></p>
-
-                            <?php endif; ?>
-
-
-
-				        </div>
-
-				        <!-- END LOGO -->
-
-
-
-				        <!-- START LINKSBAR -->
-
-				        <?php get_template_part( 'linksbar' ); ?>
-
-				        <!-- END LINKSBAR -->
-
-
-
-				        <div class="clear"></div>
-
-
-
-				        <!-- START NAV -->
-
-				        <div id="nav_uber" class="group <?php echo yiw_get_option( 'nav_type' ) ?>">
-
-				            <?php
-
-								$nav_args = array(
-
-				                    'theme_location' => 'nav',
-
-				                    'container' => 'none',
-
-				                    'menu_class' => 'level-1',
-
-				                    'depth' => apply_filters( 'yiw_main_menu_depth', 3),
-
-				                    //'fallback_fb' => false,
-
-				                    //'walker' => new description_walker()
-
-				                );
-
-
-
-				                wp_nav_menu( $nav_args );
-
-				            ?>
-
-				        </div>
-
-				        <!-- END NAV -->
-
-
-
-                        <?php
-
-                        /**
-
-                         * After Main nav
-
-                         *
-
-                         * @since sommerce 2.9.2
-
-                         */
-
-                        do_action( 'yiw_after_main_nav' ) ?>
-
-
-
-						<?php if( yiw_get_option( 'show_searchform' ) ) : ?>
-
-						<!-- START SEARCH FORM -->
-
-						<?php
-
-							$submit_label = static function () { return '&gt;'; };
-
-							$label_text = __( 'search', 'yiw' );
-							$label = static function () use ( $label_text ) { return $label_text; };
-
-							add_filter( 'yiw_searchform_submitlabel', $submit_label );
-
-							add_filter( 'yiw_searchform_label', $label );
-
-							get_search_form();
-
-							remove_filter( 'yiw_searchform_submitlabel', $submit_label );
-
-							remove_filter( 'yiw_searchform_label', $label );
-
-						?>
-
-						<!-- END SEARCH FORM -->
-
-						<?php endif; ?>
-
-
-
-					</div>
-
-					<!-- end .inner -->
-
-
+					<?php sommerce_render_react_header(); ?>
 
 			    </div>
 
@@ -466,7 +327,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-				<div id="layerslider"><?php if ( is_page( 'home' )) echo do_shortcode('[layerslider id="1"]'); ?>	        </div>
+				<?php if ( apply_filters( 'sommerce_enable_react_slider', false ) && ( is_front_page() || is_page( 'home' ) ) ) : ?>
+
+					<?php sommerce_render_react_slider(); ?>
+
+				<?php endif; ?>
 
 
 
