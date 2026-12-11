@@ -1,3 +1,9 @@
+------------------ VER 3.5.1 Dec 11, 2026 -----------
+
+Contained the React navigation inside the desktop header and anchored it below the logo.
+Prevented legacy product widths from overflowing the five-column homepage grid.
+Made product card actions compact, equal-width, and aligned in a single row.
+
 ------------------ VER 3.5.0 Dec 11, 2026 -----------
 
 Restored the legacy homepage proportions with a 170px widget rail and five-column product grid.
