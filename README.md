@@ -51,3 +51,32 @@ The generated manifest URL is stable:
 Make the source repository a GitHub template repository from its repository
 Settings page (**General → Template repository**) before distributing it.
 # wordpress-react-module-template
+
+## Sommerce theme
+
+The legacy Sommerce parent theme lives in `sommerce_legacy`. It has been
+updated to avoid PHP constructs removed in PHP 8 and is syntax-checked against
+PHP 8.4 in GitHub Actions.
+
+Build WordPress-installable ZIP files with:
+
+```sh
+npm run package:theme
+```
+
+This creates `release/sommerce.zip` and `release/sommerce-child.zip`. In
+WordPress, upload `sommerce.zip` under **Appearance → Themes → Add New → Upload
+Theme**. If the site currently uses the included child theme, upload and
+activate `sommerce-child.zip` after installing the parent.
+
+To publish both ZIP files as GitHub release assets, commit all current work and
+run:
+
+```sh
+npm run deploy:theme
+```
+
+The command selects the next version, updates `sommerce_legacy/style.css`,
+commits it, and pushes a matching `theme-v…` tag. GitHub Actions validates the
+theme with PHP 8.4 and publishes both ZIP files. Theme tags are intentionally
+separate from the plugin's `v…` release tags.
