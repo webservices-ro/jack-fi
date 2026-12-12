@@ -182,6 +182,24 @@ function sommerce_render_react_slider() {
 /**
  * Convert flat WordPress menu items into a tree for the React component.
  */
+function sommerce_get_menu_item_image_url( $item ) {
+	$attachment_id = 0;
+
+	if ( ! empty( $item->object_id ) && ! empty( $item->type ) ) {
+		if ( 'taxonomy' === $item->type ) {
+			$attachment_id = (int) get_term_meta( (int) $item->object_id, 'thumbnail_id', true );
+		} elseif ( 'post_type' === $item->type ) {
+			$attachment_id = (int) get_post_thumbnail_id( (int) $item->object_id );
+		}
+	}
+
+	if ( ! $attachment_id ) {
+		$attachment_id = (int) get_post_meta( (int) $item->ID, '_thumbnail_id', true );
+	}
+
+	return $attachment_id ? wp_get_attachment_image_url( $attachment_id, 'medium' ) : '';
+}
+
 function sommerce_build_menu_tree( $items, $parent_id = 0 ) {
 	$tree = array();
 
@@ -195,6 +213,7 @@ function sommerce_build_menu_tree( $items, $parent_id = 0 ) {
 			'id'       => (int) $item->ID,
 			'label'    => wp_strip_all_tags( $item->title ),
 			'url'      => esc_url_raw( $item->url ),
+			'image'    => esc_url_raw( sommerce_get_menu_item_image_url( $item ) ),
 			'current'  => in_array( 'current-menu-item', $classes, true ) || in_array( 'current_page_item', $classes, true ),
 			'children' => sommerce_build_menu_tree( $items, $item->ID ),
 		);

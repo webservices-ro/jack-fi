@@ -1,13 +1,20 @@
 import { useEffect, useId, useState } from 'react'
 
-function MenuItems({ items, closeMenu, depth = 0 }) {
+function isProducersLabel(label = '') {
+  return label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes('producator')
+}
+
+function MenuItems({ items, closeMenu, depth = 0, producersMenu = false }) {
   if (!items?.length) return null
 
   return (
     <ul className="sommerce-menu__list" data-depth={depth}>
-      {items.map((item) => (
+      {items.map((item) => {
+        const itemIsProducersMenu = depth === 0 && isProducersLabel(item.label)
+
+        return (
         <li
-          className={`sommerce-menu__item${item.current ? ' is-current' : ''}${item.children?.length ? ' has-children' : ''}`}
+          className={`sommerce-menu__item${item.current ? ' is-current' : ''}${item.children?.length ? ' has-children' : ''}${itemIsProducersMenu ? ' is-producers-menu' : ''}`}
           key={item.id}
         >
           <a
@@ -16,14 +23,23 @@ function MenuItems({ items, closeMenu, depth = 0 }) {
             href={item.url}
             onClick={closeMenu}
           >
+            {producersMenu && item.image ? (
+              <img alt="" className="sommerce-menu__brand-logo" loading="lazy" src={item.image} />
+            ) : null}
             <span>{item.label}</span>
             {item.children?.length ? (
               <span aria-hidden="true" className="sommerce-menu__arrow" />
             ) : null}
           </a>
-          <MenuItems items={item.children} closeMenu={closeMenu} depth={depth + 1} />
+          <MenuItems
+            items={item.children}
+            closeMenu={closeMenu}
+            depth={depth + 1}
+            producersMenu={producersMenu || itemIsProducersMenu}
+          />
         </li>
-      ))}
+        )
+      })}
     </ul>
   )
 }

@@ -2,12 +2,12 @@
 .sommerce-navigation-row { background: transparent; position: relative; z-index: 100000000; }
 .sommerce-menu-root { position: relative; z-index: 100000000; }
 #header {
-  box-sizing: border-box; height: 320px !important; min-height: 320px !important;
+  box-sizing: border-box; height: 270px !important; min-height: 270px !important;
   overflow: visible; position: relative !important;
 }
-#header > [data-sommerce-header-root] { display: block; height: 320px; min-height: 320px; width: 100%; }
-.sommerce-header { height: 320px; min-height: 320px; position: relative; width: 100%; }
-.sommerce-header__inner { height: 320px; margin: 0 auto; max-width: 1176px; min-height: 320px; position: relative; }
+#header > [data-sommerce-header-root] { display: block; height: 270px; min-height: 270px; width: 100%; }
+.sommerce-header { height: 270px; min-height: 270px; position: relative; width: 100%; }
+.sommerce-header__inner { height: 270px; margin: 0 auto; max-width: 1176px; min-height: 270px; position: relative; }
 .sommerce-header__logo { color: #fff; display: block; left: 0; position: absolute; text-decoration: none; top: 20px; }
 .sommerce-header__logo img { display: block; height: auto; max-height: 145px; max-width: 380px; }
 .sommerce-header__logo small { display: block; margin-top: 5px; }
@@ -43,7 +43,7 @@
 #linksbar li:last-child { margin-right: 0; }
 
 @media (min-width: 981px) {
-  #header .inner { min-height: 320px; }
+  #header .inner { min-height: 270px; }
   #header #searchform { bottom: clamp(70px, 6.4vw, 102px); }
   .sommerce-navigation-row { margin-top: -46px; }
 }
@@ -93,6 +93,19 @@
   border-bottom: 4px solid transparent; border-left: 5px solid #aaa; border-right: 0; border-top: 4px solid transparent;
 }
 .sommerce-menu__list[data-depth]:not([data-depth='0']) .sommerce-menu__item > .sommerce-menu__list { left: 100%; top: -1px; }
+.sommerce-menu__brand-logo { display: block; height: 54px; object-fit: contain; width: 150px; }
+
+@media (min-width: 981px) {
+  .sommerce-menu__item.is-producers-menu > .sommerce-menu__list {
+    gap: 12px; grid-template-columns: repeat(4, minmax(150px, 1fr)); min-width: 700px; padding: 18px;
+  }
+  .sommerce-menu__item.is-producers-menu:hover > .sommerce-menu__list,
+  .sommerce-menu__item.is-producers-menu:focus-within > .sommerce-menu__list { display: grid; }
+  .sommerce-menu__item.is-producers-menu > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__link {
+    align-items: center; flex-direction: column; gap: 8px; justify-content: center; min-height: 88px; padding: 8px;
+    text-align: center; white-space: normal;
+  }
+}
 
 @media (max-width: 980px) {
   #header, #header > [data-sommerce-header-root] { height: 210px !important; min-height: 210px !important; }
@@ -126,6 +139,7 @@
     font-size: 15px; padding: 10px 16px;
   }
   .sommerce-menu__arrow { display: none; }
+  .sommerce-menu__brand-logo { height: 38px; width: 110px; }
 }
 @media (max-width: 600px) {
   #header, #header > [data-sommerce-header-root] { height: 260px !important; min-height: 260px !important; }
@@ -208,7 +222,7 @@ body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.colu
 .sommerce-storefront #content ul.products li.product,
 body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.columns-5 > li.product {
   box-sizing: border-box; display: flex !important; flex-direction: column; float: none !important;
-  margin: 0 !important; max-width: none !important; min-height: 350px; min-width: 0 !important;
+  margin: 0 !important; max-width: none !important; min-height: 320px; min-width: 0 !important;
   padding: 7px 7px 58px !important; position: relative; width: 100% !important;
 }
 .sommerce-storefront #content ul.products li.product .thumbnail { padding: 0; }
