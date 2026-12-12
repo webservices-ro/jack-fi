@@ -239,10 +239,14 @@ body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.colu
     width: 100%;
   }
   .sommerce-storefront .layout-sidebar-left #sidebar { margin-bottom: 30px; }
-  .sommerce-storefront #content ul.products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sommerce-storefront #content ul.products,
+  body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.columns-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }
 @media (max-width: 600px) {
-  .sommerce-storefront #content ul.products {
+  .sommerce-storefront #content ul.products,
+  body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.columns-5 {
     display: flex !important;
     flex-direction: column;
   }
