@@ -159,11 +159,13 @@
   }
   .sommerce-header__logo {
     align-items: center; box-sizing: border-box; display: flex; justify-content: center; left: 12px;
-    max-width: calc(100% - 24px); min-width: 0; right: 12px; top: 12px; width: auto;
+    height: 92px; max-width: calc(100% - 24px); min-width: 0; overflow: hidden; right: 12px;
+    top: 12px; width: auto;
   }
   .sommerce-header__logo img {
-    display: block; height: 92px; max-height: 92px; max-width: 100% !important; min-width: 0;
-    object-fit: contain; object-position: center; width: 100% !important;
+    box-sizing: border-box; display: block; height: 100% !important; margin: 0 auto; max-height: 92px !important;
+    max-width: 100% !important; min-width: 0 !important; object-fit: contain; object-position: center;
+    position: static; transform: none; width: 100% !important;
   }
   #header .sommerce-header__menu {
     bottom: auto !important; left: 12px !important; right: auto; top: 168px !important;
