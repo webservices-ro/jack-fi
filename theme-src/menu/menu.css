@@ -150,14 +150,21 @@
   .sommerce-menu__producer-grid .sommerce-menu__link span { display: none; }
 }
 @media (max-width: 600px) {
-  #header, #header > [data-sommerce-header-root] { height: 270px !important; min-height: 270px !important; }
-  .sommerce-header { min-height: 270px; }
-  .sommerce-header__inner { height: 270px; }
+  #header, #header > [data-sommerce-header-root] { height: 224px !important; min-height: 224px !important; }
+  .sommerce-header { min-height: 224px; }
+  .sommerce-header__inner { height: 224px; }
+  .sommerce-header__logo {
+    align-items: center; display: flex; justify-content: center; left: 12px; right: 12px; top: 12px; width: auto;
+  }
+  .sommerce-header__logo img {
+    height: 92px; max-height: none; max-width: none; object-fit: contain; width: 100%;
+  }
   #header .sommerce-header__menu {
-    bottom: auto !important; left: 12px !important; right: 12px; top: 112px !important;
+    bottom: auto !important; left: 12px !important; right: auto; top: 168px !important;
+    width: calc(50% - 18px);
   }
   .sommerce-header__search {
-    bottom: auto; box-sizing: border-box; height: 44px; left: 12px; right: 12px; top: 164px; width: auto;
+    bottom: auto; box-sizing: border-box; height: 44px; left: 12px; right: 12px; top: 116px; width: auto;
   }
   .sommerce-header__search input {
     box-sizing: border-box; font-size: 16px; height: 44px; line-height: 1.2; width: 100%;
@@ -165,10 +172,16 @@
   .sommerce-header__search button {
     align-items: center; align-self: stretch; display: flex; flex: 0 0 52px; justify-content: center; padding: 0;
   }
-  .sommerce-header__cart { bottom: auto; left: 12px; min-height: 42px; right: auto; top: 216px; }
-  .sommerce-menu-root, .sommerce-menu__toggle, .sommerce-menu__panel { width: 100%; }
+  .sommerce-header__cart {
+    bottom: auto; box-sizing: border-box; font-size: 13px; gap: 5px; justify-content: center; left: auto;
+    min-height: 44px; overflow: hidden; padding: 5px 8px; right: 12px; top: 168px; width: calc(50% - 18px);
+  }
+  .sommerce-header__cart-icon { font-size: 22px; }
+  .sommerce-menu-root, .sommerce-menu__toggle { width: 100%; }
   .sommerce-menu__toggle { justify-content: center; }
-  .sommerce-menu__panel { margin-top: 4px; max-height: calc(100vh - 174px); }
+  .sommerce-menu__panel {
+    margin-top: 4px; max-height: calc(100vh - 224px); width: calc(100vw - 24px);
+  }
 }
 @media (prefers-reduced-motion: reduce) { .sommerce-menu__toggle-icon i { transition: none; } }
 
