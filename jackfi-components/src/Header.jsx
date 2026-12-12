@@ -9,7 +9,8 @@ export default function Header({ data = {} }) {
 
   return (
     <div className="sommerce-header">
-      <div className="sommerce-header__inner">
+      <div className="sommerce-header__container">
+        <div className="sommerce-header__inner">
         <a className="sommerce-header__logo" href={homeUrl} title={siteName}>
           {logoUrl ? <img alt={`${siteName} logo`} src={logoUrl} /> : <span>{siteName}</span>}
           {description && <small>{description}</small>}
@@ -38,8 +39,9 @@ export default function Header({ data = {} }) {
           </a>
         )}
 
-        <div className="sommerce-header__menu">
-          <Menu items={menuItems} label="Navigation" />
+          <div className="sommerce-header__menu">
+            <Menu items={menuItems} label="MENU" />
+          </div>
         </div>
       </div>
     </div>

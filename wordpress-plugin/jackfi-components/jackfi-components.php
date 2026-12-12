@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Jack-fi Components
  * Description: Mounts reusable Jack-fi React components in WordPress.
- * Version: 0.1.7
+ * Version: 0.1.11
  * Author: Jack-fi
  */
 

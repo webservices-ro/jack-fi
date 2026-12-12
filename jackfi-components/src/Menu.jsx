@@ -72,12 +72,17 @@ export default function Menu({ items, label = 'Menu' }) {
   useEffect(() => {
     if (!open) return undefined
 
+    const previousOverflow = document.body.style.overflow
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') setOpen(false)
     }
 
+    document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', handleKeyDown)
+    }
   }, [open])
 
   return (
@@ -93,7 +98,19 @@ export default function Menu({ items, label = 'Menu' }) {
         <span>{label}</span>
       </button>
 
-      <div className="sommerce-menu__panel" id={panelId}>
+      <button
+        aria-label="Close menu"
+        className="sommerce-menu__backdrop"
+        onClick={() => setOpen(false)}
+        tabIndex={open ? 0 : -1}
+        type="button"
+      />
+
+      <div aria-modal={open ? 'true' : undefined} className="sommerce-menu__panel" id={panelId} role={open ? 'dialog' : undefined}>
+        <div className="sommerce-menu__drawer-header">
+          <strong>MENU</strong>
+          <button aria-label="Close menu" className="sommerce-menu__close" onClick={() => setOpen(false)} type="button">×</button>
+        </div>
         <MenuItems items={items} closeMenu={() => setOpen(false)} />
       </div>
     </nav>

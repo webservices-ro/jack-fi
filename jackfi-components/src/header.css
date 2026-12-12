@@ -7,6 +7,7 @@
 }
 #header > [data-sommerce-header-root] { display: block; height: 270px; min-height: 270px; width: 100%; }
 .sommerce-header { height: 270px; min-height: 270px; position: relative; width: 100%; }
+.sommerce-header__container { height: 100%; margin: 0 auto; max-width: 1176px; min-width: 0; position: relative; width: 100%; }
 .sommerce-header__inner { height: 270px; margin: 0 auto; max-width: 1176px; min-height: 270px; position: relative; }
 .sommerce-header__logo { color: #fff; display: block; left: 0; position: absolute; text-decoration: none; top: 20px; }
 .sommerce-header__logo img { display: block; height: auto; max-height: 145px; max-width: 380px; }
@@ -67,6 +68,7 @@
 .sommerce-menu__toggle-icon { display: grid; gap: 4px; width: 20px; }
 .sommerce-menu__toggle-icon i { background: currentColor; display: block; height: 2px; transition: transform 160ms ease, opacity 160ms ease; }
 .sommerce-menu__panel { overflow: visible; position: relative; }
+.sommerce-menu__backdrop, .sommerce-menu__drawer-header { display: none; }
 .sommerce-menu__list { list-style: none; margin: 0; padding: 0; }
 .sommerce-menu__panel > .sommerce-menu__list { align-items: stretch; display: flex; flex-wrap: nowrap; }
 .sommerce-menu__item { margin: 0; padding: 0; position: relative; }
@@ -162,22 +164,38 @@
 }
 @media (max-width: 600px) {
   :root { --jackfi-mobile-logo-height: 127px; }
+  html, body {
+    box-sizing: border-box !important; margin-left: 0 !important; margin-right: 0 !important;
+    max-width: 100% !important; min-width: 0 !important; overflow-x: hidden !important; width: 100% !important;
+  }
+  body .bgLight, body .wrapper, body .bgWrapper {
+    box-sizing: border-box !important; margin-left: 0 !important; margin-right: 0 !important;
+    max-width: 100% !important; min-width: 0 !important; padding-left: 0 !important;
+    padding-right: 0 !important; width: 100% !important;
+  }
   #header, #header > [data-sommerce-header-root] {
     background-color: #171717 !important; background-image: none !important;
     box-sizing: border-box; height: calc(var(--jackfi-mobile-logo-height) + 128px) !important;
     margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important;
     min-height: calc(var(--jackfi-mobile-logo-height) + 128px) !important; min-width: 0 !important;
-    overflow: hidden !important; padding-left: 0 !important; padding-right: 0 !important; width: 100% !important;
+    display: block !important; inline-size: 100% !important; overflow: visible !important;
+    padding-left: 0 !important; padding-right: 0 !important; width: 100% !important;
   }
   .sommerce-header {
     background: #171717 !important;
     box-sizing: border-box; height: calc(var(--jackfi-mobile-logo-height) + 128px);
     margin: 0 !important; max-width: 100% !important; min-height: calc(var(--jackfi-mobile-logo-height) + 128px);
-    min-width: 0 !important; overflow: hidden !important; padding: 0 !important; width: 100% !important;
+    min-width: 0 !important; overflow: visible !important; padding: 0 !important; width: 100% !important;
+  }
+  #header .sommerce-header__container {
+    box-sizing: border-box !important; height: 100% !important; margin: 0 auto !important;
+    max-width: 100% !important; min-width: 0 !important; overflow: visible !important;
+    padding: 0 !important; width: 100% !important;
   }
   #header .sommerce-header__inner {
     background: #171717 !important; box-sizing: border-box; height: calc(var(--jackfi-mobile-logo-height) + 128px);
-    margin: 0 !important; max-width: 100% !important; min-width: 0 !important; overflow: hidden !important;
+    margin: 0 !important; max-width: 100% !important; min-width: 0 !important;
+    overflow: visible !important;
     padding: 0 !important; width: 100% !important;
   }
   #header .sommerce-header__logo {
@@ -216,8 +234,32 @@
   .sommerce-menu__toggle { justify-content: center; }
   .sommerce-menu__panel {
     margin-top: 4px; max-height: calc(100vh - var(--jackfi-mobile-logo-height) - 128px);
-    max-width: 100% !important; width: 100% !important;
+    background: #1b1b1b; border: 0; bottom: 0; box-shadow: 12px 0 35px rgba(0,0,0,.45);
+    display: block; height: 100dvh; left: 0; margin: 0; max-height: none; max-width: 380px !important;
+    overflow-x: hidden; overflow-y: auto; position: fixed; top: 0; transform: translateX(-105%);
+    transition: transform 220ms ease; visibility: hidden; width: min(86vw, 380px) !important; z-index: 100000003;
+  }
+  .sommerce-menu.is-open .sommerce-menu__panel { display: block; transform: translateX(0); visibility: visible; }
+  .sommerce-menu__backdrop {
+    background: rgba(0,0,0,.62); border: 0; cursor: default; display: block; height: 100dvh;
+    inset: 0; opacity: 0; padding: 0; pointer-events: none; position: fixed; transition: opacity 220ms ease;
+    visibility: hidden; width: 100%; z-index: 100000002;
+  }
+  .sommerce-menu.is-open .sommerce-menu__backdrop { opacity: 1; pointer-events: auto; visibility: visible; }
+  .sommerce-menu__drawer-header {
+    align-items: center; border-bottom: 1px solid #333; color: #fff; display: flex; font: 700 18px/1 Arial, sans-serif;
+    justify-content: space-between; min-height: 72px; padding: 0 18px 0 20px; position: sticky; top: 0;
+    background: #1b1b1b; z-index: 2;
+  }
+  .sommerce-menu__close {
+    background: transparent; border: 0; color: #fff; cursor: pointer; font: 300 38px/1 Arial, sans-serif;
+    padding: 4px 8px;
+  }
+  .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__link {
+    border-bottom: 1px solid #303030; font-size: 16px; min-height: 56px; padding: 12px 20px;
   }
 }
-@media (prefers-reduced-motion: reduce) { .sommerce-menu__toggle-icon i { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sommerce-menu__toggle-icon i, .sommerce-menu__panel, .sommerce-menu__backdrop { transition: none; }
+}
 
