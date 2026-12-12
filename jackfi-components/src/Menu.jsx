@@ -31,7 +31,7 @@ function ProducersMenu({ items, closeMenu }) {
   )
 }
 
-function MenuItems({ items, closeMenu, depth = 0, producersMenu = false }) {
+function MenuItems({ items, closeMenu, depth = 0 }) {
   if (!items?.length) return null
 
   return (
@@ -40,35 +40,25 @@ function MenuItems({ items, closeMenu, depth = 0, producersMenu = false }) {
         const itemIsProducersMenu = depth === 0 && isProducersLabel(item.label)
 
         return (
-        <li
-          className={`sommerce-menu__item${item.current ? ' is-current' : ''}${item.children?.length ? ' has-children' : ''}${itemIsProducersMenu ? ' is-producers-menu' : ''}`}
-          key={item.id}
-        >
-          <a
-            aria-current={item.current ? 'page' : undefined}
-            className="sommerce-menu__link"
-            href={item.url}
-            onClick={closeMenu}
+          <li
+            className={`sommerce-menu__item${item.current ? ' is-current' : ''}${item.children?.length ? ' has-children' : ''}${itemIsProducersMenu ? ' is-producers-menu' : ''}`}
+            key={item.id}
           >
-            {producersMenu && item.image ? (
-              <img alt="" className="sommerce-menu__brand-logo" loading="lazy" src={item.image} />
-            ) : null}
-            <span>{item.label}</span>
-            {item.children?.length ? (
-              <span aria-hidden="true" className="sommerce-menu__arrow" />
-            ) : null}
-          </a>
-          {itemIsProducersMenu ? (
-            <ProducersMenu items={item.children} closeMenu={closeMenu} />
-          ) : (
-            <MenuItems
-              items={item.children}
-              closeMenu={closeMenu}
-              depth={depth + 1}
-              producersMenu={producersMenu}
-            />
-          )}
-        </li>
+            <a
+              aria-current={item.current ? 'page' : undefined}
+              className="sommerce-menu__link"
+              href={item.url}
+              onClick={closeMenu}
+            >
+              <span>{item.label}</span>
+              {item.children?.length ? <span aria-hidden="true" className="sommerce-menu__arrow" /> : null}
+            </a>
+            {itemIsProducersMenu ? (
+              <ProducersMenu items={item.children} closeMenu={closeMenu} />
+            ) : (
+              <MenuItems items={item.children} closeMenu={closeMenu} depth={depth + 1} />
+            )}
+          </li>
         )
       })}
     </ul>
@@ -99,11 +89,7 @@ export default function Menu({ items, label = 'Menu' }) {
         onClick={() => setOpen((value) => !value)}
         type="button"
       >
-        <span aria-hidden="true" className="sommerce-menu__toggle-icon">
-          <i />
-          <i />
-          <i />
-        </span>
+        <span aria-hidden="true" className="sommerce-menu__toggle-icon"><i /><i /><i /></span>
         <span>{label}</span>
       </button>
 

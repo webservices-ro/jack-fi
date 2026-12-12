@@ -1,6 +1,7 @@
 import Menu from './Menu.jsx'
+import './header.css'
 
-export default function Header({ data }) {
+export default function Header({ data = {} }) {
   const {
     siteName = 'Jack-fi', homeUrl = '/', logoUrl = '', description = '',
     utilityItems = [], searchAction = '/', cart = null, menuItems = [],

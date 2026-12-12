@@ -4,6 +4,11 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      'jackfi-components': resolve('jackfi-components/src/index.js'),
+    },
+  },
   build: {
     manifest: true,
     outDir: resolve('sommerce_legacy/react-menu/dist'),

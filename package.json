@@ -8,6 +8,8 @@
     "dev": "vite --host localhost",
     "dev:theme-header": "vite --host 127.0.0.1 --config vite.theme.config.js",
     "build": "vite build",
+    "build:components": "vite build --config jackfi-components/vite.config.js",
+    "build:all": "npm run build:components && npm run build:theme-menu",
     "build:theme-menu": "vite build --config vite.theme.config.js",
     "package": "npm run build && sh scripts/package-plugin.sh",
     "package:theme": "npm run build:theme-menu && sh scripts/package-theme.sh",

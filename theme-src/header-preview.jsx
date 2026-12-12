@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import Header from './menu/Header.jsx'
+import { Header } from '../jackfi-components/src/index.js'
 import './menu/menu.css'
 
 const menuItems = [

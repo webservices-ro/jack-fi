@@ -1,0 +1,23 @@
+{
+  "name": "jackfi-components",
+  "version": "0.1.0",
+  "type": "module",
+  "files": ["dist"],
+  "main": "./dist/jackfi-components.js",
+  "module": "./dist/jackfi-components.js",
+  "exports": {
+    ".": "./dist/jackfi-components.js",
+    "./style.css": "./dist/jackfi-components.css"
+  },
+  "scripts": {
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "latest",
+    "react": "latest",
+    "vite": "latest"
+  }
+}

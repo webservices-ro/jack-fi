@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import Header from './Header.jsx'
+import { Header } from 'jackfi-components'
 import Footer from './Footer.jsx'
 import Slider from './Slider.jsx'
 import './menu.css'
