@@ -35,3 +35,26 @@ import 'jackfi-components/style.css'
 ```
 
 The package also exports `Menu` for standalone navigation use.
+
+## WordPress
+
+Build the standalone WordPress bundle from the repository root:
+
+```sh
+npm run build:components:wp
+```
+
+This writes the self-contained JavaScript and CSS assets into
+`wordpress-plugin/jackfi-components/assets`. Install and activate that plugin,
+then output a mount point from the theme:
+
+```php
+<div
+    data-sommerce-header-root
+    data-header="<?php echo esc_attr( wp_json_encode( $header_data ) ); ?>"
+></div>
+```
+
+The plugin discovers and mounts all matching elements automatically. Its
+browser bundle also exposes `window.JackfiComponents.mountHeader()` and
+`window.JackfiComponents.mountHeaders()` for manual mounting.
