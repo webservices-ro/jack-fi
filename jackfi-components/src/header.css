@@ -46,6 +46,17 @@
   #header .inner { min-height: 270px; }
   #header #searchform { bottom: clamp(70px, 6.4vw, 102px); }
   .sommerce-navigation-row { margin-top: -46px; }
+  .sommerce-header__search {
+    box-sizing: border-box; height: 64px; right: 222px; top: 104px; width: 360px;
+  }
+  .sommerce-header__search input { box-sizing: border-box; font-size: 16px; height: 64px; }
+  .sommerce-header__search button {
+    align-items: center; align-self: stretch; display: flex; flex: 0 0 54px; justify-content: center; padding: 0;
+  }
+  .sommerce-header__cart {
+    box-sizing: border-box; justify-content: center; min-height: 64px; overflow: hidden; right: 0;
+    top: 104px; width: 210px;
+  }
 }
 .sommerce-menu, .sommerce-menu * { box-sizing: border-box; }
 .sommerce-menu__toggle {
@@ -150,28 +161,35 @@
   .sommerce-menu__producer-grid .sommerce-menu__link span { display: none; }
 }
 @media (max-width: 600px) {
-  :root { --jackfi-mobile-logo-height: calc((100vw - 24px) * .635); }
+  :root { --jackfi-mobile-logo-height: 127px; }
   #header, #header > [data-sommerce-header-root] {
+    background-color: #171717 !important; background-image: none !important;
     box-sizing: border-box; height: calc(var(--jackfi-mobile-logo-height) + 128px) !important;
-    max-width: 100%; min-height: calc(var(--jackfi-mobile-logo-height) + 128px) !important; width: 100%;
+    margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important;
+    min-height: calc(var(--jackfi-mobile-logo-height) + 128px) !important; min-width: 0 !important;
+    overflow: hidden !important; padding-left: 0 !important; padding-right: 0 !important; width: 100% !important;
   }
   .sommerce-header {
+    background: #171717 !important;
     box-sizing: border-box; height: calc(var(--jackfi-mobile-logo-height) + 128px);
-    max-width: 100%; min-height: calc(var(--jackfi-mobile-logo-height) + 128px); width: 100%;
+    margin: 0 !important; max-width: 100% !important; min-height: calc(var(--jackfi-mobile-logo-height) + 128px);
+    min-width: 0 !important; overflow: hidden !important; padding: 0 !important; width: 100% !important;
   }
-  .sommerce-header__inner {
-    box-sizing: border-box; height: calc(var(--jackfi-mobile-logo-height) + 128px);
-    max-width: 100%; min-width: 0; width: 100%;
+  #header .sommerce-header__inner {
+    background: #171717 !important; box-sizing: border-box; height: calc(var(--jackfi-mobile-logo-height) + 128px);
+    margin: 0 !important; max-width: 100% !important; min-width: 0 !important; overflow: hidden !important;
+    padding: 0 !important; width: 100% !important;
   }
-  .sommerce-header__logo {
-    align-items: center; box-sizing: border-box; display: flex; justify-content: center; left: 12px;
-    height: var(--jackfi-mobile-logo-height); max-width: calc(100% - 24px); min-width: 0; overflow: hidden; right: 12px;
-    top: 12px; width: auto;
+  #header .sommerce-header__logo {
+    align-items: center; background: none !important; box-sizing: border-box; display: flex;
+    height: var(--jackfi-mobile-logo-height); justify-content: center; left: 50% !important;
+    max-width: calc(100% - 24px); min-width: 0; overflow: hidden; right: auto !important;
+    top: 12px; transform: translateX(-50%); width: 200px !important;
   }
-  .sommerce-header__logo img {
-    box-sizing: border-box; display: block; height: auto !important; margin: 0 auto; max-height: none !important;
-    max-width: 100% !important; min-width: 0 !important; object-fit: contain; object-position: center;
-    position: static; transform: none; width: 100% !important;
+  #header .sommerce-header__logo img {
+    display: block !important; height: auto !important; max-height: 127px !important;
+    max-width: 100% !important; object-fit: contain !important; opacity: 1; position: static;
+    width: 200px !important;
   }
   #header .sommerce-header__menu {
     bottom: auto !important; left: 12px !important; right: auto;
@@ -198,7 +216,7 @@
   .sommerce-menu__toggle { justify-content: center; }
   .sommerce-menu__panel {
     margin-top: 4px; max-height: calc(100vh - var(--jackfi-mobile-logo-height) - 128px);
-    width: calc(100vw - 24px);
+    max-width: 100% !important; width: 100% !important;
   }
 }
 @media (prefers-reduced-motion: reduce) { .sommerce-menu__toggle-icon i { transition: none; } }

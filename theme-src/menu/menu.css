@@ -1,4 +1,20 @@
 /* React homepage carousel. */
+@media (max-width: 600px) {
+  html, body {
+    margin: 0 !important; max-width: 100% !important; min-width: 0 !important; overflow-x: hidden !important;
+    width: 100% !important;
+  }
+  .bgLight, .wrapper, .bgWrapper, #header, #primary, .inner, #content {
+    box-sizing: border-box !important; max-width: 100% !important; min-width: 0 !important;
+    width: 100% !important;
+  }
+  .wrapper, .boxed-layout .wrapper {
+    margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important;
+  }
+  #primary.inner { padding-left: 12px !important; padding-right: 12px !important; }
+  img, iframe, video, object, embed { max-width: 100% !important; }
+}
+
 .sommerce-slider-root { background: #080808; width: 100%; }
 .sommerce-slider { background: #080808; height: clamp(180px, 20vw, 360px); overflow: hidden; position: relative; width: 100%; }
 .sommerce-slider__track, .sommerce-slider__slide, .sommerce-slider__slide > a { display: block; height: 100%; width: 100%; }
@@ -31,6 +47,16 @@
 @media (prefers-reduced-motion: reduce) { .sommerce-slider__slide { transition: none; } }
 
 /* Original home storefront: widget rail on the left, product content on the right. */
+.sommerce-phone-banner { box-sizing: border-box; margin: 0; text-align: right; width: 100%; }
+.sommerce-phone-banner span { display: inline-flex; align-items: center; }
+.sommerce-phone-banner img { height: auto; max-width: 100%; }
+
+@media (max-width: 600px) {
+  .sommerce-phone-banner { overflow: hidden; padding: 6px 12px; text-align: center; }
+  .sommerce-phone-banner span { justify-content: center; max-width: 100%; white-space: normal; }
+  .sommerce-phone-banner img { flex: 0 1 auto; min-width: 0; }
+}
+
 .sommerce-storefront .layout-sidebar-left { display: flow-root; }
 .sommerce-storefront .layout-sidebar-left #sidebar { float: left; width: 170px; }
 .sommerce-storefront .layout-sidebar-left #content {

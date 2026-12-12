@@ -336,7 +336,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 			    <!-- START PRIMARY SECTION -->
-<h2><b><div style="float:right; margin-right:200px;"><img src="http://www.jack-fi.ro/wp-content/uploads/2012/09/phone-e1394296623366.png">Telefon: <a href="tel:0724.065.445">0724.065.445</a></div></b></h2>
+<h2 class="sommerce-phone-banner"><b><span><img src="http://www.jack-fi.ro/wp-content/uploads/2012/09/phone-e1394296623366.png" alt="">Telefon: <a href="tel:0724.065.445">0724.065.445</a></span></b></h2>
 			    <div id="primary" class="inner group">
  
 
