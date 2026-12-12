@@ -96,14 +96,20 @@
 .sommerce-menu__brand-logo { display: block; height: 54px; object-fit: contain; width: 150px; }
 
 @media (min-width: 981px) {
-  .sommerce-menu__item.is-producers-menu > .sommerce-menu__list {
-    gap: 12px; grid-template-columns: repeat(4, minmax(150px, 1fr)); min-width: 700px; padding: 18px;
+  .sommerce-menu__item.is-producers-menu > .sommerce-menu__producer-grid {
+    gap: 16px 28px; grid-template-columns: repeat(4, minmax(180px, 1fr)); min-width: 900px; padding: 22px 28px 28px;
   }
-  .sommerce-menu__item.is-producers-menu:hover > .sommerce-menu__list,
-  .sommerce-menu__item.is-producers-menu:focus-within > .sommerce-menu__list { display: grid; }
-  .sommerce-menu__item.is-producers-menu > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__link {
-    align-items: center; flex-direction: column; gap: 8px; justify-content: center; min-height: 88px; padding: 8px;
-    text-align: center; white-space: normal;
+  .sommerce-menu__item.is-producers-menu:hover > .sommerce-menu__producer-grid,
+  .sommerce-menu__item.is-producers-menu:focus-within > .sommerce-menu__producer-grid { display: grid; }
+  .sommerce-menu__producer-heading {
+    border-bottom: 1px dotted #aaa; color: #f2f2f2; font: 700 16px/1.3 Arial, sans-serif;
+    grid-column: 1 / -1; padding-bottom: 10px;
+  }
+  .sommerce-menu__item.is-producers-menu > .sommerce-menu__producer-grid > .sommerce-menu__item > .sommerce-menu__link {
+    align-items: center; background: transparent; justify-content: center; min-height: 74px; padding: 0;
+  }
+  .sommerce-menu__item.is-producers-menu .sommerce-menu__brand-logo {
+    height: 74px; max-width: 100%; width: 100%;
   }
 }
 
@@ -140,15 +146,29 @@
   }
   .sommerce-menu__arrow { display: none; }
   .sommerce-menu__brand-logo { height: 38px; width: 110px; }
+  .sommerce-menu__producer-heading { color: #f2f2f2; font-weight: 700; padding: 12px 16px; }
+  .sommerce-menu__producer-grid .sommerce-menu__link span { display: none; }
 }
 @media (max-width: 600px) {
-  #header, #header > [data-sommerce-header-root] { height: 260px !important; min-height: 260px !important; }
-  .sommerce-header { min-height: 260px; }
-  .sommerce-header__inner { height: 260px; }
-  .sommerce-header__search { bottom: 104px; right: 12px; }
-  .sommerce-header__cart { bottom: 58px; left: 12px; right: auto; }
+  #header, #header > [data-sommerce-header-root] { height: 270px !important; min-height: 270px !important; }
+  .sommerce-header { min-height: 270px; }
+  .sommerce-header__inner { height: 270px; }
+  #header .sommerce-header__menu {
+    bottom: auto !important; left: 12px !important; right: 12px; top: 112px !important;
+  }
+  .sommerce-header__search {
+    bottom: auto; box-sizing: border-box; height: 44px; left: 12px; right: 12px; top: 164px; width: auto;
+  }
+  .sommerce-header__search input {
+    box-sizing: border-box; font-size: 16px; height: 44px; line-height: 1.2; width: 100%;
+  }
+  .sommerce-header__search button {
+    align-items: center; align-self: stretch; display: flex; flex: 0 0 52px; justify-content: center; padding: 0;
+  }
+  .sommerce-header__cart { bottom: auto; left: 12px; min-height: 42px; right: auto; top: 216px; }
   .sommerce-menu-root, .sommerce-menu__toggle, .sommerce-menu__panel { width: 100%; }
   .sommerce-menu__toggle { justify-content: center; }
+  .sommerce-menu__panel { margin-top: 4px; max-height: calc(100vh - 174px); }
 }
 @media (prefers-reduced-motion: reduce) { .sommerce-menu__toggle-icon i { transition: none; } }
 
@@ -263,5 +283,17 @@ body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.colu
   body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.columns-5 {
     display: flex !important;
     flex-direction: column;
+  }
+  .sommerce-storefront #content ul.products li.product,
+  body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.columns-5 > li.product {
+    min-height: 0; padding: 14px !important;
+  }
+  .sommerce-storefront #content ul.products li.product img,
+  body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.columns-5 > li.product img {
+    max-width: 320px; width: 100% !important;
+  }
+  .sommerce-storefront #content ul.products li.product .buttons,
+  body.sommerce-storefront #primary .layout-sidebar-left #content ul.products.columns-5 > li.product .buttons {
+    margin-top: 16px !important; position: static; width: 100% !important;
   }
 }

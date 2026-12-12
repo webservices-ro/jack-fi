@@ -4,6 +4,33 @@ function isProducersLabel(label = '') {
   return label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes('producator')
 }
 
+function ProducersMenu({ items, closeMenu }) {
+  const groupedItems = items?.length === 1 && items[0].children?.length ? items[0] : null
+  const heading = groupedItems?.label || 'Branduri'
+  const brands = (groupedItems?.children || items || []).filter((item) => item.image)
+
+  if (!brands.length) return null
+
+  return (
+    <ul className="sommerce-menu__list sommerce-menu__producer-grid" data-depth="1">
+      <li className="sommerce-menu__producer-heading">{heading}</li>
+      {brands.map((item) => (
+        <li className="sommerce-menu__item" key={item.id}>
+          <a
+            aria-label={item.label}
+            className="sommerce-menu__link"
+            href={item.url}
+            onClick={closeMenu}
+            title={item.label}
+          >
+            <img alt={item.label} className="sommerce-menu__brand-logo" loading="lazy" src={item.image} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function MenuItems({ items, closeMenu, depth = 0, producersMenu = false }) {
   if (!items?.length) return null
 
@@ -31,12 +58,16 @@ function MenuItems({ items, closeMenu, depth = 0, producersMenu = false }) {
               <span aria-hidden="true" className="sommerce-menu__arrow" />
             ) : null}
           </a>
-          <MenuItems
-            items={item.children}
-            closeMenu={closeMenu}
-            depth={depth + 1}
-            producersMenu={producersMenu || itemIsProducersMenu}
-          />
+          {itemIsProducersMenu ? (
+            <ProducersMenu items={item.children} closeMenu={closeMenu} />
+          ) : (
+            <MenuItems
+              items={item.children}
+              closeMenu={closeMenu}
+              depth={depth + 1}
+              producersMenu={producersMenu}
+            />
+          )}
         </li>
         )
       })}

@@ -1,99 +1,64 @@
 			        </div>
 			        <!-- END PRIMARY SECTION -->
 			        
-			        <?php if ( yiw_get_option( 'newsletter_form_show' ) ) : ?>
-			        <!-- START NEWSLETTER FORM -->
-			        <div id="newsletter-form" class="group">
-				    	
-				    	<div class="inner">
-				    	
-							<?php 
-                                $attrs = array();
-                                $attrs[] = ' title="' .         yiw_get_option('newsletter_form_title') . '"';
-                                $attrs[] = ' description="' .   yiw_get_option('newsletter_form_description') . '"';
-                                $attrs[] = ' action="' .        yiw_get_option('newsletter_form_action') . '"'; 
-                                $attrs[] = ' name="' .          yiw_get_option('newsletter_form_name') . '"';
-                                $attrs[] = ' email="' .         yiw_get_option('newsletter_form_email') . '"';
-                                $attrs[] = ' name_label="' .    yiw_get_option('newsletter_form_label_name') . '"';
-                                $attrs[] = ' email_label="' .   yiw_get_option('newsletter_form_label_email') . '"';
-                                $attrs[] = ' submit="' .        yiw_get_option('newsletter_form_label_submit') . '"';
-                                $attrs[] = ' hidden_fields="' . yiw_get_option('newsletter_form_label_hidden_fields') . '"';
-                                $attrs[] = ' method="' .        yiw_get_option('newsletter_form_method') . '"';
-                                echo do_shortcode( '[newsletter_form' . implode( '', $attrs ) . ']' ); 
-                            ?>
-				        
-				        </div>
-								    
-					</div>       
-			        <!-- ENDSTART NEWSLETTER FORM -->
-			        <?php endif; ?>
-			        
-			        <?php if ( yiw_get_option( 'show_footer' ) ) : ?>
-			        <!-- START FOOTER -->
-			        <div id="footer" class="group footer-<?php echo yiw_get_option( 'footer_layout' ); ?> columns-<?php echo yiw_get_option( 'footer_columns' ); ?>">
-				    	
-				    	<div class="inner">
-				    	
-							<div class="footer-main">
-								<?php dynamic_sidebar( 'Footer Main' ) ?>
-							</div>
-							
-							<?php if ( yiw_get_option( 'footer_layout' ) != 'no-sidebar' ) : ?>
-							<div class="footer-sidebar">
-								<?php dynamic_sidebar( 'Footer Sidebar' ) ?>
-							</div>       
-				        	<?php endif; ?>
-				            
-                            <div class="clear"></div>
-				        </div>
-								    
-					</div>       
-			        <!-- END FOOTER -->
-			        <?php endif; ?>
-					
-					<?php $copyright_type = yiw_get_option( 'copyright_type' ); ?>
-			        
-			        <!-- START COPYRIGHT -->
-			        <div id="copyright" class="group <?php echo $copyright_type ?>">
-			        
-			             <div class="inner group">
-			        
-        			        <?php if( $copyright_type == 'two-columns' ) : ?>
-        			        
-        			            <p class="left">
-        			                <?php yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_left', 'Copyright <a href="%site_url%"><strong>%name_site%</strong></a> 2010' ) ) ) ) ?>
-        			            </p>
-        			            
-        			            <p class="right">
-        			                <?php yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_right', 'Powered by <a href="http://www.yourinspirationweb.com/en"><strong>Your Inspiration Web</strong></a>' ) ) ) ) ?>  
-        			            </p>
-        			            
-        			        <?php elseif( $copyright_type == 'centered' ) : ?> 
-        			        
-        			            <!-- START NAVIGATION -->
-                    		    <?php 
-                    				$options = array(
-                    		            'theme_location' => 'footer-nav',
-                    		            'containter' => 'none',
-                    		            'menu_id' => 'footer-nav',
-                    		            'fallback_cb' => '',
-                    		            'depth' => 1
-                    		        );
-                    		        
-                    		        wp_nav_menu( $options )
-                    			?>
-                    		    <!-- END NAVIGATION --> 
-        			            
-        			            <p class="center">
-        		                	<?php yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_centered' ) ) ) ) ?>  
-        			            </p>
-        			            
-        			        <?php endif ?>   
-			        
-			             </div>
-			        
-			        </div>
-			        <!-- END COPYRIGHT -->          
+			        <?php
+$show_newsletter = (bool) yiw_get_option( 'newsletter_form_show' );
+$show_footer = (bool) yiw_get_option( 'show_footer' );
+$footer_layout = yiw_get_option( 'footer_layout' );
+$copyright_type = yiw_get_option( 'copyright_type' );
+
+$newsletter_html = '';
+if ( $show_newsletter ) {
+	$attrs = array();
+	foreach ( array( 'title', 'description', 'action', 'name', 'email' ) as $key ) {
+		$attrs[] = ' ' . $key . '="' . esc_attr( yiw_get_option( 'newsletter_form_' . $key ) ) . '"';
+	}
+	foreach ( array( 'name' => 'name_label', 'email' => 'email_label', 'submit' => 'submit', 'hidden_fields' => 'hidden_fields' ) as $option => $attribute ) {
+		$attrs[] = ' ' . $attribute . '="' . esc_attr( yiw_get_option( 'newsletter_form_label_' . $option ) ) . '"';
+	}
+	$attrs[] = ' method="' . esc_attr( yiw_get_option( 'newsletter_form_method' ) ) . '"';
+	$newsletter_html = do_shortcode( '[newsletter_form' . implode( '', $attrs ) . ']' );
+}
+
+ob_start();
+if ( $show_footer ) {
+	dynamic_sidebar( 'Footer Main' );
+}
+$footer_main_html = ob_get_clean();
+
+ob_start();
+if ( $show_footer && 'no-sidebar' !== $footer_layout ) {
+	dynamic_sidebar( 'Footer Sidebar' );
+}
+$footer_sidebar_html = ob_get_clean();
+
+ob_start();
+if ( 'two-columns' === $copyright_type ) {
+	echo '<p class="left">';
+	yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_left', 'Copyright <a href="%site_url%"><strong>%name_site%</strong></a> 2010' ) ) ) );
+	echo '</p><p class="right">';
+	yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_right', 'Powered by <a href="http://www.yourinspirationweb.com/en"><strong>Your Inspiration Web</strong></a>' ) ) ) );
+	echo '</p>';
+} elseif ( 'centered' === $copyright_type ) {
+	wp_nav_menu( array( 'theme_location' => 'footer-nav', 'container' => false, 'menu_id' => 'footer-nav', 'fallback_cb' => '', 'depth' => 1 ) );
+	echo '<p class="center">';
+	yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_centered' ) ) ) );
+	echo '</p>';
+}
+$copyright_html = ob_get_clean();
+
+$footer_data = array(
+	'showNewsletter'    => $show_newsletter,
+	'newsletterHtml'    => $newsletter_html,
+	'showFooter'        => $show_footer,
+	'footerClass'       => 'footer-' . $footer_layout . ' columns-' . yiw_get_option( 'footer_columns' ),
+	'footerMainHtml'    => $footer_main_html,
+	'footerSidebarHtml' => $footer_sidebar_html,
+	'copyrightClass'    => $copyright_type,
+	'copyrightHtml'     => $copyright_html,
+);
+			        ?>
+			        <div data-sommerce-footer-root data-footer="<?php echo esc_attr( wp_json_encode( $footer_data ) ); ?>"></div>
 		    
 				</div>     
 			    <!-- END BG WRAPPER --> 	      

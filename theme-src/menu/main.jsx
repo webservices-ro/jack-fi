@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import Header from './Header.jsx'
+import Footer from './Footer.jsx'
 import Slider from './Slider.jsx'
 import './menu.css'
 
@@ -27,4 +28,16 @@ document.querySelectorAll('[data-sommerce-slider-root]').forEach((element) => {
   createRoot(element).render(
     <Slider slides={slides} label={element.dataset.sliderLabel || 'Homepage highlights'} />,
   )
+})
+
+document.querySelectorAll('[data-sommerce-footer-root]').forEach((element) => {
+  let data = {}
+
+  try {
+    data = JSON.parse(element.dataset.footer || '{}')
+  } catch {
+    // Keep an empty footer shell instead of breaking the page.
+  }
+
+  createRoot(element).render(<Footer data={data} />)
 })
