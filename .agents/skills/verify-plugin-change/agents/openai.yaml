@@ -1,0 +1,3 @@
+interface:
+  display_name: "Verify Plugin Change"
+  short_description: "Check plugin changes before handoff"
