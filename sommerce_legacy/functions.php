@@ -197,7 +197,9 @@ function sommerce_get_menu_item_image_url( $item ) {
 		$attachment_id = (int) get_post_meta( (int) $item->ID, '_thumbnail_id', true );
 	}
 
-	return $attachment_id ? wp_get_attachment_image_url( $attachment_id, 'medium' ) : '';
+	// Brand marks have many different aspect ratios. Use the original asset so
+	// WordPress does not hand React a pre-cropped square thumbnail.
+	return $attachment_id ? wp_get_attachment_image_url( $attachment_id, 'full' ) : '';
 }
 
 function sommerce_build_menu_tree( $items, $parent_id = 0 ) {

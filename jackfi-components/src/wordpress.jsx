@@ -3,50 +3,36 @@ import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 
 const mountedRoots = new WeakMap()
+const componentDefinitions = [
+  { Component: Header, dataKey: 'header', selector: '[data-sommerce-header-root]' },
+  { Component: Footer, dataKey: 'footer', selector: '[data-sommerce-footer-root]' },
+]
 
-export function mountHeader(element) {
+function readComponentData(element, dataKey) {
+  try {
+    return JSON.parse(element.dataset[dataKey] || '{}')
+  } catch {
+    return {}
+  }
+}
+
+export function mountComponent(element, Component, dataKey) {
   if (!element || mountedRoots.has(element)) return mountedRoots.get(element)
 
-  let data = {}
-
-  try {
-    data = JSON.parse(element.dataset.header || '{}')
-  } catch {
-    // Render safe defaults when WordPress supplies invalid JSON.
-  }
-
   const root = createRoot(element)
-  root.render(<Header data={data} />)
+  root.render(<Component data={readComponentData(element, dataKey)} />)
   mountedRoots.set(element, root)
   return root
 }
 
-export function mountHeaders(scope = document) {
-  scope.querySelectorAll('[data-sommerce-header-root]').forEach(mountHeader)
+export function mountComponents(scope = document) {
+  componentDefinitions.forEach(({ Component, dataKey, selector }) => {
+    if (scope.matches?.(selector)) mountComponent(scope, Component, dataKey)
+    scope.querySelectorAll?.(selector).forEach((element) => mountComponent(element, Component, dataKey))
+  })
 }
 
-export function mountFooter(element) {
-  if (!element || mountedRoots.has(element)) return mountedRoots.get(element)
-
-  let data = {}
-
-  try {
-    data = JSON.parse(element.dataset.footer || '{}')
-  } catch {
-    // Render a safe footer shell when WordPress supplies invalid JSON.
-  }
-
-  const root = createRoot(element)
-  root.render(<Footer data={data} />)
-  mountedRoots.set(element, root)
-  return root
-}
-
-export function mountFooters(scope = document) {
-  scope.querySelectorAll('[data-sommerce-footer-root]').forEach(mountFooter)
-}
-
-export function unmountHeader(element) {
+export function unmountComponent(element) {
   const root = mountedRoots.get(element)
   if (!root) return
 
@@ -54,12 +40,31 @@ export function unmountHeader(element) {
   mountedRoots.delete(element)
 }
 
+// Backwards-compatible helpers for integrations that mount one component manually.
+export const mountHeader = (element) => mountComponent(element, Header, 'header')
+export const mountFooter = (element) => mountComponent(element, Footer, 'footer')
+export const mountHeaders = (scope = document) => scope.querySelectorAll('[data-sommerce-header-root]').forEach(mountHeader)
+export const mountFooters = (scope = document) => scope.querySelectorAll('[data-sommerce-footer-root]').forEach(mountFooter)
+export const unmountHeader = unmountComponent
+export const unmountFooter = unmountComponent
+
+function startComponentApp() {
+  mountComponents()
+
+  // Mount roots inserted later by page builders, AJAX navigation, or WooCommerce.
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach(({ addedNodes }) => {
+      addedNodes.forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) mountComponents(node)
+      })
+    })
+  })
+
+  observer.observe(document.body, { childList: true, subtree: true })
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    mountHeaders()
-    mountFooters()
-  }, { once: true })
+  document.addEventListener('DOMContentLoaded', startComponentApp, { once: true })
 } else {
-  mountHeaders()
-  mountFooters()
+  startComponentApp()
 }

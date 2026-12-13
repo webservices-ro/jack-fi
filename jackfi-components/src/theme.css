@@ -1,0 +1,18 @@
+:root {
+  --jackfi-color-primary: #ef241d;
+  --jackfi-color-primary-contrast: #fff;
+  --jackfi-color-secondary: #7198b3;
+  --jackfi-color-secondary-contrast: #fff;
+
+  --jackfi-color-surface: #171717;
+  --jackfi-color-surface-elevated: #222;
+  --jackfi-color-surface-muted: #292929;
+  --jackfi-color-surface-deep: #080808;
+
+  --jackfi-color-text: #fff;
+  --jackfi-color-text-soft: #f2f2f2;
+  --jackfi-color-text-muted: #bdbdbd;
+  --jackfi-color-border: #303030;
+  --jackfi-color-border-strong: #070707;
+  --jackfi-color-backdrop: rgba(0, 0, 0, .62);
+}

@@ -80,11 +80,14 @@ function u({ children: e, id: t, open: r, onClose: i, title: c = "MENU" }) {
 		}), e]
 	})] });
 }
-// jackfi-components/src/Menu.jsx
+// jackfi-components/src/MobileNavbar.jsx
 function d(e = "") {
 	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes("producator");
 }
-function f({ items: e, closeMenu: t }) {
+function f(e = "") {
+	return e.replace(/^\s*-\s*/, "");
+}
+function p({ items: e, closeMenu: t }) {
 	let n = e?.length === 1 && e[0].children?.length ? e[0] : null, r = n?.label || "Branduri", i = (n?.children || e || []).filter((e) => e.image);
 	return i.length ? /* @__PURE__ */ s("ul", {
 		className: "sommerce-menu__list sommerce-menu__producer-grid",
@@ -101,45 +104,72 @@ function f({ items: e, closeMenu: t }) {
 				onClick: t,
 				title: e.label,
 				children: /* @__PURE__ */ o("img", {
-					alt: e.label,
+					alt: f(e.label),
 					className: "sommerce-menu__brand-logo",
 					loading: "lazy",
 					src: e.image
 				})
 			})
-		}, e.id))]
+		}, e.id ?? `${e.label}-${e.url}`))]
 	}) : null;
 }
-function p({ items: e, closeMenu: t, depth: n = 0 }) {
-	return e?.length ? /* @__PURE__ */ o("ul", {
+function m({ items: e, closeMenu: t, depth: n = 0, parentUrl: r = "" }) {
+	return e?.length ? /* @__PURE__ */ s("ul", {
 		className: "sommerce-menu__list",
 		"data-depth": n,
-		children: e.map((e) => {
-			let r = n === 0 && d(e.label);
-			return /* @__PURE__ */ s("li", {
-				className: `sommerce-menu__item${e.current ? " is-current" : ""}${e.children?.length ? " has-children" : ""}${r ? " is-producers-menu" : ""}`,
-				children: [/* @__PURE__ */ s("a", {
-					"aria-current": e.current ? "page" : void 0,
-					className: "sommerce-menu__link",
-					href: e.url,
-					onClick: t,
-					children: [/* @__PURE__ */ o("span", { children: e.label }), e.children?.length ? /* @__PURE__ */ o("span", {
-						"aria-hidden": "true",
-						className: "sommerce-menu__arrow"
-					}) : null]
-				}), r ? /* @__PURE__ */ o(f, {
-					items: e.children,
-					closeMenu: t
-				}) : /* @__PURE__ */ o(p, {
-					items: e.children,
-					closeMenu: t,
-					depth: n + 1
+		children: [n > 0 && r ? /* @__PURE__ */ o("li", {
+			className: "sommerce-menu__view-all",
+			children: /* @__PURE__ */ s("a", {
+				href: r,
+				onClick: t,
+				children: ["Vezi toate ", /* @__PURE__ */ o("span", {
+					"aria-hidden": "true",
+					children: "→"
 				})]
-			}, e.id);
-		})
+			})
+		}) : null, e.map((e) => /* @__PURE__ */ o(h, {
+			closeMenu: t,
+			depth: n,
+			item: e
+		}, e.id ?? `${n}-${e.label}-${e.url}`))]
 	}) : null;
 }
-function m({ items: e, label: n = "Menu" }) {
+function h({ closeMenu: e, depth: t, item: n }) {
+	let [r, a] = i(!1), c = !!n.children?.length, l = t === 0 && d(n.label);
+	return /* @__PURE__ */ s("li", {
+		className: `sommerce-menu__item${n.current ? " is-current" : ""}${c ? " has-children" : ""}${r ? " is-submenu-open" : ""}${l ? " is-producers-menu" : ""}`,
+		children: [
+			/* @__PURE__ */ o("a", {
+				"aria-current": n.current ? "page" : void 0,
+				className: "sommerce-menu__link",
+				href: n.url,
+				onClick: e,
+				children: /* @__PURE__ */ o("span", { children: f(n.label) })
+			}),
+			c ? /* @__PURE__ */ o("button", {
+				"aria-expanded": r,
+				"aria-label": `${r ? "Collapse" : "Expand"} ${n.label}`,
+				className: "sommerce-menu__submenu-toggle",
+				onClick: () => a((e) => !e),
+				type: "button",
+				children: /* @__PURE__ */ o("span", {
+					"aria-hidden": "true",
+					className: "sommerce-menu__arrow"
+				})
+			}) : null,
+			l ? /* @__PURE__ */ o(p, {
+				items: n.children,
+				closeMenu: e
+			}) : /* @__PURE__ */ o(m, {
+				items: n.children,
+				closeMenu: e,
+				depth: t + 1,
+				parentUrl: n.url
+			})
+		]
+	});
+}
+function g({ items: e, label: n = "Menu" }) {
 	let [a, c] = i(!1), l = r(), d = t(() => c(!1), []);
 	return /* @__PURE__ */ s("nav", {
 		"aria-label": n,
@@ -164,7 +194,7 @@ function m({ items: e, label: n = "Menu" }) {
 			onClose: d,
 			open: a,
 			title: "MENU",
-			children: /* @__PURE__ */ o(p, {
+			children: /* @__PURE__ */ o(m, {
 				items: e,
 				closeMenu: d
 			})
@@ -172,7 +202,7 @@ function m({ items: e, label: n = "Menu" }) {
 	});
 }
 // jackfi-components/src/Header.jsx
-function h({ data: e = {} }) {
+function _({ data: e = {} }) {
 	let { siteName: t = "Jack-fi", homeUrl: n = "/", logoUrl: r = "", description: i = "", utilityItems: a = [], searchAction: c = "/", cart: l = null, menuItems: u = [] } = e;
 	return /* @__PURE__ */ o("div", {
 		className: "sommerce-header",
@@ -250,7 +280,7 @@ function h({ data: e = {} }) {
 					}),
 					/* @__PURE__ */ o("div", {
 						className: "sommerce-header__menu",
-						children: /* @__PURE__ */ o(m, {
+						children: /* @__PURE__ */ o(g, {
 							items: u,
 							label: "MENU"
 						})
@@ -260,4 +290,4 @@ function h({ data: e = {} }) {
 		})
 	});
 }
-export { l as Footer, h as Header, m as Menu, u as MobileDrawer };
+export { l as Footer, _ as Header, g as Menu, g as MobileNavbar, u as MobileDrawer };

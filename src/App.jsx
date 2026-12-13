@@ -1,8 +1,72 @@
+import { Footer, Header } from '../jackfi-components/src/index.js'
+
+const logo = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120"><text x="180" y="72" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="64" font-weight="700">Jack-<tspan fill="#ef241d">fi</tspan></text><text x="180" y="104" text-anchor="middle" fill="#ef241d" font-family="Arial,sans-serif" font-size="28">★ ★ ★ ★ ★</text></svg>`)}`
+
+const menuItems = [
+  { label: 'Home', url: '#home', current: true },
+  { label: 'Hifi HighEnd', url: '#hifi', children: [
+    { label: 'Pick-Up (componente)', url: '#pickup', children: [
+      { label: 'Pick-Up', url: '#pickup' },
+      { label: 'Tonearm (braț pick-up)', url: '#tonearm' },
+      { label: 'Cartridges (doze)', url: '#cartridges' },
+    ] },
+    { label: 'Network Player/Streamer', url: '#streamer' },
+    { label: 'Internet radio', url: '#radio' },
+    { label: 'Hard Disk Player', url: '#player' },
+    { label: 'All in One', url: '#all-in-one' },
+    { label: 'Bluetooth DAC', url: '#bluetooth-dac' },
+    { label: 'DAC', url: '#dac' },
+    { label: 'CD / SACD Player', url: '#cd-player' },
+  ] },
+  { label: 'Boxe & Sisteme', url: '#boxe', children: [
+    { label: 'Boxe pasive & subwoofer', url: '#boxe-pasive' },
+    { label: 'Boxe amplificate', url: '#boxe-amplificate' },
+  ] },
+  { label: 'Cabluri & Anexe', url: '#cabluri' },
+  { label: 'Producători', url: '#producatori' },
+  { label: 'Blog', url: '#blog' },
+  { label: 'Oferte Speciale', url: '#oferte' },
+]
+
+const headerData = {
+  siteName: 'Jack-fi', homeUrl: '#home', logoUrl: logo,
+  utilityItems: [
+    { label: 'Logout', url: '#logout', icon: 'lock' },
+    { label: 'Showroom', url: '#showroom' },
+    { label: 'Contact', url: '#contact', icon: 'contact' },
+    { label: 'Cum cumpăr', url: '#cum-cumpar' },
+  ],
+  searchAction: '#search', cart: { url: '#cart', count: 2, total: '196999 lei' }, menuItems,
+}
+
+const footerData = {
+  showFooter: true,
+  footerMainHtml: '<section><h3>Jack-fi</h3><p>Echipamente Hi-Fi și High-End pentru audiții extraordinare.</p></section><section><h3>Informații</h3><a href="#contact">Contact</a><a href="#showroom">Showroom</a></section><section><h3>Asistență</h3><a href="#livrare">Livrare</a><a href="#garantie">Garanție</a></section>',
+  copyrightHtml: '<p>© Jack-fi · Component preview</p>',
+}
+
+const products = ['Martin Logan Neolith', 'Martin Logan Expression ESL 13A', 'Martin Logan Impression ESL 11A']
+
 export default function App() {
   return (
-    <main className="module-example">
-      <h1>My React Module</h1>
-      <p>This is a minimal React component mounted by a WordPress shortcode.</p>
-    </main>
+    <div className="jackfi-preview">
+      <div id="header"><Header data={headerData} /></div>
+      <h2 className="sommerce-phone-banner"><b><span>☎ Telefon: <a href="tel:0724065445">0724.065.445</a></span></b></h2>
+      <main className="preview-content" id="home">
+        <p className="preview-kicker">Component development preview</p>
+        <h1>„Pe lângă electrostaticele Martin Logan, celelalte boxe sunt doar boxe”!</h1>
+        <div className="preview-products">
+          {products.map((product, index) => (
+            <article className="preview-product" key={product}>
+              <div className="preview-speaker" aria-hidden="true"><i /><span /></div>
+              <h2>{product}</h2>
+              <strong>{index === 0 ? '758999 lei' : index === 1 ? '131999 lei' : '65000 lei'}</strong>
+              <div><button type="button">DETALII</button><button className="is-primary" type="button">Selectează opțiunile</button></div>
+            </article>
+          ))}
+        </div>
+      </main>
+      <Footer data={footerData} />
+    </div>
   )
 }

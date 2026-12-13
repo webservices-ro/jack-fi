@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "setup": "node scripts/setup.mjs",
-    "dev": "vite --host localhost",
+    "dev": "vite --host 127.0.0.1",
     "dev:theme-header": "vite --host 127.0.0.1 --config vite.theme.config.js",
     "build": "vite build",
     "build:components": "vite build --config jackfi-components/vite.config.js",

@@ -58,3 +58,22 @@ then output a mount point from the theme:
 The plugin discovers and mounts all matching elements automatically. Its
 browser bundle also exposes `window.JackfiComponents.mountHeader()` and
 `window.JackfiComponents.mountHeaders()` for manual mounting.
+
+# Theme colours
+
+Override the package palette with CSS custom properties:
+
+```css
+:root {
+  --jackfi-color-primary: #ef241d;
+  --jackfi-color-primary-contrast: #fff;
+  --jackfi-color-secondary: #7198b3;
+  --jackfi-color-secondary-contrast: #fff;
+  --jackfi-color-surface: #171717;
+  --jackfi-color-surface-elevated: #222;
+  --jackfi-color-surface-muted: #292929;
+  --jackfi-color-text: #fff;
+  --jackfi-color-text-muted: #bdbdbd;
+  --jackfi-color-border: #303030;
+}
+```
