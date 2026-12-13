@@ -1,4 +1,5 @@
-import { useEffect, useId, useState } from 'react'
+import { useCallback, useId, useState } from 'react'
+import MobileDrawer from './MobileDrawer.jsx'
 
 function isProducersLabel(label = '') {
   return label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes('producator')
@@ -36,54 +37,52 @@ function MenuItems({ items, closeMenu, depth = 0 }) {
 
   return (
     <ul className="sommerce-menu__list" data-depth={depth}>
-      {items.map((item) => {
-        const itemIsProducersMenu = depth === 0 && isProducersLabel(item.label)
-
-        return (
-          <li
-            className={`sommerce-menu__item${item.current ? ' is-current' : ''}${item.children?.length ? ' has-children' : ''}${itemIsProducersMenu ? ' is-producers-menu' : ''}`}
-            key={item.id}
-          >
-            <a
-              aria-current={item.current ? 'page' : undefined}
-              className="sommerce-menu__link"
-              href={item.url}
-              onClick={closeMenu}
-            >
-              <span>{item.label}</span>
-              {item.children?.length ? <span aria-hidden="true" className="sommerce-menu__arrow" /> : null}
-            </a>
-            {itemIsProducersMenu ? (
-              <ProducersMenu items={item.children} closeMenu={closeMenu} />
-            ) : (
-              <MenuItems items={item.children} closeMenu={closeMenu} depth={depth + 1} />
-            )}
-          </li>
-        )
-      })}
+      {items.map((item) => <MenuItem closeMenu={closeMenu} depth={depth} item={item} key={item.id} />)}
     </ul>
+  )
+}
+
+function MenuItem({ closeMenu, depth, item }) {
+  const [submenuOpen, setSubmenuOpen] = useState(false)
+  const hasChildren = Boolean(item.children?.length)
+  const itemIsProducersMenu = depth === 0 && isProducersLabel(item.label)
+
+  return (
+    <li
+      className={`sommerce-menu__item${item.current ? ' is-current' : ''}${hasChildren ? ' has-children' : ''}${submenuOpen ? ' is-submenu-open' : ''}${itemIsProducersMenu ? ' is-producers-menu' : ''}`}
+    >
+      <a
+        aria-current={item.current ? 'page' : undefined}
+        className="sommerce-menu__link"
+        href={item.url}
+        onClick={closeMenu}
+      >
+        <span>{item.label}</span>
+      </a>
+      {hasChildren ? (
+        <button
+          aria-expanded={submenuOpen}
+          aria-label={`${submenuOpen ? 'Collapse' : 'Expand'} ${item.label}`}
+          className="sommerce-menu__submenu-toggle"
+          onClick={() => setSubmenuOpen((value) => !value)}
+          type="button"
+        >
+          <span aria-hidden="true" className="sommerce-menu__arrow" />
+        </button>
+      ) : null}
+      {itemIsProducersMenu ? (
+        <ProducersMenu items={item.children} closeMenu={closeMenu} />
+      ) : (
+        <MenuItems items={item.children} closeMenu={closeMenu} depth={depth + 1} />
+      )}
+    </li>
   )
 }
 
 export default function Menu({ items, label = 'Menu' }) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
-
-  useEffect(() => {
-    if (!open) return undefined
-
-    const previousOverflow = document.body.style.overflow
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setOpen(false)
-    }
-
-    document.body.style.overflow = 'hidden'
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [open])
+  const closeMenu = useCallback(() => setOpen(false), [])
 
   return (
     <nav aria-label={label} className={`sommerce-menu${open ? ' is-open' : ''}`}>
@@ -98,21 +97,9 @@ export default function Menu({ items, label = 'Menu' }) {
         <span>{label}</span>
       </button>
 
-      <button
-        aria-label="Close menu"
-        className="sommerce-menu__backdrop"
-        onClick={() => setOpen(false)}
-        tabIndex={open ? 0 : -1}
-        type="button"
-      />
-
-      <div aria-modal={open ? 'true' : undefined} className="sommerce-menu__panel" id={panelId} role={open ? 'dialog' : undefined}>
-        <div className="sommerce-menu__drawer-header">
-          <strong>MENU</strong>
-          <button aria-label="Close menu" className="sommerce-menu__close" onClick={() => setOpen(false)} type="button">×</button>
-        </div>
-        <MenuItems items={items} closeMenu={() => setOpen(false)} />
-      </div>
+      <MobileDrawer id={panelId} onClose={closeMenu} open={open} title="MENU">
+        <MenuItems items={items} closeMenu={closeMenu} />
+      </MobileDrawer>
     </nav>
   )
 }

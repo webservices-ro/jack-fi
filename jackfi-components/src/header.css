@@ -68,7 +68,7 @@
 .sommerce-menu__toggle-icon { display: grid; gap: 4px; width: 20px; }
 .sommerce-menu__toggle-icon i { background: currentColor; display: block; height: 2px; transition: transform 160ms ease, opacity 160ms ease; }
 .sommerce-menu__panel { overflow: visible; position: relative; }
-.sommerce-menu__backdrop, .sommerce-menu__drawer-header { display: none; }
+.jackfi-drawer__backdrop, .jackfi-drawer__header { display: none; }
 .sommerce-menu__list { list-style: none; margin: 0; padding: 0; }
 .sommerce-menu__panel > .sommerce-menu__list { align-items: stretch; display: flex; flex-wrap: nowrap; }
 .sommerce-menu__item { margin: 0; padding: 0; position: relative; }
@@ -89,6 +89,7 @@
 .sommerce-menu__item.is-current > .sommerce-menu__link { color: #ef241d; }
 .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item:last-child > .sommerce-menu__link { color: #f11; }
 .sommerce-menu__arrow { border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #aaa; height: 0; width: 0; }
+.sommerce-menu__submenu-toggle { display: none; }
 .sommerce-menu__item > .sommerce-menu__list {
   background: #222; border: 1px solid #070707; box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
   display: none; left: 0; min-width: 220px; position: absolute; top: 100%; z-index: 20;
@@ -150,14 +151,25 @@
   .sommerce-menu__panel > .sommerce-menu__list { display: block; }
   .sommerce-menu__item > .sommerce-menu__list,
   .sommerce-menu__list[data-depth]:not([data-depth='0']) .sommerce-menu__item > .sommerce-menu__list {
-    border: 0; border-left: 1px solid #555; box-shadow: none; display: block; left: auto;
+    border: 0; border-left: 1px solid #555; box-shadow: none; display: none; left: auto;
     margin-left: 15px; min-width: 0; position: static;
+  }
+  .sommerce-menu__item.is-submenu-open > .sommerce-menu__list,
+  .sommerce-menu__list[data-depth]:not([data-depth='0']) .sommerce-menu__item.is-submenu-open > .sommerce-menu__list {
+    display: block;
   }
   .sommerce-menu__link, .sommerce-menu__list[data-depth]:not([data-depth='0']) .sommerce-menu__link { border: 0; min-height: 42px; }
   .sommerce-menu__link, .sommerce-menu__list[data-depth]:not([data-depth='0']) .sommerce-menu__link {
     font-size: 15px; padding: 10px 16px;
   }
-  .sommerce-menu__arrow { display: none; }
+  .sommerce-menu__item.has-children > .sommerce-menu__link { padding-right: 54px; }
+  .sommerce-menu__submenu-toggle {
+    align-items: center; background: transparent; border: 0; color: #ddd; cursor: pointer; display: flex;
+    height: 42px; justify-content: center; padding: 0; position: absolute; right: 4px; top: 0; width: 44px;
+    z-index: 2;
+  }
+  .sommerce-menu__submenu-toggle .sommerce-menu__arrow { display: block; transition: transform 160ms ease; }
+  .sommerce-menu__item.is-submenu-open > .sommerce-menu__submenu-toggle .sommerce-menu__arrow { transform: rotate(180deg); }
   .sommerce-menu__brand-logo { height: 38px; width: 110px; }
   .sommerce-menu__producer-heading { color: #f2f2f2; font-weight: 700; padding: 12px 16px; }
   .sommerce-menu__producer-grid .sommerce-menu__link span { display: none; }
@@ -173,6 +185,17 @@
     max-width: 100% !important; min-width: 0 !important; padding-left: 0 !important;
     padding-right: 0 !important; width: 100% !important;
   }
+  .sommerce-phone-banner {
+    align-items: center !important; background: #fff !important; box-sizing: border-box !important;
+    clear: both !important; display: flex !important; justify-content: center !important;
+    line-height: 1.2 !important; margin: 0 !important; min-height: 58px !important;
+    overflow: visible !important; padding: 10px 12px !important; position: relative !important;
+    width: 100% !important; z-index: 100000001;
+  }
+  .sommerce-phone-banner > b, .sommerce-phone-banner span {
+    align-items: center; display: flex; justify-content: center; line-height: 1.2; max-width: 100%;
+  }
+  .sommerce-phone-banner img { display: block; flex: 0 1 auto; height: auto; max-height: 42px; max-width: 100%; }
   #header, #header > [data-sommerce-header-root] {
     background-color: #171717 !important; background-image: none !important;
     box-sizing: border-box; height: calc(var(--jackfi-mobile-logo-height) + 128px) !important;
@@ -240,26 +263,30 @@
     transition: transform 220ms ease; visibility: hidden; width: min(86vw, 380px) !important; z-index: 100000003;
   }
   .sommerce-menu.is-open .sommerce-menu__panel { display: block; transform: translateX(0); visibility: visible; }
-  .sommerce-menu__backdrop {
+  .jackfi-drawer__backdrop {
     background: rgba(0,0,0,.62); border: 0; cursor: default; display: block; height: 100dvh;
     inset: 0; opacity: 0; padding: 0; pointer-events: none; position: fixed; transition: opacity 220ms ease;
     visibility: hidden; width: 100%; z-index: 100000002;
   }
-  .sommerce-menu.is-open .sommerce-menu__backdrop { opacity: 1; pointer-events: auto; visibility: visible; }
-  .sommerce-menu__drawer-header {
+  .sommerce-menu.is-open .jackfi-drawer__backdrop { opacity: 1; pointer-events: auto; visibility: visible; }
+  .jackfi-drawer__header {
     align-items: center; border-bottom: 1px solid #333; color: #fff; display: flex; font: 700 18px/1 Arial, sans-serif;
     justify-content: space-between; min-height: 72px; padding: 0 18px 0 20px; position: sticky; top: 0;
     background: #1b1b1b; z-index: 2;
   }
-  .sommerce-menu__close {
+  .jackfi-drawer__close {
     background: transparent; border: 0; color: #fff; cursor: pointer; font: 300 38px/1 Arial, sans-serif;
     padding: 4px 8px;
   }
   .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__link {
     border-bottom: 1px solid #303030; font-size: 16px; min-height: 56px; padding: 12px 20px;
   }
+  .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__submenu-toggle {
+    height: 56px; right: 8px; width: 48px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sommerce-menu__toggle-icon i, .sommerce-menu__panel, .sommerce-menu__backdrop { transition: none; }
+  .sommerce-menu__toggle-icon i, .sommerce-menu__panel, .jackfi-drawer__backdrop,
+  .sommerce-menu__submenu-toggle .sommerce-menu__arrow { transition: none; }
 }
 
