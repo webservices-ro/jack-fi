@@ -15,4 +15,8 @@
   --jackfi-color-border: #303030;
   --jackfi-color-border-strong: #070707;
   --jackfi-color-backdrop: rgba(0, 0, 0, .62);
+
+  --jackfi-control-border-color: rgba(255, 255, 255, .18);
+  --jackfi-control-border-width: 1px;
+  --jackfi-control-border-radius: 5px;
 }
