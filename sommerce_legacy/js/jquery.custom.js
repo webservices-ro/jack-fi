@@ -144,11 +144,14 @@ jQuery(document).ready(function($){
 	    );
 
         if(jQuery.fn.prettyPhoto) {
-		    jQuery("a[rel^='prettyPhoto']").prettyPhoto({
+		    jQuery("a[data-rel^='prettyPhoto']").prettyPhoto({
                 slideshow:5000,
                 autoplay_slideshow:false,
                 show_title:false,
-                deeplinking: true
+                deeplinking: true,
+                hook: 'data-rel',
+                allow_expand: false,
+                social_tools: false
             });
         }
 	}

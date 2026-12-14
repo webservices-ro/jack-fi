@@ -1,0 +1,73 @@
+.pp_pic_holder .pp_content {
+  position: relative;
+}
+
+.pp_pic_holder .pp_details {
+  position: static !important;
+}
+
+.pp_pic_holder .pp_close {
+  bottom: auto !important;
+  position: absolute !important;
+  right: 10px !important;
+  top: 10px !important;
+  z-index: 2001;
+}
+
+/* Keep the product gallery frame around the image only; the legacy theme
+ * otherwise leaves a large empty bordered block below the main image. */
+.single-product div.product div.images > a {
+  border: 0;
+  outline: 0;
+  padding: 0;
+}
+
+.single-product div.product div.images > a img {
+  height: auto;
+  max-width: 100%;
+}
+
+.single-product div.product div.images .thumbnails {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  overflow: visible;
+  padding-top: 10px;
+  width: 100%;
+}
+
+.single-product div.product div.images .thumbnails a {
+  display: inline-block;
+  float: none;
+  height: auto;
+  margin: 0;
+  width: auto;
+}
+
+.single-product div.product div.images .thumbnails a img {
+  display: block;
+  height: auto;
+  max-height: 160px;
+  max-width: 160px;
+  width: auto;
+}
+
+/* PrettyPhoto must sit above the legacy navigation when the gallery opens. */
+#nav_uber,
+.sommerce-navigation-row,
+.sommerce-menu-root,
+.sommerce-header__menu,
+#header .sommerce-header__menu,
+.sommerce-menu {
+  z-index: 100 !important;
+}
+
+.pp_overlay {
+  z-index: 2147483646 !important;
+}
+
+.pp_pic_holder,
+.ppt {
+  z-index: 2147483647 !important;
+}

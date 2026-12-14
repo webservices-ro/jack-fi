@@ -71,8 +71,12 @@ $footer_data = array(
 	
 		<script type="text/javascript">
 	        jQuery(document).ready(function($){
-	            $("a[rel^='prettyPhoto']").prettyPhoto({
-	                theme: '<?php echo yiw_get_option('portfolio_skin_lightbox') ?>'});
+	            $("a[data-rel^='prettyPhoto']").prettyPhoto({
+	                theme: '<?php echo yiw_get_option('portfolio_skin_lightbox') ?>',
+	                hook: 'data-rel',
+	                allow_expand: false,
+	                social_tools: false
+	            });
 	        });
 	    </script>         
 	    

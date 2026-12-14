@@ -22,7 +22,7 @@ global $post, $woocommerce, $product;
 else echo ""; ?>
 <?php endif; ?>
 
-		<a itemprop="image" href="<?php echo wp_get_attachment_url( get_post_thumbnail_id() ); ?>" class="zoom" rel="thumbnails" title="<?php echo get_the_title( get_post_thumbnail_id() ); ?>">
+		<a itemprop="image" href="<?php echo esc_url( wp_get_attachment_url( get_post_thumbnail_id() ) ); ?>" class="zoom" rel="prettyPhoto[product-gallery]" data-rel="prettyPhoto[product-gallery]" title="<?php echo esc_attr( get_the_title( get_post_thumbnail_id() ) ); ?>">
 <?php if ( has_post_thumbnail() ) : ?>
 <?php echo get_the_post_thumbnail( $post->ID, apply_filters( 'single_product_large_thumbnail_size', 'shop_single' ) ) ?></a>
 
