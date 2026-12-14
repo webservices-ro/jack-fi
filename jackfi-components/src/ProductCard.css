@@ -20,7 +20,7 @@
   .jackfi-product-card-root { display: block !important; height: auto !important; overflow: visible; }
   .jackfi-product-card { display: flex; flex-direction: column; height: auto !important; min-height: 0 !important; overflow: visible; padding: 7px; position: static; }
   .jackfi-product-card__image-link { display: block !important; flex: 0 0 auto; height: auto !important; overflow: visible; position: static !important; }
-  .jackfi-product-card__image { height: auto !important; max-width: 100% !important; object-fit: contain; width: 100% !important; }
+  .jackfi-product-card__image { height: auto !important; max-width: 100% !important; object-fit: contain; width: auto !important; }
   .jackfi-product-card__title,
   .jackfi-product-card__price,
   .jackfi-product-card__rating,
