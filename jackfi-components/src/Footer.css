@@ -1,0 +1,25 @@
+.jackfi-footer-fallback { box-sizing: border-box; color: #fff; display: grid; gap: 32px; grid-template-columns: 1fr 1.15fr 1.15fr 1.6fr; margin: -30px auto 0; max-width: 1176px; padding: 38px 0 48px; position: relative; width: 100%; }
+.jackfi-footer-fallback::before { background: #2b2b2b; content: ''; inset: 0 auto 0 50%; position: absolute; transform: translateX(-50%); width: 100vw; z-index: 0; }
+.jackfi-footer-fallback > * { position: relative; z-index: 1; }
+.jackfi-footer-fallback section { display: flex; flex-direction: column; gap: 9px; }
+.jackfi-footer-fallback h3 { color: #fff; font-size: 22px; line-height: 1.25; margin: 0 0 16px; }
+.jackfi-footer-fallback a { color: #80b4d7; font-size: 18px; text-decoration: none; }
+.jackfi-footer-fallback a:hover { color: #fff; }
+.jackfi-footer-fallback p { color: #fff; font-size: 18px; line-height: 1.55; margin: 0; }
+.jackfi-footer-fallback strong { color: #ef241d; font-size: 22px; line-height: 1.2; }
+.jackfi-footer-fallback section:last-child { border-left: 1px solid #aaa; padding-left: 32px; }
+.jackfi-footer-product { align-items: flex-start; flex-direction: row; gap: 12px !important; }
+.jackfi-footer-product img { border: 1px solid #ddd; flex: 0 0 64px; height: 50px; object-fit: cover; width: 64px; }
+.jackfi-footer-product span { display: flex; flex-direction: column; gap: 2px; }
+.jackfi-footer-product b { color: #80b4d7; font-size: 17px; }
+.jackfi-footer-product small { color: #666; font-size: 16px; }
+.jackfi-footer-product del { margin-right: 4px; }
+.jackfi-footer-newsletter { display: flex; flex-direction: column; gap: 12px; }
+.jackfi-footer-newsletter label { display: flex; flex-direction: column; font-weight: 700; gap: 6px; }
+.jackfi-footer-newsletter input[type='email'], .jackfi-footer-newsletter input[type='text'] { border: 1px solid #bbb; box-sizing: border-box; min-height: 38px; padding: 6px 8px; width: 100%; }
+.jackfi-footer-newsletter small { color: #666; font-size: 16px; }
+.jackfi-footer-newsletter fieldset { border: 0; display: flex; gap: 14px; margin: 0; padding: 0; }
+.jackfi-footer-newsletter fieldset label { flex-direction: row; font-weight: 400; }
+.jackfi-footer-newsletter button { align-self: flex-start; background: #fff; border: 1px solid #aaa; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: 700; padding: 10px 24px; }
+@media (max-width: 700px) { .jackfi-footer-fallback { grid-template-columns: 1fr 1fr; margin: -20px auto 0; padding: 30px 18px; width: 100%; } .jackfi-footer-fallback section:last-child { border-left: 0; padding-left: 0; } }
+@media (max-width: 450px) { .jackfi-footer-fallback { grid-template-columns: 1fr; } }

@@ -41,7 +41,7 @@ const headerData = {
 
 const footerData = {
   showFooter: true,
-  footerMainHtml: '<section><h3>Jack-fi</h3><p>Echipamente Hi-Fi și High-End pentru audiții extraordinare.</p></section><section><h3>Informații</h3><a href="#contact">Contact</a><a href="#showroom">Showroom</a></section><section><h3>Asistență</h3><a href="#livrare">Livrare</a><a href="#garantie">Garanție</a></section>',
+  footerMainHtml: '',
   copyrightHtml: '<p>© Jack-fi · Component preview</p>',
 }
 
