@@ -1,4 +1,4 @@
-import { useCallback, useId, useState } from 'react'
+import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
 import MobileDrawer from './MobileDrawer.jsx'
 
 function isProducersLabel(label = '') {
@@ -10,14 +10,30 @@ function displayLabel(label = '') {
 }
 
 function ProducersMenu({ items, closeMenu }) {
+  const menuRef = useRef(null)
   const groupedItems = items?.length === 1 && items[0].children?.length ? items[0] : null
   const heading = groupedItems?.label || 'Branduri'
   const brands = (groupedItems?.children || items || []).filter((item) => item.image)
 
+  useLayoutEffect(() => {
+    const menu = menuRef.current
+    const parent = menu?.closest('.is-producers-menu')
+    if (!menu || !parent) return undefined
+
+    const centerMenu = () => {
+      const parentLeft = parent.getBoundingClientRect().left
+      menu.style.setProperty('--sommerce-producer-center', `${window.innerWidth / 2 - parentLeft}px`)
+    }
+
+    centerMenu()
+    window.addEventListener('resize', centerMenu)
+    return () => window.removeEventListener('resize', centerMenu)
+  }, [])
+
   if (!brands.length) return null
 
   return (
-    <ul className="sommerce-menu__list sommerce-menu__producer-grid" data-depth="1">
+    <ul className="sommerce-menu__list sommerce-menu__producer-grid" data-depth="1" ref={menuRef}>
       <li className="sommerce-menu__producer-heading">{heading}</li>
       {brands.map((item) => (
         <li className="sommerce-menu__item" key={item.id ?? `${item.label}-${item.url}`}>
@@ -53,34 +69,43 @@ function MenuItems({ items, closeMenu, depth = 0, parentUrl = '' }) {
   )
 }
 
-function MenuItem({ closeMenu, depth, item }) {
+function MenuLink({ closeMenu, depth, hasChildren = false, item }) {
+  return (
+    <a
+      aria-current={item.current ? 'page' : undefined}
+      className="sommerce-menu__link"
+      href={item.url}
+      onClick={closeMenu}
+    >
+      <span>{displayLabel(item.label)}</span>
+      {hasChildren ? (
+        <span
+          aria-hidden="true"
+          className={`sommerce-menu__arrow sommerce-menu__link-arrow${depth > 0 ? ' is-sideways' : ''}`}
+        />
+      ) : null}
+    </a>
+  )
+}
+
+function ParentMenuItem({ closeMenu, depth, item }) {
   const [submenuOpen, setSubmenuOpen] = useState(false)
-  const hasChildren = Boolean(item.children?.length)
   const itemIsProducersMenu = depth === 0 && isProducersLabel(item.label)
 
   return (
     <li
-      className={`sommerce-menu__item${item.current ? ' is-current' : ''}${hasChildren ? ' has-children' : ''}${submenuOpen ? ' is-submenu-open' : ''}${itemIsProducersMenu ? ' is-producers-menu' : ''}`}
+      className={`sommerce-menu__item has-children${item.current ? ' is-current' : ''}${submenuOpen ? ' is-submenu-open' : ''}${itemIsProducersMenu ? ' is-producers-menu' : ''}`}
     >
-      <a
-        aria-current={item.current ? 'page' : undefined}
-        className="sommerce-menu__link"
-        href={item.url}
-        onClick={closeMenu}
+      <MenuLink closeMenu={closeMenu} depth={depth} hasChildren item={item} />
+      <button
+        aria-expanded={submenuOpen}
+        aria-label={`${submenuOpen ? 'Collapse' : 'Expand'} ${item.label}`}
+        className="sommerce-menu__submenu-toggle"
+        onClick={() => setSubmenuOpen((value) => !value)}
+        type="button"
       >
-        <span>{displayLabel(item.label)}</span>
-      </a>
-      {hasChildren ? (
-        <button
-          aria-expanded={submenuOpen}
-          aria-label={`${submenuOpen ? 'Collapse' : 'Expand'} ${item.label}`}
-          className="sommerce-menu__submenu-toggle"
-          onClick={() => setSubmenuOpen((value) => !value)}
-          type="button"
-        >
-          <span aria-hidden="true" className="sommerce-menu__arrow" />
-        </button>
-      ) : null}
+        <span aria-hidden="true" className="sommerce-menu__arrow" />
+      </button>
       {itemIsProducersMenu ? (
         <ProducersMenu items={item.children} closeMenu={closeMenu} />
       ) : (
@@ -88,6 +113,18 @@ function MenuItem({ closeMenu, depth, item }) {
       )}
     </li>
   )
+}
+
+function ChildMenuItem({ closeMenu, depth, item }) {
+  return (
+    <li className={`sommerce-menu__item${item.current ? ' is-current' : ''}`}>
+      <MenuLink closeMenu={closeMenu} depth={depth} item={item} />
+    </li>
+  )
+}
+
+function MenuItem(props) {
+  return props.item.children?.length ? <ParentMenuItem {...props} /> : <ChildMenuItem {...props} />
 }
 
 export default function MobileNavbar({ items, label = 'Menu' }) {

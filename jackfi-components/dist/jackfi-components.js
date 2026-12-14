@@ -1,53 +1,53 @@
-import { Fragment as e, useCallback as t, useEffect as n, useId as r, useState as i } from "react";
-import { Fragment as a, jsx as o, jsxs as s } from "react/jsx-runtime";
+import { Fragment as e, useCallback as t, useEffect as n, useId as r, useLayoutEffect as i, useRef as a, useState as o } from "react";
+import { Fragment as s, jsx as c, jsxs as l } from "react/jsx-runtime";
 // jackfi-components/src/Footer.jsx
-function c({ html: e }) {
-	return e ? /* @__PURE__ */ o("div", {
+function u({ html: e }) {
+	return e ? /* @__PURE__ */ c("div", {
 		dangerouslySetInnerHTML: { __html: e },
 		style: { display: "contents" }
 	}) : null;
 }
-function l({ data: t = {} }) {
-	let { copyrightClass: n = "", copyrightHtml: r = "", footerClass: i = "", footerMainHtml: a = "", footerSidebarHtml: l = "", newsletterHtml: u = "", showFooter: d = !0, showNewsletter: f = !1 } = t;
-	return /* @__PURE__ */ s(e, { children: [
-		f ? /* @__PURE__ */ o("div", {
+function d({ data: t = {} }) {
+	let { copyrightClass: n = "", copyrightHtml: r = "", footerClass: i = "", footerMainHtml: a = "", footerSidebarHtml: o = "", newsletterHtml: s = "", showFooter: d = !0, showNewsletter: f = !1 } = t;
+	return /* @__PURE__ */ l(e, { children: [
+		f ? /* @__PURE__ */ c("div", {
 			className: "group",
 			id: "newsletter-form",
-			children: /* @__PURE__ */ o("div", {
+			children: /* @__PURE__ */ c("div", {
 				className: "inner",
-				children: /* @__PURE__ */ o(c, { html: u })
+				children: /* @__PURE__ */ c(u, { html: s })
 			})
 		}) : null,
-		d ? /* @__PURE__ */ o("div", {
+		d ? /* @__PURE__ */ c("div", {
 			className: `group ${i}`,
 			id: "footer",
-			children: /* @__PURE__ */ s("div", {
+			children: /* @__PURE__ */ l("div", {
 				className: "inner",
 				children: [
-					/* @__PURE__ */ o("div", {
+					/* @__PURE__ */ c("div", {
 						className: "footer-main",
-						children: /* @__PURE__ */ o(c, { html: a })
+						children: /* @__PURE__ */ c(u, { html: a })
 					}),
-					l ? /* @__PURE__ */ o("div", {
+					o ? /* @__PURE__ */ c("div", {
 						className: "footer-sidebar",
-						children: /* @__PURE__ */ o(c, { html: l })
+						children: /* @__PURE__ */ c(u, { html: o })
 					}) : null,
-					/* @__PURE__ */ o("div", { className: "clear" })
+					/* @__PURE__ */ c("div", { className: "clear" })
 				]
 			})
 		}) : null,
-		/* @__PURE__ */ o("div", {
+		/* @__PURE__ */ c("div", {
 			className: `group ${n}`,
 			id: "copyright",
-			children: /* @__PURE__ */ o("div", {
+			children: /* @__PURE__ */ c("div", {
 				className: "inner group",
-				children: /* @__PURE__ */ o(c, { html: r })
+				children: /* @__PURE__ */ c(u, { html: r })
 			})
 		})
 	] });
 }
 // jackfi-components/src/MobileDrawer.jsx
-function u({ children: e, id: t, open: r, onClose: i, title: c = "MENU" }) {
+function f({ children: e, id: t, open: r, onClose: i, title: a = "MENU" }) {
 	return n(() => {
 		if (!r) return;
 		let e = document.body.style.overflow, t = (e) => {
@@ -56,22 +56,22 @@ function u({ children: e, id: t, open: r, onClose: i, title: c = "MENU" }) {
 		return document.body.style.overflow = "hidden", document.addEventListener("keydown", t), () => {
 			document.body.style.overflow = e, document.removeEventListener("keydown", t);
 		};
-	}, [r, i]), /* @__PURE__ */ s(a, { children: [/* @__PURE__ */ o("button", {
-		"aria-label": `Close ${c.toLowerCase()}`,
+	}, [r, i]), /* @__PURE__ */ l(s, { children: [/* @__PURE__ */ c("button", {
+		"aria-label": `Close ${a.toLowerCase()}`,
 		className: "jackfi-drawer__backdrop",
 		onClick: i,
 		tabIndex: r ? 0 : -1,
 		type: "button"
-	}), /* @__PURE__ */ s("div", {
-		"aria-label": c,
+	}), /* @__PURE__ */ l("div", {
+		"aria-label": a,
 		"aria-modal": r ? "true" : void 0,
 		className: "jackfi-drawer__panel sommerce-menu__panel",
 		id: t,
 		role: r ? "dialog" : void 0,
-		children: [/* @__PURE__ */ s("div", {
+		children: [/* @__PURE__ */ l("div", {
 			className: "jackfi-drawer__header",
-			children: [/* @__PURE__ */ o("strong", { children: c }), /* @__PURE__ */ o("button", {
-				"aria-label": `Close ${c.toLowerCase()}`,
+			children: [/* @__PURE__ */ c("strong", { children: a }), /* @__PURE__ */ c("button", {
+				"aria-label": `Close ${a.toLowerCase()}`,
 				className: "jackfi-drawer__close",
 				onClick: i,
 				type: "button",
@@ -81,30 +81,39 @@ function u({ children: e, id: t, open: r, onClose: i, title: c = "MENU" }) {
 	})] });
 }
 // jackfi-components/src/MobileNavbar.jsx
-function d(e = "") {
+function p(e = "") {
 	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes("producator");
 }
-function f(e = "") {
+function m(e = "") {
 	return e.replace(/^\s*-\s*/, "");
 }
-function p({ items: e, closeMenu: t }) {
-	let n = e?.length === 1 && e[0].children?.length ? e[0] : null, r = n?.label || "Branduri", i = (n?.children || e || []).filter((e) => e.image);
-	return i.length ? /* @__PURE__ */ s("ul", {
+function h({ items: e, closeMenu: t }) {
+	let n = a(null), r = e?.length === 1 && e[0].children?.length ? e[0] : null, o = r?.label || "Branduri", s = (r?.children || e || []).filter((e) => e.image);
+	return i(() => {
+		let e = n.current, t = e?.closest(".is-producers-menu");
+		if (!e || !t) return;
+		let r = () => {
+			let n = t.getBoundingClientRect().left;
+			e.style.setProperty("--sommerce-producer-center", `${window.innerWidth / 2 - n}px`);
+		};
+		return r(), window.addEventListener("resize", r), () => window.removeEventListener("resize", r);
+	}, []), s.length ? /* @__PURE__ */ l("ul", {
 		className: "sommerce-menu__list sommerce-menu__producer-grid",
 		"data-depth": "1",
-		children: [/* @__PURE__ */ o("li", {
+		ref: n,
+		children: [/* @__PURE__ */ c("li", {
 			className: "sommerce-menu__producer-heading",
-			children: r
-		}), i.map((e) => /* @__PURE__ */ o("li", {
+			children: o
+		}), s.map((e) => /* @__PURE__ */ c("li", {
 			className: "sommerce-menu__item",
-			children: /* @__PURE__ */ o("a", {
+			children: /* @__PURE__ */ c("a", {
 				"aria-label": e.label,
 				className: "sommerce-menu__link",
 				href: e.url,
 				onClick: t,
 				title: e.label,
-				children: /* @__PURE__ */ o("img", {
-					alt: f(e.label),
+				children: /* @__PURE__ */ c("img", {
+					alt: m(e.label),
 					className: "sommerce-menu__brand-logo",
 					loading: "lazy",
 					src: e.image
@@ -113,54 +122,65 @@ function p({ items: e, closeMenu: t }) {
 		}, e.id ?? `${e.label}-${e.url}`))]
 	}) : null;
 }
-function m({ items: e, closeMenu: t, depth: n = 0, parentUrl: r = "" }) {
-	return e?.length ? /* @__PURE__ */ s("ul", {
+function g({ items: e, closeMenu: t, depth: n = 0, parentUrl: r = "" }) {
+	return e?.length ? /* @__PURE__ */ l("ul", {
 		className: "sommerce-menu__list",
 		"data-depth": n,
-		children: [n > 0 && r ? /* @__PURE__ */ o("li", {
+		children: [n > 0 && r ? /* @__PURE__ */ c("li", {
 			className: "sommerce-menu__view-all",
-			children: /* @__PURE__ */ s("a", {
+			children: /* @__PURE__ */ l("a", {
 				href: r,
 				onClick: t,
-				children: ["Vezi toate ", /* @__PURE__ */ o("span", {
+				children: ["Vezi toate ", /* @__PURE__ */ c("span", {
 					"aria-hidden": "true",
 					children: "→"
 				})]
 			})
-		}) : null, e.map((e) => /* @__PURE__ */ o(h, {
+		}) : null, e.map((e) => /* @__PURE__ */ c(b, {
 			closeMenu: t,
 			depth: n,
 			item: e
 		}, e.id ?? `${n}-${e.label}-${e.url}`))]
 	}) : null;
 }
-function h({ closeMenu: e, depth: t, item: n }) {
-	let [r, a] = i(!1), c = !!n.children?.length, l = t === 0 && d(n.label);
-	return /* @__PURE__ */ s("li", {
-		className: `sommerce-menu__item${n.current ? " is-current" : ""}${c ? " has-children" : ""}${r ? " is-submenu-open" : ""}${l ? " is-producers-menu" : ""}`,
+function _({ closeMenu: e, depth: t, hasChildren: n = !1, item: r }) {
+	return /* @__PURE__ */ l("a", {
+		"aria-current": r.current ? "page" : void 0,
+		className: "sommerce-menu__link",
+		href: r.url,
+		onClick: e,
+		children: [/* @__PURE__ */ c("span", { children: m(r.label) }), n ? /* @__PURE__ */ c("span", {
+			"aria-hidden": "true",
+			className: `sommerce-menu__arrow sommerce-menu__link-arrow${t > 0 ? " is-sideways" : ""}`
+		}) : null]
+	});
+}
+function v({ closeMenu: e, depth: t, item: n }) {
+	let [r, i] = o(!1), a = t === 0 && p(n.label);
+	return /* @__PURE__ */ l("li", {
+		className: `sommerce-menu__item has-children${n.current ? " is-current" : ""}${r ? " is-submenu-open" : ""}${a ? " is-producers-menu" : ""}`,
 		children: [
-			/* @__PURE__ */ o("a", {
-				"aria-current": n.current ? "page" : void 0,
-				className: "sommerce-menu__link",
-				href: n.url,
-				onClick: e,
-				children: /* @__PURE__ */ o("span", { children: f(n.label) })
+			/* @__PURE__ */ c(_, {
+				closeMenu: e,
+				depth: t,
+				hasChildren: !0,
+				item: n
 			}),
-			c ? /* @__PURE__ */ o("button", {
+			/* @__PURE__ */ c("button", {
 				"aria-expanded": r,
 				"aria-label": `${r ? "Collapse" : "Expand"} ${n.label}`,
 				className: "sommerce-menu__submenu-toggle",
-				onClick: () => a((e) => !e),
+				onClick: () => i((e) => !e),
 				type: "button",
-				children: /* @__PURE__ */ o("span", {
+				children: /* @__PURE__ */ c("span", {
 					"aria-hidden": "true",
 					className: "sommerce-menu__arrow"
 				})
-			}) : null,
-			l ? /* @__PURE__ */ o(p, {
+			}),
+			a ? /* @__PURE__ */ c(h, {
 				items: n.children,
 				closeMenu: e
-			}) : /* @__PURE__ */ o(m, {
+			}) : /* @__PURE__ */ c(g, {
 				items: n.children,
 				closeMenu: e,
 				depth: t + 1,
@@ -169,69 +189,82 @@ function h({ closeMenu: e, depth: t, item: n }) {
 		]
 	});
 }
-function g({ items: e, label: n = "Menu" }) {
-	let [a, c] = i(!1), l = r(), d = t(() => c(!1), []);
-	return /* @__PURE__ */ s("nav", {
+function y({ closeMenu: e, depth: t, item: n }) {
+	return /* @__PURE__ */ c("li", {
+		className: `sommerce-menu__item${n.current ? " is-current" : ""}`,
+		children: /* @__PURE__ */ c(_, {
+			closeMenu: e,
+			depth: t,
+			item: n
+		})
+	});
+}
+function b(e) {
+	return e.item.children?.length ? /* @__PURE__ */ c(v, { ...e }) : /* @__PURE__ */ c(y, { ...e });
+}
+function x({ items: e, label: n = "Menu" }) {
+	let [i, a] = o(!1), s = r(), u = t(() => a(!1), []);
+	return /* @__PURE__ */ l("nav", {
 		"aria-label": n,
-		className: `sommerce-menu${a ? " is-open" : ""}`,
-		children: [/* @__PURE__ */ s("button", {
-			"aria-controls": l,
-			"aria-expanded": a,
+		className: `sommerce-menu${i ? " is-open" : ""}`,
+		children: [/* @__PURE__ */ l("button", {
+			"aria-controls": s,
+			"aria-expanded": i,
 			className: "sommerce-menu__toggle",
-			onClick: () => c((e) => !e),
+			onClick: () => a((e) => !e),
 			type: "button",
-			children: [/* @__PURE__ */ s("span", {
+			children: [/* @__PURE__ */ l("span", {
 				"aria-hidden": "true",
 				className: "sommerce-menu__toggle-icon",
 				children: [
-					/* @__PURE__ */ o("i", {}),
-					/* @__PURE__ */ o("i", {}),
-					/* @__PURE__ */ o("i", {})
+					/* @__PURE__ */ c("i", {}),
+					/* @__PURE__ */ c("i", {}),
+					/* @__PURE__ */ c("i", {})
 				]
-			}), /* @__PURE__ */ o("span", { children: n })]
-		}), /* @__PURE__ */ o(u, {
-			id: l,
-			onClose: d,
-			open: a,
+			}), /* @__PURE__ */ c("span", { children: n })]
+		}), /* @__PURE__ */ c(f, {
+			id: s,
+			onClose: u,
+			open: i,
 			title: "MENU",
-			children: /* @__PURE__ */ o(m, {
+			children: /* @__PURE__ */ c(g, {
 				items: e,
-				closeMenu: d
+				closeMenu: u
 			})
 		})]
 	});
 }
 // jackfi-components/src/Header.jsx
-function _({ data: e = {} }) {
-	let { siteName: t = "Jack-fi", homeUrl: n = "/", logoUrl: r = "", description: i = "", utilityItems: a = [], searchAction: c = "/", cart: l = null, menuItems: u = [] } = e;
-	return /* @__PURE__ */ o("div", {
+function S({ data: e = {} }) {
+	let { siteName: t = "Jack-fi", homeUrl: n = "/", logoUrl: r = "", description: i = "", utilityItems: a = [], searchAction: o = "/", cart: s = null, menuItems: u = [] } = e;
+	return /* @__PURE__ */ c("div", {
 		className: "sommerce-header",
-		children: /* @__PURE__ */ o("div", {
+		children: /* @__PURE__ */ c("div", {
 			className: "sommerce-header__container",
-			children: /* @__PURE__ */ s("div", {
+			children: /* @__PURE__ */ l("div", {
 				className: "sommerce-header__inner",
 				children: [
-					/* @__PURE__ */ s("a", {
+					/* @__PURE__ */ l("a", {
 						className: "sommerce-header__logo",
 						href: n,
 						title: t,
-						children: [r ? /* @__PURE__ */ o("img", {
+						children: [r ? /* @__PURE__ */ c("img", {
 							alt: `${t} logo`,
 							src: r
-						}) : /* @__PURE__ */ o("span", { children: t }), i && /* @__PURE__ */ o("small", { children: i })]
+						}) : /* @__PURE__ */ c("span", { children: t }), i && /* @__PURE__ */ c("small", { children: i })]
 					}),
-					/* @__PURE__ */ o("nav", {
+					/* @__PURE__ */ c("nav", {
 						"aria-label": "Utility navigation",
 						className: "sommerce-header__utility",
-						children: a.map((e) => /* @__PURE__ */ s("a", {
+						children: a.map((e) => /* @__PURE__ */ l("a", {
 							className: e.icon ? `has-icon is-${e.icon}` : "",
 							href: e.url,
 							children: [
-								e.icon === "lock" && /* @__PURE__ */ o("span", {
+								e.icon === "lock" && /* @__PURE__ */ c("span", {
 									"aria-hidden": "true",
 									children: "▣"
 								}),
-								e.icon === "contact" && /* @__PURE__ */ o("span", {
+								e.icon === "contact" && /* @__PURE__ */ c("span", {
 									"aria-hidden": "true",
 									children: "✎"
 								}),
@@ -239,48 +272,48 @@ function _({ data: e = {} }) {
 							]
 						}, `${e.label}-${e.url}`))
 					}),
-					/* @__PURE__ */ s("form", {
-						action: c,
+					/* @__PURE__ */ l("form", {
+						action: o,
 						className: "sommerce-header__search",
 						method: "get",
 						role: "search",
 						children: [
-							/* @__PURE__ */ o("label", {
+							/* @__PURE__ */ c("label", {
 								className: "screen-reader-text",
 								htmlFor: "sommerce-header-search",
 								children: "Search"
 							}),
-							/* @__PURE__ */ o("input", {
+							/* @__PURE__ */ c("input", {
 								id: "sommerce-header-search",
 								name: "s",
 								placeholder: "search",
 								type: "search"
 							}),
-							/* @__PURE__ */ o("button", {
+							/* @__PURE__ */ c("button", {
 								"aria-label": "Submit search",
 								type: "submit",
 								children: "→"
 							})
 						]
 					}),
-					l && /* @__PURE__ */ s("a", {
+					s && /* @__PURE__ */ l("a", {
 						className: "sommerce-header__cart",
-						href: l.url,
-						children: [/* @__PURE__ */ o("span", {
+						href: s.url,
+						children: [/* @__PURE__ */ c("span", {
 							"aria-hidden": "true",
 							className: "sommerce-header__cart-icon",
 							children: "🛒"
-						}), /* @__PURE__ */ s("span", { children: [
-							l.count,
+						}), /* @__PURE__ */ l("span", { children: [
+							s.count,
 							" ",
-							l.count === 1 ? "item" : "items",
+							s.count === 1 ? "item" : "items",
 							": ",
-							l.total
+							s.total
 						] })]
 					}),
-					/* @__PURE__ */ o("div", {
+					/* @__PURE__ */ c("div", {
 						className: "sommerce-header__menu",
-						children: /* @__PURE__ */ o(g, {
+						children: /* @__PURE__ */ c(x, {
 							items: u,
 							label: "MENU"
 						})
@@ -290,4 +323,4 @@ function _({ data: e = {} }) {
 		})
 	});
 }
-export { l as Footer, _ as Header, g as Menu, g as MobileNavbar, u as MobileDrawer };
+export { d as Footer, S as Header, x as Menu, x as MobileNavbar, f as MobileDrawer };
