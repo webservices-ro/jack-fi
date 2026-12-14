@@ -1,7 +1,7 @@
 {
   "name": "my-react-module",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "setup": "node scripts/setup.mjs",
@@ -10,6 +10,7 @@
     "build": "vite build",
     "build:components": "vite build --config jackfi-components/vite.config.js",
     "build:components:wp": "vite build --config jackfi-components/vite.wordpress.config.js",
+    "package:components": "npm run build:components:wp && sh scripts/package-components.sh",
     "build:all": "npm run build:components && npm run build:components:wp && npm run build:theme-menu",
     "build:theme-menu": "vite build --config vite.theme.config.js",
     "package": "npm run build && sh scripts/package-plugin.sh",
