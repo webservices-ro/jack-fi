@@ -1,11 +1,13 @@
 import { createRoot } from 'react-dom/client'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
+import ProductCard from './ProductCard.jsx'
 
 const mountedRoots = new WeakMap()
 const componentDefinitions = [
   { Component: Header, dataKey: 'header', selector: '[data-sommerce-header-root]' },
   { Component: Footer, dataKey: 'footer', selector: '[data-sommerce-footer-root]' },
+  { Component: ProductCard, dataKey: 'sommerceProductCard', selector: '[data-sommerce-product-card-root]' },
 ]
 
 function readComponentData(element, dataKey) {

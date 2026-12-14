@@ -54,25 +54,20 @@ if ($woocommerce_loop['show_products'] && have_posts()) : while (have_posts()) :
 	
 	?>
 	<li<?php echo $class; ?>>
-	
-	    <?php do_action('woocommerce_before_shop_loop_item'); ?>
-			
-		<a href="<?php the_permalink(); ?>">
-			
-			<div class="thumbnail">
-    			<?php do_action('woocommerce_before_shop_loop_item_title'); ?>
-    		
-    			<div class="thumb-shadow"></div>
-    			
-    			<strong class="<?php echo $title_position ?>"><?php the_title(); ?></strong>
-    		</div>
-			
-			<?php do_action('woocommerce_after_shop_loop_item_title'); ?>
-		
-		</a>
-
-		<?php do_action('woocommerce_after_shop_loop_item'); ?>
-		
+		<div class="jackfi-product-card-root" data-sommerce-product-card-root data-sommerce-product-card="<?php echo esc_attr( wp_json_encode( array(
+			'title' => get_the_title(),
+			'url' => get_permalink(),
+			'image' => get_the_post_thumbnail_url( $product->get_id(), 'woocommerce_thumbnail' ),
+			'imageAlt' => get_the_title(),
+			'price' => wp_strip_all_tags( $product->get_price_html() ),
+			'priceHtml' => wp_kses_post( $product->get_price_html() ),
+			'rating' => (float) ( $product->get_average_rating() ?: get_post_meta( $product->get_id(), '_wc_average_rating', true ) ),
+			'ratingCount' => max( (int) get_comments_number( $product->get_id() ), (int) get_post_meta( $product->get_id(), '_wc_review_count', true ) ),
+			'ratingHtml' => function_exists( 'wc_get_rating_html' ) ? wc_get_rating_html( (float) $product->get_average_rating(), (int) $product->get_rating_count() ) : '',
+			'detailsUrl' => get_permalink(),
+			'optionsUrl' => $product->is_type( 'variable' ) ? get_permalink() : $product->add_to_cart_url(),
+			'optionsLabel' => $product->is_type( 'variable' ) ? 'Opțiuni' : 'Adaugă în coș',
+		) ) ); ?>"></div>
 	</li><?php 
 	
 endwhile; endif;

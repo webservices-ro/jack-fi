@@ -360,4 +360,45 @@ function w({ data: e = {} }) {
 		})
 	});
 }
-export { d as Footer, w as Header, x as Menu, x as MobileNavbar, f as MobileDrawer };
+// jackfi-components/src/ProductCard.jsx
+function T({ data: e = {} }) {
+	let { image: t = "", imageAlt: n = "", title: r = "", price: i = "", url: a = "#", detailsUrl: o = a, optionsUrl: s = a } = e;
+	return /* @__PURE__ */ l("article", {
+		className: "jackfi-product-card",
+		children: [
+			/* @__PURE__ */ c("a", {
+				className: "jackfi-product-card__image-link",
+				href: a,
+				children: t && /* @__PURE__ */ c("img", {
+					className: "jackfi-product-card__image",
+					src: t,
+					alt: n || r
+				})
+			}),
+			/* @__PURE__ */ c("h2", {
+				className: "jackfi-product-card__title",
+				children: /* @__PURE__ */ c("a", {
+					href: a,
+					children: r
+				})
+			}),
+			i && /* @__PURE__ */ c("div", {
+				className: "jackfi-product-card__price",
+				children: i
+			}),
+			/* @__PURE__ */ l("div", {
+				className: "jackfi-product-card__actions",
+				children: [/* @__PURE__ */ c("a", {
+					className: "jackfi-product-card__details",
+					href: o,
+					children: "DETALII"
+				}), /* @__PURE__ */ c("a", {
+					className: "jackfi-product-card__options",
+					href: s,
+					children: "Selectează opțiunile"
+				})]
+			})
+		]
+	});
+}
+export { d as Footer, w as Header, x as Menu, x as MobileNavbar, f as MobileDrawer, T as ProductCard };

@@ -1,4 +1,4 @@
-import { Footer, Header } from '../jackfi-components/src/index.js'
+import { Footer, Header, ProductCard } from '../jackfi-components/src/index.js'
 
 const logo = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120"><text x="180" y="72" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="64" font-weight="700">Jack-<tspan fill="#ef241d">fi</tspan></text><text x="180" y="104" text-anchor="middle" fill="#ef241d" font-family="Arial,sans-serif" font-size="28">★ ★ ★ ★ ★</text></svg>`)}`
 
@@ -57,12 +57,7 @@ export default function App() {
         <h1>„Pe lângă electrostaticele Martin Logan, celelalte boxe sunt doar boxe”!</h1>
         <div className="preview-products">
           {products.map((product, index) => (
-            <article className="preview-product" key={product}>
-              <div className="preview-speaker" aria-hidden="true"><i /><span /></div>
-              <h2>{product}</h2>
-              <strong>{index === 0 ? '758999 lei' : index === 1 ? '131999 lei' : '65000 lei'}</strong>
-              <div><button type="button">DETALII</button><button className="is-primary" type="button">Selectează opțiunile</button></div>
-            </article>
+            <ProductCard key={product} data={{ title: product, price: index === 0 ? '758999 lei' : index === 1 ? '131999 lei' : '65000 lei', url: '#' }} />
           ))}
         </div>
       </main>

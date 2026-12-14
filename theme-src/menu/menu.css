@@ -15,6 +15,13 @@
   img, iframe, video, object, embed { max-width: 100% !important; }
 }
 
+@media (max-width: 700px) {
+  body #primary #content ul.products > li.product:has(.jackfi-product-card-root) {
+    display: block !important; flex: none !important; height: auto !important;
+    min-height: 0 !important; position: static !important;
+  }
+}
+
 .sommerce-slider-root { background: #080808; width: 100%; }
 .sommerce-slider { background: #080808; height: clamp(180px, 20vw, 360px); overflow: hidden; position: relative; width: 100%; }
 .sommerce-slider__track, .sommerce-slider__slide, .sommerce-slider__slide > a { display: block; height: 100%; width: 100%; }
@@ -92,8 +99,12 @@ body #primary #content ul.products::after { display: none; }
 body #primary #content ul.products > li.product {
   box-sizing: border-box; display: flex !important; flex-direction: column; float: none !important;
   flex: 0 1 calc((100% - 72px) / 5); margin: 0 !important; max-width: none !important;
-  min-height: 320px; min-width: 0 !important; padding: 7px 7px 58px !important;
+  height: 280px !important; max-height: 280px; min-height: 280px !important;
+  min-width: 0 !important; padding: 7px 7px 48px !important;
   position: relative; width: calc((100% - 72px) / 5) !important;
+}
+body #primary #content ul.products > li.product:has(.jackfi-product-card-root) {
+  height: 270px !important; min-height: 270px !important; padding: 0 !important;
 }
 body #primary #content ul.products > li.product .thumbnail { padding: 0; }
 body #primary #content ul.products > li.product img {
@@ -106,7 +117,7 @@ body #primary #content ul.products > li.product .thumbnail strong {
   overflow-wrap: anywhere; white-space: normal !important; word-break: normal;
 }
 body #primary #content ul.products > li.product .buttons {
-  align-items: stretch; bottom: 10px; box-sizing: border-box; display: flex !important; gap: 6px;
+  align-items: stretch; bottom: 0; box-sizing: border-box; display: flex !important; gap: 6px;
   left: 7px; margin: 0 !important; position: absolute; right: 7px; width: auto !important;
 }
 body #primary #content ul.products > li.product .buttons a {
@@ -139,21 +150,32 @@ body #primary #content ul.products > li.product .buttons a {
     gap: 30px 18px;
   }
   body #primary #content ul.products > li.product {
-    flex-basis: calc((100% - 18px) / 2);
+    flex-basis: calc((100% - 18px) / 2); height: 280px; min-height: 280px;
     width: calc((100% - 18px) / 2) !important;
   }
 }
 @media (max-width: 600px) {
   body #primary #content ul.products {
-    flex-direction: column; gap: 30px;
+    align-items: start; display: grid !important; gap: 0 !important; grid-template-columns: minmax(0, 1fr);
   }
   body #primary #content ul.products > li.product {
-    flex-basis: 100%; min-height: 0; padding: 14px !important; width: 100% !important;
+    display: block !important; flex: 0 0 auto !important; flex-basis: 100%; height: auto !important;
+    max-height: none !important; min-height: 0 !important;
+    margin: 0 0 5px !important; padding: 14px !important;
   }
   body #primary #content ul.products > li.product img {
     max-width: 320px; width: 100% !important;
   }
   body #primary #content ul.products > li.product .buttons {
     margin-top: 16px !important; position: static; width: 100% !important;
+  }
+  body #primary #content ul.products > li.product:has(.jackfi-product-card-root) {
+    align-self: stretch !important; box-sizing: border-box !important; display: flow-root !important;
+    flex: none !important; float: none !important; height: auto !important; min-height: 0 !important;
+    overflow: visible !important; padding: 0 !important; position: static !important; width: auto !important;
+    height: auto !important; min-height: 0 !important;
+  }
+  body #primary #content ul.products > li.product > .jackfi-product-card-root {
+    display: block !important; height: auto !important; margin: 0 0 5px !important; position: static !important;
   }
 }
