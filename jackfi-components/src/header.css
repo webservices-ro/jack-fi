@@ -26,6 +26,7 @@
 .sommerce-header__utility a { align-items: center; color: var(--jackfi-color-text); display: flex; gap: 7px; padding: 11px 9px; text-decoration: none; white-space: nowrap; }
 .sommerce-header__utility a + a::before { color: #ddd; content: '|'; margin-right: 9px; }
 .sommerce-header__utility a:hover { color: #bbb; }
+.sommerce-header__utility-icon { display: block; flex: 0 0 16px; height: 16px; width: 16px; }
 .sommerce-header__search {
   align-items: center; background: rgba(255,255,255,.2);
   border: var(--jackfi-control-border-width) solid var(--jackfi-control-border-color);
@@ -133,7 +134,8 @@
 }
 .sommerce-menu__list[data-depth]:not([data-depth='0']) .sommerce-menu__item > .sommerce-menu__list { left: 100%; top: -1px; }
 .sommerce-menu__brand-logo {
-  display: block; height: auto; max-height: 76px; max-width: 190px; object-fit: contain; width: auto;
+  aspect-ratio: auto; display: block; height: 100% !important; max-height: 100% !important;
+  max-width: 100% !important; object-fit: contain !important; object-position: center; width: 100% !important;
 }
 
 @media (min-width: 981px) {
@@ -152,7 +154,7 @@
     align-items: center; background: #080808; justify-content: center; height: 80px; min-height: 80px; padding: 6px 10px;
   }
   .sommerce-menu__item.is-producers-menu .sommerce-menu__brand-logo {
-    height: auto; max-height: 64px; max-width: 90%; object-fit: contain; width: auto;
+    height: 100% !important; max-height: 64px !important; max-width: 100% !important; width: 100% !important;
   }
 }
 
@@ -203,7 +205,7 @@
   .sommerce-menu__item.is-submenu-open > .sommerce-menu__submenu-toggle .sommerce-menu__arrow {
     border-top-color: var(--jackfi-color-primary);
   }
-  .sommerce-menu__brand-logo { height: auto; max-height: 48px; max-width: 120px; width: auto; }
+  .sommerce-menu__brand-logo { height: 100% !important; max-height: 48px !important; max-width: 100% !important; width: 100% !important; }
   .sommerce-menu__producer-heading { color: #f2f2f2; font-weight: 700; padding: 12px 16px; }
   .sommerce-menu__item.is-producers-menu.is-submenu-open > .sommerce-menu__producer-grid {
     display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 0;

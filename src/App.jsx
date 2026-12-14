@@ -31,10 +31,10 @@ const menuItems = [
 const headerData = {
   siteName: 'Jack-fi', homeUrl: '#home', logoUrl: logo,
   utilityItems: [
-    { label: 'Logout', url: '#logout', icon: 'lock' },
-    { label: 'Showroom', url: '#showroom' },
+    { label: 'Logout', url: '#logout', icon: 'logout' },
+    { label: 'Showroom', url: '#showroom', icon: 'showroom' },
     { label: 'Contact', url: '#contact', icon: 'contact' },
-    { label: 'Cum cumpăr', url: '#cum-cumpar' },
+    { label: 'Cum cumpăr', url: '#cum-cumpar', icon: 'how-to-buy' },
   ],
   searchAction: '#search', cart: { url: '#cart', count: 2, total: '196999 lei' }, menuItems,
 }

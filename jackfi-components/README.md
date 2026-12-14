@@ -34,6 +34,9 @@ import 'jackfi-components/style.css'
 }
 ```
 
+Utility icons support `login`, `logout`, `showroom`, `contact`, and `how-to-buy`.
+When `icon` is omitted, these icons are also inferred from their matching labels.
+
 The package also exports `Menu` for standalone navigation use.
 
 ## WordPress
