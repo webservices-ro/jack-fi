@@ -1077,6 +1077,51 @@ a.linkedin-small  { background:url('images/icons/small-socials/linkedin.png') no
 .nomargin{margin:0}
 .nopadding{padding:0}
 
+/* Product cards: equal row heights with actions anchored to the bottom. */
+ul.products {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.products li.product {
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.products li.product > a {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.products li.product .starwrapper {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    line-height: 16px;
+}
+
+.products li.product .star-rating {
+    display: inline-block;
+    float: none !important;
+    flex: 0 0 80px;
+}
+
+.products li.product .rating-count {
+    color: #5e6060;
+    display: inline-block;
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+.products li.product .buttons {
+    bottom: auto !important;
+    margin-top: auto !important;
+    position: static !important;
+}
+
 /* Fix Playlist */
 .wp-playlist.wp-audio-playlist, .wp-playlist.wp-video-playlist{
     width: 100%;

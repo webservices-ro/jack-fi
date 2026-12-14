@@ -11,3 +11,47 @@ License URI: http://www.gnu.org/licenses/gpl-3.0.html
 template: sommerce
 
 Below you can write your style */
+
+/* Keep product cards equal-height and their actions at the bottom. */
+ul.products {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.products li.product {
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.products li.product > a {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.products li .starwrapper {
+    line-height: 16px;
+    text-align: center;
+}
+
+.products li .star-rating {
+    display: inline-block;
+    float: none;
+    vertical-align: middle;
+}
+
+.products li .rating-count {
+    color: #5e6060;
+    display: inline-block;
+    font-size: 11px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.products li .buttons {
+    bottom: auto !important;
+    margin-top: auto !important;
+    position: static !important;
+}

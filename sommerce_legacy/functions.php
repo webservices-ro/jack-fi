@@ -506,6 +506,8 @@ if ( $count > 0 ) {
 
     echo '<span class="star-rating" title="'.sprintf(__('Rated %s out of 5', 'woocommerce'), $average).'"><span style="width:'.($average*16).'px"><span itemprop="ratingValue" class="rating">'.$average.'</span> </span></span>';
 
+    echo '<span class="rating-count">(' . intval( $count ) . ')</span>';
+
     echo '</div>';
     }
 
