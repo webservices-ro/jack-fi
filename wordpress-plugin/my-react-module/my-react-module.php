@@ -144,3 +144,54 @@ function mrm_render_shortcode() {
     return '<div data-my-react-module-root></div>';
 }
 add_shortcode('mrm', 'mrm_render_shortcode');
+
+if ( ! function_exists( 'jackfi_components_randomize_product_query' ) ) {
+	function jackfi_components_randomize_product_query( $query ) {
+		if ( isset( $_GET['orderby'] ) && '' !== $_GET['orderby'] ) {
+			return;
+		}
+
+		$query->set( 'orderby', 'rand' );
+	}
+
+	add_action( 'woocommerce_product_query', 'jackfi_components_randomize_product_query', 99 );
+
+	function jackfi_components_random_catalog_ordering_args( $args ) {
+		if ( isset( $_GET['orderby'] ) && '' !== $_GET['orderby'] ) {
+			return $args;
+		}
+
+		$args['orderby'] = 'rand';
+		$args['order']   = '';
+		return $args;
+	}
+
+	add_filter( 'woocommerce_get_catalog_ordering_args', 'jackfi_components_random_catalog_ordering_args', 99 );
+
+	function jackfi_components_random_catalog_sql_orderby( $orderby, $query ) {
+		if ( is_admin() || ! $query->is_main_query() || 'product' !== $query->get( 'post_type' ) ) {
+			return $orderby;
+		}
+
+		if ( isset( $_GET['orderby'] ) && '' !== $_GET['orderby'] && 'rand' !== $_GET['orderby'] ) {
+			return $orderby;
+		}
+
+		return 'RAND()';
+	}
+
+	add_filter( 'posts_orderby', 'jackfi_components_random_catalog_sql_orderby', 99, 2 );
+
+	function jackfi_components_random_catalog_orderby( $default_orderby ) {
+		return 'rand';
+	}
+
+	add_filter( 'woocommerce_default_catalog_orderby', 'jackfi_components_random_catalog_orderby' );
+
+	function jackfi_components_catalog_orderby_options( $options ) {
+		$options = array( 'rand' => 'Default' ) + $options;
+		return $options;
+	}
+
+	add_filter( 'woocommerce_catalog_orderby', 'jackfi_components_catalog_orderby_options' );
+}
