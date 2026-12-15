@@ -147,7 +147,7 @@ body #primary #content ul.products > li.product .buttons a {
   }
   .sommerce-storefront .layout-sidebar-left #sidebar { margin-bottom: 30px; }
   body #primary #content ul.products {
-    gap: 30px 18px;
+    display: grid !important; gap: 8px !important; grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   body #primary #content ul.products > li.product {
     flex-basis: calc((100% - 18px) / 2); height: 280px; min-height: 280px;
@@ -156,26 +156,29 @@ body #primary #content ul.products > li.product .buttons a {
 }
 @media (max-width: 600px) {
   body #primary #content ul.products {
-    align-items: start; display: grid !important; gap: 0 !important; grid-template-columns: minmax(0, 1fr);
+    align-items: start; display: grid !important; gap: 8px !important; grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   body #primary #content ul.products > li.product {
-    display: block !important; flex: 0 0 auto !important; flex-basis: 100%; height: auto !important;
-    max-height: none !important; min-height: 0 !important;
+    display: block !important; flex: 0 0 auto !important; flex-basis: 100%; height: calc((100vw - 32px) / 2 * 2);
+    max-height: none !important; min-height: 0;
     margin: 0 0 5px !important; padding: 14px !important;
   }
   body #primary #content ul.products > li.product img {
-    height: auto !important; max-width: 100% !important; width: auto !important;
+    height: auto !important; max-width: 100% !important; width: 100% !important;
   }
   body #primary #content ul.products > li.product .buttons {
     margin-top: 16px !important; position: static; width: 100% !important;
   }
   body #primary #content ul.products > li.product:has(.jackfi-product-card-root) {
     align-self: stretch !important; box-sizing: border-box !important; display: flow-root !important;
-    flex: none !important; float: none !important; height: auto !important; min-height: 0 !important;
+    flex: none !important; float: none !important; height: calc((100vw - 32px) / 2 * 2); min-height: 0;
     overflow: visible !important; padding: 0 !important; position: static !important; width: auto !important;
     height: auto !important; min-height: 0 !important;
   }
   body #primary #content ul.products > li.product > .jackfi-product-card-root {
-    display: block !important; height: auto !important; margin: 0 0 5px !important; position: static !important;
+    display: block !important; height: 100%; margin: 0; position: static;
+  }
+  body #primary #content ul.products > li.product:nth-child(odd):last-child {
+    grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px) !important;
   }
 }

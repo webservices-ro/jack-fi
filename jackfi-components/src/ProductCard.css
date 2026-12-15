@@ -20,7 +20,7 @@
   .jackfi-product-card-root { display: block !important; height: auto !important; overflow: visible; }
   .jackfi-product-card { display: flex; flex-direction: column; height: auto !important; min-height: 0 !important; overflow: visible; padding: 7px; position: static; }
   .jackfi-product-card__image-link { display: block !important; flex: 0 0 auto; height: auto !important; overflow: visible; position: static !important; }
-  .jackfi-product-card__image { height: auto !important; max-width: 100% !important; object-fit: contain; width: auto !important; }
+  .jackfi-product-card__image { height: auto !important; max-width: 100% !important; object-fit: contain; width: 100% !important; }
   .jackfi-product-card__title,
   .jackfi-product-card__price,
   .jackfi-product-card__rating,
@@ -30,13 +30,15 @@
 }
 
 @media (max-width: 700px) {
-  .jackfi-product-card-root { display: block !important; height: auto !important; position: static !important; }
+  .jackfi-product-card-root { display: block !important; height: 100% !important; position: static !important; }
   .jackfi-product-card {
-    display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; height: auto !important;
-    min-height: 0 !important; position: static !important;
+    display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; height: 100% !important;
+    min-height: 0 !important; padding-bottom: 65px; position: relative !important;
   }
   .jackfi-product-card > * { float: none !important; position: static !important; }
-  .jackfi-product-card__actions { position: static !important; }
+  .jackfi-product-card .jackfi-product-card__actions {
+    bottom: 5px; display: flex; left: 7px; margin: 0; position: absolute !important; right: 7px;
+  }
 }
 
 @media (min-width: 701px) {
