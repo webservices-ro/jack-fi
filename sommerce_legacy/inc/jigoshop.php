@@ -201,7 +201,6 @@ function yiw_size_images_style() {
 	.products li a img { width:<?php echo yiw_shop_small_w() ?>px !important;height:<?php echo yiw_shop_small_h() ?>px !important; }
 	div.product div.images { width:<?php echo ( yiw_shop_large_w() + 14 ) / 750 * 100 ?>%; }
 	.layout-sidebar-no div.product div.images { width:<?php echo ( yiw_shop_large_w() + 14 ) / 960 * 100 ?>%; }
-	div.product div.images img { width:<?php echo yiw_shop_large_w() ?>px; }
 	.layout-sidebar-no div.product div.summary { width:<?php echo ( 960 - ( yiw_shop_large_w() + 14 ) - 20 ) / 960 * 100 ?>%; }
 	.layout-sidebar-right div.product div.summary, .layout-sidebar-left div.product div.summary { width:<?php echo ( 750 - ( yiw_shop_large_w() + 14 ) - 20 ) / 750 * 100 ?>%; }
 	<?php                

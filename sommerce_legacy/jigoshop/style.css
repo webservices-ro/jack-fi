@@ -174,7 +174,7 @@ div.product div.images a {
   padding: 6px;
   display: block;
 }
-div.product div.images img {
+div.product div.images > a > img {
   display: block;
   margin-bottom:0;
 }

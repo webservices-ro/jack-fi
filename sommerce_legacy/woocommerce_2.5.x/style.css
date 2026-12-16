@@ -33,7 +33,7 @@ div.product p.price del{font-size:12px;color:#000;}
 div.product p.stock{font-size:0.92em;float:left;padding:20px 10px 10px 20px;}
 div.product div.images{float:left;width:314px;margin-bottom:10px;position:relative;}
 div.product div.images a{border:1px solid #ddd;background:#fff;padding:6px;display:block;}
-div.product div.images img{margin-bottom:0;display:block;}
+div.product div.images > a > img{margin-bottom:0;display:block;}
 div.product div.imagini img{clear:left;margin-left:1px;width:90px;height:90px;float:left;}
 div.product div.imaginatie img{margin-left:1px;float:left;}
 div.product div.descrierebundle img{clear:left;margin-left:1px;float:right;}

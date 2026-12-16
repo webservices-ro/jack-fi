@@ -207,7 +207,7 @@ div.product div.images a {
     margin: 0;
 }
 
-div.product div.images img {
+div.product div.images > a > img {
     margin-bottom:0;
     display: block;
 }
