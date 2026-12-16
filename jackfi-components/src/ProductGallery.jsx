@@ -61,10 +61,14 @@ export default function ProductGallery({ data = {} }) {
         <strong className="jackfi-product-gallery__counter">{selected + 1} / {images.length}</strong>
         <h2 className="jackfi-product-gallery__title">{title}</h2>
         <button className="jackfi-product-gallery__close" type="button" onClick={() => setOpen(false)} aria-label="Închide">×</button>
-        <div className={`jackfi-product-gallery__viewer${enlarged ? ' is-pannable' : ''}`} onMouseMove={panImage} onMouseLeave={() => enlarged && setPan({ x: 0, y: 0 })} onTouchStart={startSwipe} onTouchEnd={finishSwipe}>
-          <button className="jackfi-product-gallery__enlarge" type="button" onClick={toggleEnlarged} aria-label="Mărește imaginea">⌕</button>
-          {images.length > 1 && <><button className="jackfi-product-gallery__arrow is-previous" type="button" onClick={() => move(-1)} aria-label="Imaginea anterioară">‹</button><button className="jackfi-product-gallery__arrow is-next" type="button" onClick={() => move(1)} aria-label="Imaginea următoare">›</button></>}
-          <img src={image.src} alt={image.alt || title} style={{ transform: `translate(${pan.x}%, ${pan.y}%)` }} />
+        <div className="jackfi-product-gallery__viewer-row">
+          <div className={`jackfi-product-gallery__viewer${enlarged ? ' is-pannable' : ''}`} onMouseMove={panImage} onMouseLeave={() => enlarged && setPan({ x: 0, y: 0 })} onTouchStart={startSwipe} onTouchEnd={finishSwipe}>
+            {images.length > 1 && <><button className="jackfi-product-gallery__arrow is-previous" type="button" onClick={() => move(-1)} aria-label="Imaginea anterioară">‹</button><button className="jackfi-product-gallery__arrow is-next" type="button" onClick={() => move(1)} aria-label="Imaginea următoare">›</button></>}
+            <div className="jackfi-product-gallery__image-control">
+              <img src={image.src} alt={image.alt || title} style={{ transform: `translate(${pan.x}%, ${pan.y}%)` }} />
+              <button className="jackfi-product-gallery__enlarge" type="button" onClick={toggleEnlarged} aria-label="Mărește imaginea">⌕</button>
+            </div>
+          </div>
         </div>
         {images.length > 1 && tiles('jackfi-product-gallery__tiles--modal')}
       </div>
