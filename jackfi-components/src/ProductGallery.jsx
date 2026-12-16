@@ -6,6 +6,7 @@ export default function ProductGallery({ data = {} }) {
   const [selected, setSelected] = useState(0)
   const [open, setOpen] = useState(false)
   const [enlarged, setEnlarged] = useState(false)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
   const image = images[selected] || images[0]
   useEffect(() => {
     if (!open) return undefined
@@ -14,7 +15,15 @@ export default function ProductGallery({ data = {} }) {
     return () => document.removeEventListener('keydown', close)
   }, [open])
   if (!image) return null
-  const choose = (index) => { setSelected(index); setEnlarged(false) }
+  const choose = (index) => { setSelected(index); setEnlarged(false); setPan({ x: 0, y: 0 }) }
+  const toggleEnlarged = () => { setEnlarged((value) => !value); setPan({ x: 0, y: 0 }) }
+  const panImage = (event) => {
+    if (!enlarged) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width
+    const y = (event.clientY - bounds.top) / bounds.height
+    setPan({ x: (0.5 - x) * 40, y: (0.5 - y) * 40 })
+  }
   const move = (offset) => choose((selected + offset + images.length) % images.length)
   const tiles = (className = '') => <div className={`jackfi-product-gallery__tiles ${className}`}>
     {images.map((item, index) => <button className={index === selected ? 'is-selected' : ''} type="button" key={`${className}-${item.src}-${index}`} onClick={() => choose(index)} aria-label={`Imaginea ${index + 1}`}><img src={item.src} alt="" /></button>)}
@@ -27,10 +36,10 @@ export default function ProductGallery({ data = {} }) {
         <strong className="jackfi-product-gallery__counter">{selected + 1} / {images.length}</strong>
         <h2 className="jackfi-product-gallery__title">{title}</h2>
         <button className="jackfi-product-gallery__close" type="button" onClick={() => setOpen(false)} aria-label="Închide">×</button>
-        <div className="jackfi-product-gallery__viewer">
-          <button className="jackfi-product-gallery__enlarge" type="button" onClick={() => setEnlarged((value) => !value)} aria-label="Mărește imaginea">⌕</button>
+        <div className={`jackfi-product-gallery__viewer${enlarged ? ' is-pannable' : ''}`} onMouseMove={panImage} onMouseLeave={() => enlarged && setPan({ x: 0, y: 0 })}>
+          <button className="jackfi-product-gallery__enlarge" type="button" onClick={toggleEnlarged} aria-label="Mărește imaginea">⌕</button>
           {images.length > 1 && <><button className="jackfi-product-gallery__arrow is-previous" type="button" onClick={() => move(-1)} aria-label="Imaginea anterioară">‹</button><button className="jackfi-product-gallery__arrow is-next" type="button" onClick={() => move(1)} aria-label="Imaginea următoare">›</button></>}
-          <img src={image.src} alt={image.alt || title} />
+          <img src={image.src} alt={image.alt || title} style={{ transform: `translate(${pan.x}%, ${pan.y}%)` }} />
         </div>
         {images.length > 1 && tiles('jackfi-product-gallery__tiles--modal')}
       </div>

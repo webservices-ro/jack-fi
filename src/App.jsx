@@ -2,7 +2,6 @@ import { Footer, Header, ProductCard } from '../jackfi-components/src/index.js'
 import ProductGallery from '../jackfi-components/src/ProductGallery.jsx'
 const testImageFiles = import.meta.glob('../test-images/*.{jpg,jpeg,png}', { eager: true, query: '?url', import: 'default' })
 const testImageUrls = Object.entries(testImageFiles)
-  .filter(([file]) => !/[-_]\d+x\d+\./.test(file))
   .sort(([first], [second]) => first.localeCompare(second))
   .map(([, url]) => url)
 
