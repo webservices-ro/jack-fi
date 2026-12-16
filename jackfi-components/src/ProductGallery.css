@@ -14,3 +14,5 @@
 .jackfi-product-gallery__viewer.is-enlarged>img{height:auto!important;max-height:none!important;max-width:none!important;width:140%!important}
 .jackfi-product-gallery__enlarge{background:#fff;border:1px solid #aaa;border-radius:50%;cursor:pointer;font-size:23px;height:40px;left:12px;position:absolute;top:12px;width:40px;z-index:1}
 .jackfi-product-gallery__tiles--modal{padding-bottom:4px}
+.jackfi-product-gallery__modal.is-enlarged{padding:8px}.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__dialog{max-height:99vh;max-width:1600px;width:99vw}.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__viewer{height:88vh}
+.jackfi-product-gallery__arrow{align-items:center;background:#fff;border:1px solid #aaa;border-radius:50%;cursor:pointer;display:flex;font-size:42px;height:48px;justify-content:center;line-height:1;position:absolute;top:50%;transform:translateY(-50%);width:48px;z-index:2}.jackfi-product-gallery__arrow.is-previous{left:12px}.jackfi-product-gallery__arrow.is-next{right:12px}

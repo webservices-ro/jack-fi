@@ -6,4 +6,4 @@ wordpress-plugin/*/dist/
 .env.local
 .env.*.local
 ./jackfi-components/
-./sommerce_legacy/
+sommerce_legacy/

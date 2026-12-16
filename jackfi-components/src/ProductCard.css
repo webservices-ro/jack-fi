@@ -1,6 +1,6 @@
 .jackfi-product-card-root { height: auto; }
 .jackfi-product-card { background: #fff; box-shadow: 0 0 20px rgba(0, 0, 0, .18); box-sizing: border-box; display: flex; flex-direction: column; height: auto; padding: 7px; position: relative; text-align: center; }
-.jackfi-product-card__image-link { background: #fff; border: 0; box-sizing: border-box; cursor: zoom-in; display: block; flex: 0 0 150px; padding: 0; width: 100%; }
+.jackfi-product-card__image-link { background: #fff; border: 0; box-sizing: border-box; cursor: pointer; display: block; flex: 0 0 150px; padding: 0; width: 100%; }
 .jackfi-product-card__image { border: 0 !important; display: block; height: 136px; margin: 0 auto; max-width: 150px; object-fit: contain; width: 100%; }
 .jackfi-gallery { align-items: center; background: #000b; display: flex; inset: 0; justify-content: center; padding: 24px; position: fixed; z-index: 100000010; }
 .jackfi-gallery__panel { background: #fff; box-shadow: 0 16px 50px #0008; display: flex; flex-direction: column; height: min(90vh, 900px); max-width: min(1100px, 94vw); width: 100%; }

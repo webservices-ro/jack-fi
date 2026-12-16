@@ -15,12 +15,13 @@ export default function ProductGallery({ data = {} }) {
   }, [open])
   if (!image) return null
   const choose = (index) => { setSelected(index); setEnlarged(false) }
+  const move = (offset) => choose((selected + offset + images.length) % images.length)
   const tiles = (prefix = '') => <div className={`jackfi-product-gallery__tiles${prefix ? ` ${prefix}` : ''}`}>
     {images.map((item, index) => <button className={index === selected ? 'is-selected' : ''} type="button" key={`${prefix}-${item.src}-${index}`} onClick={() => choose(index)} aria-label={`Imaginea ${index + 1}`}><img src={item.src} alt="" /></button>)}
   </div>
   return <div className="jackfi-product-gallery">
     <button className="jackfi-product-gallery__main" type="button" onClick={() => setOpen(true)} aria-label={`Mărește imaginea pentru ${title}`}><img src={image.src} alt={image.alt || title} /></button>
     {images.length > 1 && tiles()}
-    {open && <div className="jackfi-product-gallery__modal" role="dialog" aria-modal="true" aria-label={title} onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}><div className="jackfi-product-gallery__dialog"><h2>{title}</h2><button className="jackfi-product-gallery__close" type="button" onClick={() => setOpen(false)} aria-label="Închide">×</button><div className={`jackfi-product-gallery__viewer${enlarged ? ' is-enlarged' : ''}`}><button className="jackfi-product-gallery__enlarge" type="button" onClick={() => setEnlarged((value) => !value)} aria-label="Mărește imaginea">{enlarged ? '↙' : '↗'}</button><img src={image.src} alt={image.alt || title} /></div>{images.length > 1 && tiles('jackfi-product-gallery__tiles--modal')}</div></div>}
+    {open && <div className={`jackfi-product-gallery__modal${enlarged ? ' is-enlarged' : ''}`} role="dialog" aria-modal="true" aria-label={title} onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}><div className="jackfi-product-gallery__dialog"><h2>{title}</h2><button className="jackfi-product-gallery__close" type="button" onClick={() => setOpen(false)} aria-label="Închide">×</button><div className="jackfi-product-gallery__viewer"><button className="jackfi-product-gallery__enlarge" type="button" onClick={() => setEnlarged((value) => !value)} aria-label="Mărește fereastra">{enlarged ? '↙' : '↗'}</button>{images.length > 1 && <><button className="jackfi-product-gallery__arrow is-previous" type="button" onClick={() => move(-1)} aria-label="Imaginea anterioară">‹</button><button className="jackfi-product-gallery__arrow is-next" type="button" onClick={() => move(1)} aria-label="Imaginea următoare">›</button></>}<img src={image.src} alt={image.alt || title} /></div>{images.length > 1 && tiles('jackfi-product-gallery__tiles--modal')}</div></div>}
   </div>
 }
