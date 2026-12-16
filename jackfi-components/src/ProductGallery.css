@@ -361,6 +361,19 @@
   max-width: 100%;
   width: auto;
 }
+.jackfi-product-gallery-root .jackfi-product-gallery__main {
+  align-items: center;
+  display: flex;
+  height: min(620px, 62vw);
+  justify-content: center;
+  overflow: hidden;
+}
+.jackfi-product-gallery-root .jackfi-product-gallery__main img {
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
 .jackfi-product-gallery-root .jackfi-product-gallery__tiles img {
   height: 100%;
   max-height: none;
@@ -369,6 +382,9 @@
   width: 100%;
 }
 @media (max-width: 600px) {
+  .jackfi-product-gallery-root .jackfi-product-gallery__main {
+    height: min(500px, 115vw);
+  }
   .jackfi-product-gallery__tiles--modal {
     grid-template-columns: repeat(auto-fit, 70px);
     max-height: 130px;
