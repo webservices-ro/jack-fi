@@ -74,7 +74,8 @@ $footer_data = array(
 	            $("a[data-rel^='prettyPhoto']").prettyPhoto({
 	                theme: '<?php echo yiw_get_option('portfolio_skin_lightbox') ?>',
 	                hook: 'data-rel',
-	                allow_expand: false,
+	                allow_expand: true,
+	                show_title: true,
 	                social_tools: false
 	            });
 	        });

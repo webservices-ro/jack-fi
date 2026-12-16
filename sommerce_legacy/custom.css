@@ -14,6 +14,102 @@
   z-index: 2001;
 }
 
+.pp_pic_holder .pp_expand,
+.pp_pic_holder .pp_contract {
+  background: #fff !important;
+  border: 1px solid #bbb;
+  border-radius: 50%;
+  color: #555;
+  display: block !important;
+  font-size: 0;
+  height: 38px !important;
+  left: 12px !important;
+  right: auto !important;
+  text-indent: 0 !important;
+  top: 12px !important;
+  width: 38px !important;
+  z-index: 2001;
+}
+
+.pp_pic_holder .pp_expand::after,
+.pp_pic_holder .pp_contract::after {
+  content: '↗';
+  font-size: 22px;
+  line-height: 36px;
+  text-align: center;
+}
+
+.pp_pic_holder .pp_contract::after {
+  content: '↙';
+}
+
+/* Product lightbox: center the title, use the bottom area for thumbnails,
+ * and remove the legacy play/previous/next controls. */
+.pp_pic_holder .ppt {
+  display: block !important;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 !important;
+  text-align: center;
+  width: 100% !important;
+}
+
+.pp_pic_holder .pp_nav {
+  display: none !important;
+}
+
+.pp_pic_holder .pp_gallery {
+  bottom: 12px;
+  display: block !important;
+  left: 50%;
+  margin: 0 !important;
+  position: absolute;
+  top: auto;
+  transform: translateX(-50%);
+  z-index: 2000;
+}
+
+.pp_pic_holder .pp_description {
+  display: none !important;
+}
+
+.pp_pic_holder .pp_gallery ul {
+  display: flex;
+  float: none;
+  gap: 10px;
+  height: 76px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.pp_pic_holder .pp_gallery li {
+  float: none;
+  height: 76px;
+  margin: 0;
+  width: 104px;
+}
+
+.pp_pic_holder .pp_gallery li a {
+  background: #fff;
+  border: 2px solid #999;
+  box-sizing: border-box;
+  height: 76px;
+  padding: 2px;
+  width: 104px;
+}
+
+.pp_pic_holder .pp_gallery li.selected a {
+  border-color: #111;
+}
+
+.pp_pic_holder .pp_gallery li a img {
+  display: block !important;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
 /* Keep the product gallery frame around the image only; the legacy theme
  * otherwise leaves a large empty bordered block below the main image. */
 .single-product div.product div.images > a {

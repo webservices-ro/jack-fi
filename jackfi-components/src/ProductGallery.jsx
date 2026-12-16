@@ -1,0 +1,26 @@
+import { useEffect, useState } from 'react'
+import './ProductGallery.css'
+
+export default function ProductGallery({ data = {} }) {
+  const { title = '', images = [] } = data
+  const [selected, setSelected] = useState(0)
+  const [open, setOpen] = useState(false)
+  const [enlarged, setEnlarged] = useState(false)
+  const image = images[selected] || images[0]
+  useEffect(() => {
+    if (!open) return undefined
+    const close = (event) => event.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', close)
+    return () => document.removeEventListener('keydown', close)
+  }, [open])
+  if (!image) return null
+  const choose = (index) => { setSelected(index); setEnlarged(false) }
+  const tiles = (prefix = '') => <div className={`jackfi-product-gallery__tiles${prefix ? ` ${prefix}` : ''}`}>
+    {images.map((item, index) => <button className={index === selected ? 'is-selected' : ''} type="button" key={`${prefix}-${item.src}-${index}`} onClick={() => choose(index)} aria-label={`Imaginea ${index + 1}`}><img src={item.src} alt="" /></button>)}
+  </div>
+  return <div className="jackfi-product-gallery">
+    <button className="jackfi-product-gallery__main" type="button" onClick={() => setOpen(true)} aria-label={`Mărește imaginea pentru ${title}`}><img src={image.src} alt={image.alt || title} /></button>
+    {images.length > 1 && tiles()}
+    {open && <div className="jackfi-product-gallery__modal" role="dialog" aria-modal="true" aria-label={title} onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}><div className="jackfi-product-gallery__dialog"><h2>{title}</h2><button className="jackfi-product-gallery__close" type="button" onClick={() => setOpen(false)} aria-label="Închide">×</button><div className={`jackfi-product-gallery__viewer${enlarged ? ' is-enlarged' : ''}`}><button className="jackfi-product-gallery__enlarge" type="button" onClick={() => setEnlarged((value) => !value)} aria-label="Mărește imaginea">{enlarged ? '↙' : '↗'}</button><img src={image.src} alt={image.alt || title} /></div>{images.length > 1 && tiles('jackfi-product-gallery__tiles--modal')}</div></div>}
+  </div>
+}

@@ -1,7 +1,22 @@
 .jackfi-product-card-root { height: auto; }
 .jackfi-product-card { background: #fff; box-shadow: 0 0 20px rgba(0, 0, 0, .18); box-sizing: border-box; display: flex; flex-direction: column; height: auto; padding: 7px; position: relative; text-align: center; }
-.jackfi-product-card__image-link { background: #fff; border: 0; box-sizing: border-box; display: block; flex: 0 0 150px; padding: 0; width: 100%; }
+.jackfi-product-card__image-link { background: #fff; border: 0; box-sizing: border-box; cursor: zoom-in; display: block; flex: 0 0 150px; padding: 0; width: 100%; }
 .jackfi-product-card__image { border: 0 !important; display: block; height: 136px; margin: 0 auto; max-width: 150px; object-fit: contain; width: 100%; }
+.jackfi-gallery { align-items: center; background: #000b; display: flex; inset: 0; justify-content: center; padding: 24px; position: fixed; z-index: 100000010; }
+.jackfi-gallery__panel { background: #fff; box-shadow: 0 16px 50px #0008; display: flex; flex-direction: column; height: min(90vh, 900px); max-width: min(1100px, 94vw); width: 100%; }
+.jackfi-gallery__header { align-items: center; border-bottom: 1px solid #ddd; display: flex; flex: 0 0 auto; justify-content: center; min-height: 58px; padding: 8px 60px; position: relative; }
+.jackfi-gallery__header h2 { color: #242424; font-size: 19px; line-height: 1.25; margin: 0; text-align: center; }
+.jackfi-gallery__close { background: #eee; border: 1px solid #bbb; border-radius: 50%; color: #555; cursor: pointer; font-size: 27px; height: 36px; line-height: 28px; padding: 0; width: 36px; }
+.jackfi-gallery__header .jackfi-gallery__close { position: absolute; right: 14px; }
+.jackfi-gallery__stage { align-items: center; background: #fff; display: flex; flex: 1; justify-content: center; min-height: 0; overflow: auto; padding: 20px; position: relative; }
+.jackfi-gallery__stage img { height: 100%; max-height: 100%; max-width: 100%; object-fit: contain; width: 100%; }
+.jackfi-gallery__stage.is-enlarged { align-items: flex-start; justify-content: flex-start; }
+.jackfi-gallery__stage.is-enlarged img { height: auto; max-height: none; max-width: none; width: 140%; }
+.jackfi-gallery__enlarge { background: #fffffff2; border: 1px solid #ccc; border-radius: 4px; color: #444; cursor: pointer; font-size: 24px; height: 42px; left: 14px; line-height: 1; padding: 0; position: absolute; top: 14px; width: 42px; z-index: 1; }
+.jackfi-gallery__thumbnails { align-items: center; display: flex; flex: 0 0 auto; gap: 10px; justify-content: center; overflow-x: auto; padding: 14px 20px 18px; }
+.jackfi-gallery__thumbnail { background: #fff; border: 2px solid #aaa; border-radius: 3px; cursor: pointer; height: 76px; padding: 2px; width: 104px; }
+.jackfi-gallery__thumbnail.is-selected { border-color: #111; }
+.jackfi-gallery__thumbnail img { display: block; height: 100%; object-fit: contain; width: 100%; }
 .jackfi-product-card__title { font-size: 13px; font-weight: normal; line-height: 1.25; margin: 8px 0 3px; }
 .jackfi-product-card__title a { color: inherit; text-decoration: none; }
 .jackfi-product-card__price { color: #666; font-size: 13px; font-weight: bold; line-height: 1.4; margin: 0 0 1px; }
@@ -39,6 +54,12 @@
   .jackfi-product-card .jackfi-product-card__actions {
     bottom: 5px; display: flex; left: 7px; margin: 0; position: absolute !important; right: 7px;
   }
+}
+@media (max-width: 600px) {
+  .jackfi-gallery { padding: 10px; }
+  .jackfi-gallery__panel { height: 94vh; max-width: 100%; }
+  .jackfi-gallery__header h2 { font-size: 16px; }
+  .jackfi-gallery__stage { padding: 10px; }
 }
 
 @media (min-width: 701px) {

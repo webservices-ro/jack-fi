@@ -66,10 +66,14 @@ export default function ProductCard({ data = {} }) {
   const galleryItems = imageItems
     .map((item) => typeof item === 'string' ? { src: item } : item)
     .filter((item) => item?.src || item?.url || item?.image)
+  const firstImage = galleryItems[0]
+  const firstImageSrc = firstImage?.src || firstImage?.url || firstImage?.image
+  const firstImageAlt = firstImage?.alt || imageAlt || title
+
   return (
     <article className={`jackfi-product-card${ratingCount > 0 || rating > 0 || ratingHtml ? ' has-reviews' : ''}`}>
       {galleryItems.length > 0 && <a className="jackfi-product-card__image-link" href={url}>
-        <img className="jackfi-product-card__image" src={galleryItems[0].src || galleryItems[0].url || galleryItems[0].image} alt={galleryItems[0].alt || imageAlt || title} />
+        <img className="jackfi-product-card__image" src={firstImageSrc} alt={firstImageAlt} />
       </a>}
       <h2 className="jackfi-product-card__title"><a href={url}>{title}</a></h2>
       {(priceHtml || price) && (

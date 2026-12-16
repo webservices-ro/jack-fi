@@ -22,17 +22,18 @@ global $post, $woocommerce, $product;
 else echo ""; ?>
 <?php endif; ?>
 
-		<a itemprop="image" href="<?php echo esc_url( wp_get_attachment_url( get_post_thumbnail_id() ) ); ?>" class="zoom" rel="prettyPhoto[product-gallery]" data-rel="prettyPhoto[product-gallery]" title="<?php echo esc_attr( get_the_title( get_post_thumbnail_id() ) ); ?>">
-<?php if ( has_post_thumbnail() ) : ?>
-<?php echo get_the_post_thumbnail( $post->ID, apply_filters( 'single_product_large_thumbnail_size', 'shop_single' ) ) ?></a>
-
-	<?php else : ?>
-	
-		<img src="<?php echo woocommerce_placeholder_img_src(); ?>" alt="Placeholder" />
-	
-	
-	<?php endif; ?>
-
-	<?php do_action('woocommerce_product_thumbnails'); ?>
+<?php
+$gallery_images = array();
+if ( has_post_thumbnail() ) {
+    $image_id = get_post_thumbnail_id();
+    $gallery_images[] = array( 'src' => esc_url_raw( wp_get_attachment_url( $image_id ) ), 'alt' => get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
+}
+foreach ( $product->get_gallery_attachment_ids() as $image_id ) {
+    $src = wp_get_attachment_url( $image_id );
+    if ( $src ) $gallery_images[] = array( 'src' => esc_url_raw( $src ), 'alt' => get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
+}
+if ( empty( $gallery_images ) ) $gallery_images[] = array( 'src' => esc_url_raw( woocommerce_placeholder_img_src() ), 'alt' => 'Placeholder' );
+?>
+	<div data-sommerce-product-gallery-root data-sommerce-product-gallery="<?php echo esc_attr( wp_json_encode( array( 'title' => get_the_title( $post->ID ), 'images' => $gallery_images ) ) ); ?>"></div>
 
 </div>

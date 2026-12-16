@@ -147,10 +147,10 @@ jQuery(document).ready(function($){
 		    jQuery("a[data-rel^='prettyPhoto']").prettyPhoto({
                 slideshow:5000,
                 autoplay_slideshow:false,
-                show_title:false,
+                show_title:true,
                 deeplinking: true,
                 hook: 'data-rel',
-                allow_expand: false,
+                allow_expand: true,
                 social_tools: false
             });
         }
