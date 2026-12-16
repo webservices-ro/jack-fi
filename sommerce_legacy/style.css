@@ -68,6 +68,12 @@ h5 { font-size:1.333em }
 h6 { font-size:1em }
 #content ul { margin-left:40px; list-style:square }
 #content ol {margin-left:40px; }
+
+/* Hide duplicate headings inside WooCommerce product tab panels. */
+#product-tabs .panel h2:first-of-type,
+.woocommerce-tabs .woocommerce-Tabs-panel h2:first-of-type {
+  display: none !important;
+}
 i, em { font-style:italic; }
 strong { font-weight:bold; }
 #content blockquote { background:url('images/cite.png') no-repeat 45px 25px; padding:35px; clear:left; }
