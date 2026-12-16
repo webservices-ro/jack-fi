@@ -190,12 +190,15 @@
 .jackfi-product-gallery__viewer.is-pannable {
   cursor: crosshair;
 }
+.jackfi-product-gallery__viewer {
+  touch-action: pan-y;
+}
 .jackfi-product-gallery__viewer.is-pannable > img {
   transition: transform 0.08s ease-out;
   will-change: transform;
 }
 .jackfi-product-gallery__arrow {
-  font-size: 0 !important;
+  font-size: 0;
 }
 .jackfi-product-gallery__arrow::after {
   border-bottom: 7px solid #fff;
@@ -212,13 +215,13 @@
   transform: rotate(-45deg) translate(-3px, -3px);
 }
 .jackfi-product-gallery__arrow {
-  height: 30px !important;
-  width: 30px !important;
+  height: 30px;
+  width: 30px;
 }
 .jackfi-product-gallery__arrow::after {
-  border-width: 5px !important;
-  height: 16px !important;
-  width: 16px !important;
+  border-width: 5px;
+  height: 16px;
+  width: 16px;
 }
 .jackfi-product-gallery__arrow:hover {
   background: #555;
@@ -229,49 +232,49 @@
   outline-offset: 3px;
 }
 .jackfi-product-gallery__arrow {
-  height: 30px !important;
-  width: 44px !important;
+  height: 30px;
+  width: 44px;
 }
 .jackfi-product-gallery__arrow.is-previous {
-  left: 20px !important;
+  left: 20px;
 }
 .jackfi-product-gallery__arrow.is-next {
-  right: 20px !important;
+  right: 20px;
 }
 .jackfi-product-gallery__arrow::after {
-  border-width: 4px !important;
-  height: 13px !important;
-  width: 13px !important;
+  border-width: 4px;
+  height: 13px;
+  width: 13px;
 }
 .jackfi-product-gallery__close,
 .jackfi-product-gallery__enlarge {
-  height: 44px !important;
-  top: 20px !important;
-  width: 44px !important;
+  height: 44px;
+  top: 20px;
+  width: 44px;
 }
 .jackfi-product-gallery__close {
-  font-size: 34px !important;
-  right: 20px !important;
+  font-size: 34px;
+  right: 20px;
 }
 .jackfi-product-gallery__enlarge {
-  font-size: 28px !important;
-  right: 76px !important;
+  font-size: 28px;
+  right: 76px;
 }
 .jackfi-product-gallery__close,
 .jackfi-product-gallery__enlarge {
-  height: 36px !important;
-  width: 36px !important;
+  height: 36px;
+  width: 36px;
   transition:
     background 0.16s ease,
     transform 0.16s ease;
 }
 .jackfi-product-gallery__close {
-  font-size: 28px !important;
-  right: 20px !important;
+  font-size: 28px;
+  right: 20px;
 }
 .jackfi-product-gallery__enlarge {
-  font-size: 23px !important;
-  right: 64px !important;
+  font-size: 23px;
+  right: 64px;
 }
 .jackfi-product-gallery__close:hover,
 .jackfi-product-gallery__enlarge:hover {
@@ -296,19 +299,19 @@
   z-index: 3;
 }
 .jackfi-product-gallery__arrow {
-  height: 34px !important;
-  width: 34px !important;
+  height: 34px;
+  width: 34px;
 }
 .jackfi-product-gallery__arrow::after {
-  border-width: 3px !important;
-  height: 10px !important;
-  width: 10px !important;
+  border-width: 3px;
+  height: 10px;
+  width: 10px;
 }
 .jackfi-product-gallery__arrow.is-previous::after {
-  transform: rotate(135deg) !important;
+  transform: rotate(135deg);
 }
 .jackfi-product-gallery__arrow.is-next::after {
-  transform: rotate(-45deg) !important;
+  transform: rotate(-45deg);
 }
 .jackfi-product-gallery__tiles--modal {
   flex-wrap: nowrap;
@@ -317,16 +320,16 @@
   overflow-y: hidden;
   scrollbar-width: thin;
 }
-.jackfi-product-gallery__arrow.is-previous{left:10px!important;padding-left:10px}.jackfi-product-gallery__arrow.is-next{right:10px!important;padding-right:10px}
+.jackfi-product-gallery__arrow.is-previous{left:10px;padding-left:10px}.jackfi-product-gallery__arrow.is-next{right:10px;padding-right:10px}
 .jackfi-product-gallery__title{font-family:'Yanone Kaffeesatz',sans-serif;font-weight:500}
 .jackfi-product-gallery__counter{font-family:'Yanone Kaffeesatz',sans-serif}
-.jackfi-product-gallery__viewer>img{height:auto!important;width:auto!important;max-height:100%!important;max-width:100%!important}.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__viewer>img{height:auto!important;width:auto!important;max-height:100%!important;max-width:100%!important}
-.jackfi-product-gallery__enlarge{display:flex!important}
-.jackfi-product-gallery__counter{font-size:18px!important}
-.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__viewer>img{max-height:none!important;max-width:none!important;width:140%!important}
-.jackfi-product-gallery__tiles--modal{max-width:95vw!important;gap:8px}.jackfi-product-gallery__tiles--modal button{height:72px;width:88px}
+.jackfi-product-gallery__viewer>img{height:auto;width:auto;max-height:100%;max-width:100%}.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__viewer>img{height:auto;width:auto;max-height:100%;max-width:100%}
+.jackfi-product-gallery__enlarge{display:flex}
+.jackfi-product-gallery__counter{font-size:18px}
+.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__viewer>img{max-height:none;max-width:none;width:140%}
+.jackfi-product-gallery__tiles--modal{max-width:95vw;gap:8px}.jackfi-product-gallery__tiles--modal button{height:72px;width:88px}
 .jackfi-product-gallery__tiles--modal {
-  display: grid !important;
+  display: grid;
   grid-template-columns: repeat(auto-fit, 120px);
   justify-content: center;
   max-height: 160px;
@@ -340,13 +343,30 @@
 .jackfi-product-gallery__close,
 .jackfi-product-gallery__enlarge,
 .jackfi-product-gallery__arrow {
-  background: transparent !important;
-  border-radius: 0 !important;
+  background: transparent;
+  border-radius: 0;
 }
 .jackfi-product-gallery__close:hover,
 .jackfi-product-gallery__enlarge:hover,
 .jackfi-product-gallery__arrow:hover {
-  background: transparent !important;
+  background: transparent;
+}
+.jackfi-product-gallery-root img {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
+.jackfi-product-gallery-root .jackfi-product-gallery__main img {
+  height: auto;
+  max-width: 100%;
+  width: auto;
+}
+.jackfi-product-gallery-root .jackfi-product-gallery__tiles img {
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  object-fit: contain;
+  width: 100%;
 }
 @media (max-width: 600px) {
   .jackfi-product-gallery__tiles--modal {

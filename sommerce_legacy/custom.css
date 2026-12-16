@@ -163,45 +163,6 @@ div.pp_default .pp_contract {
   width: 100%;
 }
 
-/* Keep the product gallery frame around the image only; the legacy theme
- * otherwise leaves a large empty bordered block below the main image. */
-.single-product div.product div.images > a {
-  border: 0;
-  outline: 0;
-  padding: 0;
-}
-
-.single-product div.product div.images > a img {
-  height: auto;
-  max-width: 100%;
-}
-
-.single-product div.product div.images .thumbnails {
-  clear: both;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  overflow: visible;
-  padding-top: 10px;
-  width: 100%;
-}
-
-.single-product div.product div.images .thumbnails a {
-  display: inline-block;
-  float: none;
-  height: auto;
-  margin: 0;
-  width: auto;
-}
-
-.single-product div.product div.images .thumbnails a img {
-  display: block;
-  height: auto;
-  max-height: 160px;
-  max-width: 160px;
-  width: auto;
-}
-
 /* PrettyPhoto must sit above the legacy navigation when the gallery opens. */
 #nav_uber,
 .sommerce-navigation-row,
