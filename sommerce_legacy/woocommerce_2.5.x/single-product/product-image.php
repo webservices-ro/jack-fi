@@ -13,28 +13,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 global $post, $woocommerce, $product;
 
+$gallery_images = array();
+$image_ids      = array();
+$featured_id    = get_post_thumbnail_id( $post->ID );
+
+if ( $featured_id ) {
+    $image_ids[] = $featured_id;
+}
+
+if ( is_object( $product ) ) {
+    $gallery_ids = method_exists( $product, 'get_gallery_image_ids' )
+        ? $product->get_gallery_image_ids()
+        : ( method_exists( $product, 'get_gallery_attachment_ids' ) ? $product->get_gallery_attachment_ids() : array() );
+    $image_ids = array_merge( $image_ids, (array) $gallery_ids );
+}
+
+foreach ( array_unique( array_filter( $image_ids ) ) as $image_id ) {
+    $image_url = wp_get_attachment_image_url( $image_id, 'full' );
+    if ( ! $image_url ) {
+        continue;
+    }
+    $gallery_images[] = array(
+        'src' => esc_url_raw( $image_url ),
+        'alt' => sanitize_text_field( get_post_meta( $image_id, '_wp_attachment_image_alt', true ) ?: get_the_title( $post->ID ) ),
+    );
+}
+
+if ( empty( $gallery_images ) ) {
+    $gallery_images[] = array(
+        'src' => esc_url_raw( function_exists( 'wc_placeholder_img_src' ) ? wc_placeholder_img_src() : woocommerce_placeholder_img_src() ),
+        'alt' => sanitize_text_field( get_the_title( $post->ID ) ),
+    );
+}
+
 ?>
 <div class="images">
 
-    <?php
-    if ( has_post_thumbnail() ) {
-        $image_title = esc_attr( get_the_title( $post->ID ) );
-        $image_link  = wp_get_attachment_url( get_post_thumbnail_id() );
-        $image       = get_the_post_thumbnail( $post->ID, apply_filters( 'single_product_large_thumbnail_size', 'shop_single' ), array(
-            'title' => $image_title
-        ) );
-
-        // Keep the main image in the PrettyPhoto product gallery even when
-        // there is only one image; this is required for the mobile template.
-        $gallery = '[product-gallery]';
-
-        echo apply_filters( 'woocommerce_single_product_image_html', sprintf( '<a href="%s" itemprop="image" class="woocommerce-main-image zoom" rel="prettyPhoto' . $gallery . '" data-rel="prettyPhoto' . $gallery . '" title="%s">%s</a>', $image_link, $image_title, $image ), $post->ID );
-
-    } else {
-        echo apply_filters( 'woocommerce_single_product_image_html', sprintf( '<img src="%s" alt="Placeholder" />', wc_placeholder_img_src() ), $post->ID );
-    }
-    ?>
-
-    <?php do_action( 'woocommerce_product_thumbnails' ); ?>
+	<div class="jackfi-product-gallery-root" data-sommerce-product-gallery-root data-sommerce-product-gallery="<?php echo esc_attr( wp_json_encode( array(
+		'title'  => sanitize_text_field( get_the_title( $post->ID ) ),
+		'images' => $gallery_images,
+	) ) ); ?>"></div>
 
 </div>
