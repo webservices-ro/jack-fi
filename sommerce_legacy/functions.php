@@ -458,6 +458,21 @@ function my_custom_checkout_field_update_order_meta( $order_id ) {
 remove_action( 'woocommerce_product_tab_panels', 'woocommerce_related_products_panel', 1 );
 remove_action( 'woocommerce_product_tabs', 'yiw_related_products_tab', 1 );
 
+/**
+ * Rename the product description tab to better match its technical content.
+ *
+ * @param array $tabs WooCommerce product tabs.
+ * @return array
+ */
+function sommerce_rename_product_description_tab( $tabs ) {
+	if ( isset( $tabs['description'] ) ) {
+		$tabs['description']['title'] = __( 'Specificații tehnice', 'woocommerce' );
+	}
+
+	return $tabs;
+}
+add_filter( 'woocommerce_product_tabs', 'sommerce_rename_product_description_tab', 98 );
+
 function jptweak_remove_share() {
     remove_filter( 'the_content', 'sharing_display',19 );
     remove_filter( 'the_excerpt', 'sharing_display',19 );
