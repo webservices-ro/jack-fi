@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import './Footer.css'
 
 function Html({ html }) {
@@ -27,21 +26,15 @@ function DefaultFooter() {
 export default function Footer({ data = {} }) {
   const {
     copyrightClass = '', copyrightHtml = '', footerClass = '', footerMainHtml = '',
-    footerSidebarHtml = '', newsletterHtml = '', showFooter = true, showNewsletter = false,
+    footerSidebarHtml = '', showFooter = true,
   } = data
 
   return (
-    <Fragment>
-      {showNewsletter ? (
-        <div className="group" id="newsletter-form">
-          <div className="inner"><Html html={newsletterHtml} /></div>
-        </div>
-      ) : null}
-
+    <div className="jackfi-footer-root">
       {showFooter ? (
         <div className={`group ${footerClass}`} id="footer">
           <div className="inner">
-            <div className="footer-main">{footerMainHtml ? <Html html={footerMainHtml} /> : <DefaultFooter />}</div>
+            {footerMainHtml ? <Html html={footerMainHtml} /> : <DefaultFooter />}
             {footerSidebarHtml ? <div className="footer-sidebar"><Html html={footerSidebarHtml} /></div> : null}
             <div className="clear" />
           </div>
@@ -51,6 +44,6 @@ export default function Footer({ data = {} }) {
       <div className={`group ${copyrightClass}`} id="copyright">
         <div className="inner group"><Html html={copyrightHtml} /></div>
       </div>
-    </Fragment>
+    </div>
   )
 }

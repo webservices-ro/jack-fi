@@ -503,10 +503,15 @@
   width: 47px;
 }
 .jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__image-control > img {
+  flex: 0 0 auto;
   height: auto;
   max-height: none;
   max-width: none;
   width: 140%;
+}
+.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__image-control {
+  max-height: none;
+  max-width: none;
 }
 @media (max-width: 600px) {
   .jackfi-product-gallery__viewer {

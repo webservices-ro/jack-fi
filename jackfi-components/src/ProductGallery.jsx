@@ -29,6 +29,20 @@ export default function ProductGallery({ data = {} }) {
   if (!image) return null
   const choose = (index) => { setSelected(index); setEnlarged(false); setPan({ x: 0, y: 0 }) }
   const toggleEnlarged = () => { setEnlarged((value) => !value); setPan({ x: 0, y: 0 }) }
+  const handleModalMouseDown = (event) => {
+    if (event.target !== event.currentTarget) return
+    if (enlarged) {
+      setEnlarged(false)
+      setPan({ x: 0, y: 0 })
+      return
+    }
+    setOpen(false)
+  }
+  const disableEnlarged = () => {
+    if (!enlarged) return
+    setEnlarged(false)
+    setPan({ x: 0, y: 0 })
+  }
   const panImage = (event) => {
     if (!enlarged) return
     const bounds = event.currentTarget.getBoundingClientRect()
@@ -56,16 +70,16 @@ export default function ProductGallery({ data = {} }) {
   return <div className="jackfi-product-gallery">
     <button className="jackfi-product-gallery__main" type="button" onClick={() => setOpen(true)} aria-label={`Mărește imaginea pentru ${title}`}><img src={image.src} alt={image.alt || title} /></button>
     {images.length > 1 && tiles()}
-    {open && <div className={`jackfi-product-gallery__modal${enlarged ? ' is-enlarged' : ''}`} role="dialog" aria-modal="true" aria-label={title} onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}>
+    {open && <div className={`jackfi-product-gallery__modal${enlarged ? ' is-enlarged' : ''}`} role="dialog" aria-modal="true" aria-label={title} onMouseDown={handleModalMouseDown}>
       <div className="jackfi-product-gallery__dialog">
         <strong className="jackfi-product-gallery__counter">{selected + 1} / {images.length}</strong>
         <h2 className="jackfi-product-gallery__title">{title}</h2>
         <button className="jackfi-product-gallery__close" type="button" onClick={() => setOpen(false)} aria-label="Închide">×</button>
         <div className="jackfi-product-gallery__viewer-row">
-          <div className={`jackfi-product-gallery__viewer${enlarged ? ' is-pannable' : ''}`} onMouseMove={panImage} onMouseLeave={() => enlarged && setPan({ x: 0, y: 0 })} onTouchStart={startSwipe} onTouchEnd={finishSwipe}>
+          <div className={`jackfi-product-gallery__viewer${enlarged ? ' is-pannable' : ''}`} onMouseDown={handleModalMouseDown} onMouseMove={panImage} onMouseLeave={() => enlarged && setPan({ x: 0, y: 0 })} onTouchStart={startSwipe} onTouchEnd={finishSwipe}>
             {images.length > 1 && <><button className="jackfi-product-gallery__arrow is-previous" type="button" onClick={() => move(-1)} aria-label="Imaginea anterioară">‹</button><button className="jackfi-product-gallery__arrow is-next" type="button" onClick={() => move(1)} aria-label="Imaginea următoare">›</button></>}
             <div className="jackfi-product-gallery__image-control">
-              <img src={image.src} alt={image.alt || title} style={{ transform: `translate(${pan.x}%, ${pan.y}%)` }} />
+              <img src={image.src} alt={image.alt || title} onClick={disableEnlarged} style={{ transform: `translate(${pan.x}%, ${pan.y}%)` }} />
               <button className="jackfi-product-gallery__enlarge" type="button" onClick={toggleEnlarged} aria-label="Mărește imaginea">⌕</button>
             </div>
           </div>
