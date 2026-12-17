@@ -14,7 +14,7 @@ npm run build
 npm run package
 git add .
 git commit -m "Scaffold module"
-npm run deploy
+npm run deploy:module
 ```
 
 `npm run setup` asks for the plugin name, unique WordPress slug, unique PHP
@@ -22,11 +22,15 @@ function prefix, GitHub owner, and release repository. It updates the shared
 configuration, package metadata, generated plugin entry file, and plugin
 readme. The release repository defaults to the current GitHub owner and plugin
 slug. Commit the generated configuration and source before deploying;
-`npm run deploy` intentionally requires a clean working tree.
+all deploy commands require a clean working tree.
 
 Each independently installed plugin must use its own slug, `Update URI`, and
 PHP prefix. PHP functions share a global namespace across all plugins; never
 reuse another plugin's prefix.
+
+`npm run deploy:module` publishes this module. `npm run deploy` publishes the
+Jack-fi Components plugin, and `npm run deploy:theme` publishes the Sommerce
+theme. Each command creates and pushes its own versioned release tag.
 
 The starter shortcode is the PHP prefix in brackets (for example, `[mrm]`).
 Replace `src/App.jsx` and `src/style.css` with the module UI.

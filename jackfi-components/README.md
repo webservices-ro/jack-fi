@@ -62,6 +62,18 @@ The plugin discovers and mounts all matching elements automatically. Its
 browser bundle also exposes `window.JackfiComponents.mountHeader()` and
 `window.JackfiComponents.mountHeaders()` for manual mounting.
 
+To publish a versioned plugin ZIP as a GitHub Release, run this from the
+repository root:
+
+```sh
+npm run deploy
+```
+
+The command prompts for a release version, updates the component package and
+WordPress plugin version fields, commits and pushes a `components-v…` tag, and
+GitHub Actions builds and publishes the ZIP. Keep the working tree clean before
+running it.
+
 # Theme colours
 
 Override the package palette with CSS custom properties:
