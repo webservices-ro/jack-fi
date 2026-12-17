@@ -8,6 +8,7 @@ export default function ProductGallery({ data = {} }) {
   const [enlarged, setEnlarged] = useState(false)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const touchStart = useRef(null)
+  const panStart = useRef(null)
   const image = images[selected] || images[0]
   useEffect(() => {
     if (!open) return undefined
@@ -22,13 +23,14 @@ export default function ProductGallery({ data = {} }) {
       setSelected((current) => (current + offset + images.length) % images.length)
       setEnlarged(false)
       setPan({ x: 0, y: 0 })
+      panStart.current = null
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [images.length, open])
   if (!image) return null
-  const choose = (index) => { setSelected(index); setEnlarged(false); setPan({ x: 0, y: 0 }) }
-  const toggleEnlarged = () => { setEnlarged((value) => !value); setPan({ x: 0, y: 0 }) }
+  const choose = (index) => { setSelected(index); setEnlarged(false); setPan({ x: 0, y: 0 }); panStart.current = null }
+  const toggleEnlarged = () => { setEnlarged((value) => !value); setPan({ x: 0, y: 0 }); panStart.current = null }
   const handleModalMouseDown = (event) => {
     if (event.target !== event.currentTarget) return
     if (enlarged) {
@@ -37,11 +39,6 @@ export default function ProductGallery({ data = {} }) {
       return
     }
     setOpen(false)
-  }
-  const disableEnlarged = () => {
-    if (!enlarged) return
-    setEnlarged(false)
-    setPan({ x: 0, y: 0 })
   }
   const panImage = (event) => {
     if (!enlarged) return
@@ -52,14 +49,37 @@ export default function ProductGallery({ data = {} }) {
   }
   const startSwipe = (event) => {
     const touch = event.touches[0]
+    if (enlarged) {
+      panStart.current = { x: touch.clientX, y: touch.clientY, pan }
+      touchStart.current = null
+      return
+    }
     touchStart.current = { x: touch.clientX, y: touch.clientY }
   }
+  const panTouch = (event) => {
+    if (!enlarged || !panStart.current) return
+    const touch = event.touches[0]
+    const bounds = event.currentTarget.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return
+
+    const clamp = (value) => Math.max(-20, Math.min(20, value))
+    setPan({
+      x: clamp(panStart.current.pan.x + ((touch.clientX - panStart.current.x) / bounds.width) * 100),
+      y: clamp(panStart.current.pan.y + ((touch.clientY - panStart.current.y) / bounds.height) * 100),
+    })
+  }
   const finishSwipe = (event) => {
-    if (!touchStart.current || images.length < 2) return
+    if (enlarged) {
+      panStart.current = null
+      touchStart.current = null
+      return
+    }
+    if (!touchStart.current) return
     const touch = event.changedTouches[0]
     const deltaX = touch.clientX - touchStart.current.x
     const deltaY = touch.clientY - touchStart.current.y
     touchStart.current = null
+    if (images.length < 2) return
     if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return
     move(deltaX < 0 ? 1 : -1)
   }
@@ -76,10 +96,10 @@ export default function ProductGallery({ data = {} }) {
         <h2 className="jackfi-product-gallery__title">{title}</h2>
         <button className="jackfi-product-gallery__close" type="button" onClick={() => setOpen(false)} aria-label="Închide">×</button>
         <div className="jackfi-product-gallery__viewer-row">
-          <div className={`jackfi-product-gallery__viewer${enlarged ? ' is-pannable' : ''}`} onMouseDown={handleModalMouseDown} onMouseMove={panImage} onMouseLeave={() => enlarged && setPan({ x: 0, y: 0 })} onTouchStart={startSwipe} onTouchEnd={finishSwipe}>
+          <div className={`jackfi-product-gallery__viewer${enlarged ? ' is-pannable' : ''}`} onMouseDown={handleModalMouseDown} onMouseMove={panImage} onMouseLeave={() => enlarged && setPan({ x: 0, y: 0 })} onTouchStart={startSwipe} onTouchMove={panTouch} onTouchEnd={finishSwipe}>
             {images.length > 1 && <><button className="jackfi-product-gallery__arrow is-previous" type="button" onClick={() => move(-1)} aria-label="Imaginea anterioară">‹</button><button className="jackfi-product-gallery__arrow is-next" type="button" onClick={() => move(1)} aria-label="Imaginea următoare">›</button></>}
             <div className="jackfi-product-gallery__image-control">
-              <img src={image.src} alt={image.alt || title} onClick={disableEnlarged} style={{ transform: `translate(${pan.x}%, ${pan.y}%)` }} />
+              <img src={image.src} alt={image.alt || title} style={{ transform: `translate(${pan.x}%, ${pan.y}%)${enlarged ? ' scale(1.4)' : ''}` }} />
               <button className="jackfi-product-gallery__enlarge" type="button" onClick={toggleEnlarged} aria-label="Mărește imaginea">⌕</button>
             </div>
           </div>

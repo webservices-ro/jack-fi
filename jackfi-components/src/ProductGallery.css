@@ -104,14 +104,6 @@
   object-fit: contain;
   width: 100%;
 }
-.jackfi-product-gallery__modal.is-enlarged
-  .jackfi-product-gallery__viewer
-  > img {
-  height: 115%;
-  max-height: none;
-  max-width: none;
-  width: 115%;
-}
 .jackfi-product-gallery__arrow {
   align-items: center;
   background: #383838;
@@ -189,11 +181,12 @@
 }
 .jackfi-product-gallery__viewer.is-pannable {
   cursor: crosshair;
+  touch-action: none;
 }
 .jackfi-product-gallery__viewer {
   touch-action: pan-y;
 }
-.jackfi-product-gallery__viewer.is-pannable > img {
+.jackfi-product-gallery__viewer.is-pannable .jackfi-product-gallery__image-control > img {
   transition: transform 0.08s ease-out;
   will-change: transform;
 }
@@ -323,10 +316,8 @@
 .jackfi-product-gallery__arrow.is-previous{left:10px;padding-left:10px}.jackfi-product-gallery__arrow.is-next{right:10px;padding-right:10px}
 .jackfi-product-gallery__title{font-family:'Yanone Kaffeesatz',sans-serif;font-weight:500}
 .jackfi-product-gallery__counter{font-family:'Yanone Kaffeesatz',sans-serif}
-.jackfi-product-gallery__viewer>img{height:auto;width:auto;max-height:100%;max-width:100%}.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__viewer>img{height:auto;width:auto;max-height:100%;max-width:100%}
 .jackfi-product-gallery__enlarge{display:flex}
 .jackfi-product-gallery__counter{font-size:18px}
-.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__viewer>img{max-height:none;max-width:none;width:140%}
 .jackfi-product-gallery__tiles--modal{max-width:95vw;gap:8px}.jackfi-product-gallery__tiles--modal button{height:72px;width:88px}
 .jackfi-product-gallery__tiles--modal {
   display: grid;
@@ -501,17 +492,6 @@
   margin-top: 10px;
   position: static;
   width: 47px;
-}
-.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__image-control > img {
-  flex: 0 0 auto;
-  height: auto;
-  max-height: none;
-  max-width: none;
-  width: 140%;
-}
-.jackfi-product-gallery__modal.is-enlarged .jackfi-product-gallery__image-control {
-  max-height: none;
-  max-width: none;
 }
 @media (max-width: 600px) {
   .jackfi-product-gallery__viewer {
