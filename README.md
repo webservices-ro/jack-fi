@@ -37,16 +37,11 @@ Replace `src/App.jsx` and `src/style.css` with the module UI.
 
 ## Releases
 
-By default, the release workflow publishes the versioned ZIP, stable
-`<slug>.zip`, and `update.json` as GitHub Release assets in the configured
-release repository. Configure the release repository to match the source
-repository to use the workflow's built-in `GITHUB_TOKEN` without another
-secret.
-
-If publishing to a separate repository, add a `RELEASE_REPO_TOKEN` Actions
-secret to the source repository. It needs permission to create releases and
-upload assets in the release repository. That repository must have a `main`
-branch.
+The plugin, components, and theme release workflows publish GitHub Release
+assets to `alexbran8/realeases-jackfi`, as configured in `module.config.json`.
+Because that is separate from the source repository, add a `RELEASE_REPO_TOKEN`
+Actions secret to the source repository. It must be allowed to create releases
+and upload assets in the release repository, which must have a `main` branch.
 
 The generated manifest URL is stable:
 

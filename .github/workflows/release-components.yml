@@ -26,6 +26,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Read release repository
+        id: module
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          const config = JSON.parse(readFileSync('module.config.json', 'utf8'))
+          appendFileSync(process.env.GITHUB_OUTPUT, `release_repository=${config.releaseRepository}\n`)
+          NODE
+
       - name: Validate release version
         id: version
         shell: bash
@@ -43,13 +52,15 @@ jobs:
 
       - name: Publish release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN || github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_REPOSITORY: ${{ steps.module.outputs.release_repository }}
           COMPONENTS_VERSION: ${{ steps.version.outputs.version }}
         run: |
           gh release create "$RELEASE_TAG" \
             "release/jackfi-components-$COMPONENTS_VERSION.zip" \
-            --repo "$GITHUB_REPOSITORY" \
+            --repo "$RELEASE_REPOSITORY" \
+            --target main \
             --title "Jack-fi Components $COMPONENTS_VERSION" \
             --notes "WordPress components plugin release $COMPONENTS_VERSION." \
             --latest=false

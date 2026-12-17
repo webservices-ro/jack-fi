@@ -61,6 +61,14 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Read release repository
+        id: module
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          const config = JSON.parse(readFileSync('module.config.json', 'utf8'))
+          appendFileSync(process.env.GITHUB_OUTPUT, `release_repository=${config.releaseRepository}\n`)
+          NODE
       - name: Validate tag matches theme version
         shell: bash
         run: |
@@ -74,10 +82,14 @@ jobs:
         run: npm run package:theme
       - name: Publish GitHub release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN || github.token }}
+          RELEASE_REPOSITORY: ${{ steps.module.outputs.release_repository }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
             release/sommerce.zip \
             release/sommerce-child.zip \
+            --repo "$RELEASE_REPOSITORY" \
+            --target main \
             --title "Sommerce ${GITHUB_REF_NAME#theme-v}" \
-            --notes "Install sommerce.zip first. Install and activate sommerce-child.zip only if the existing site uses the child theme."
+            --notes "Install sommerce.zip first. Install and activate sommerce-child.zip only if the existing site uses the child theme." \
+            --latest=false

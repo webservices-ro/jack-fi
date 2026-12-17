@@ -2,8 +2,8 @@
   "slug": "my-react-module",
   "name": "My React Module",
   "phpPrefix": "mrm",
-  "githubOwner": "owner",
-  "releaseRepository": "owner/my-react-module",
+  "githubOwner": "alexbran8",
+  "releaseRepository": "alexbran8/realeases-jackfi",
   "requiresWordPress": "6.0",
   "requiresPhp": "7.4",
   "testedWordPress": "6.8"
