@@ -73,9 +73,10 @@ jobs:
         shell: bash
         run: |
           theme_version=$(sed -n 's/^Version:[[:space:]]*//p' sommerce_legacy/style.css | head -1)
+          child_theme_version=$(sed -n 's/^Version:[[:space:]]*//p' sommerce_legacy/sommerce-child/style.css | head -1)
           tag_version=${GITHUB_REF_NAME#theme-v}
-          if [[ "$tag_version" != "$theme_version" ]]; then
-            echo "Tag version $tag_version does not match theme version $theme_version." >&2
+          if [[ "$tag_version" != "$theme_version" || "$tag_version" != "$child_theme_version" ]]; then
+            echo "Tag version $tag_version must match both parent ($theme_version) and child ($child_theme_version) theme versions." >&2
             exit 1
           fi
       - name: Build installable ZIP files

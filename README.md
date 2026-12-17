@@ -42,6 +42,11 @@ assets to `alexbran8/realeases-jackfi`, as configured in `module.config.json`.
 Because that is separate from the source repository, add a `RELEASE_REPO_TOKEN`
 Actions secret to the source repository. It must be allowed to create releases
 and upload assets in the release repository, which must have a `main` branch.
+The Components plugin and Sommerce theme check GitHub Releases for updates in
+the WordPress Updates screen. Their repository must be public so WordPress can
+read the release metadata without exposing a publishing token on the site.
+Existing installations need to receive the version containing the updater
+before WordPress can offer later updates.
 
 The generated manifest URL is stable:
 

@@ -5,7 +5,14 @@ project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$project_root"
 
 style_file="sommerce_legacy/style.css"
+child_style_file="sommerce_legacy/sommerce-child/style.css"
 current_version=$(sed -n 's/^Version:[[:space:]]*//p' "$style_file" | head -1)
+child_version=$(sed -n 's/^Version:[[:space:]]*//p' "$child_style_file" | head -1)
+
+if [ "$current_version" != "$child_version" ]; then
+  printf 'Parent theme version %s does not match child theme version %s.\n' "$current_version" "$child_version" >&2
+  exit 1
+fi
 
 old_ifs=$IFS
 IFS=.
@@ -66,10 +73,12 @@ if git rev-parse --verify --quiet "refs/tags/$release_tag" >/dev/null; then
   exit 1
 fi
 
-sed "s/^Version:[[:space:]]*.*/Version: $release_version/" "$style_file" > "$style_file.tmp"
-mv "$style_file.tmp" "$style_file"
+for theme_style_file in "$style_file" "$child_style_file"; do
+  sed "s/^Version:[[:space:]]*.*/Version: $release_version/" "$theme_style_file" > "$theme_style_file.tmp"
+  mv "$theme_style_file.tmp" "$theme_style_file"
+done
 
-git add "$style_file"
+git add "$style_file" "$child_style_file"
 git commit -m "Release $release_tag"
 git tag "$release_tag"
 git push origin "$(git branch --show-current)" "$release_tag"

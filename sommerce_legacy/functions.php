@@ -10,6 +10,7 @@
 
 // include all framework
 require_once dirname(__FILE__) . '/core/core.php';
+require_once dirname(__FILE__) . '/inc/release-updater.php';
 
 /**
  * Register the React navigation bundle shipped with the theme.
