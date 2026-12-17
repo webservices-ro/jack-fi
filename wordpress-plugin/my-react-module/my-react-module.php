@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name: My React Module
- * Plugin URI: https://github.com/owner/my-react-module
+ * Plugin URI: https://github.com/alexbran8/realeases-jackfi
  * Description: A minimal React module for WordPress.
  * Version: __PLUGIN_VERSION__
- * Update URI: https://github.com/owner/my-react-module
+ * Update URI: https://github.com/alexbran8/realeases-jackfi
  * Text Domain: my-react-module
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 define('MRM_VERSION', '__PLUGIN_VERSION__');
 define('MRM_PLUGIN_FILE', __FILE__);
 define('MRM_PLUGIN_DIR', plugin_dir_path(__FILE__));
-define('MRM_UPDATE_MANIFEST_URL', 'https://github.com/owner/my-react-module/releases/latest/download/update.json');
+define('MRM_UPDATE_MANIFEST_URL', 'https://github.com/alexbran8/realeases-jackfi/releases/latest/download/update.json');
 
 function mrm_get_release_data() {
     static $release = null;
