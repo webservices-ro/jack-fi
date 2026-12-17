@@ -32,27 +32,33 @@
 .jackfi-product-card__options { background: #7198b3; }
 
 @media (max-width: 600px) {
-  .jackfi-product-card-root { display: block !important; height: auto !important; overflow: visible; }
-  .jackfi-product-card { display: flex; flex-direction: column; height: auto !important; min-height: 0 !important; overflow: visible; padding: 7px; position: static; }
-  .jackfi-product-card__image-link { display: block !important; flex: 0 0 auto; height: auto !important; overflow: visible; position: static !important; }
   .jackfi-product-card__image { height: auto !important; max-width: 100% !important; object-fit: contain; width: 100% !important; }
+}
+
+@media (max-width: 700px) {
+  .jackfi-product-card-root { display: flex !important; height: 100% !important; min-width: 0; overflow: visible; }
+  .jackfi-product-card {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: column !important;
+    height: auto;
+    min-height: 0 !important;
+    overflow: visible;
+    padding: 7px;
+    position: static !important;
+  }
+  .jackfi-product-card > * { float: none !important; position: static !important; }
+  .jackfi-product-card__image-link { display: block !important; flex: 0 0 auto; height: auto !important; overflow: visible; }
   .jackfi-product-card__title,
   .jackfi-product-card__price,
   .jackfi-product-card__rating,
   .jackfi-product-card__actions { clear: both; display: block; }
-  .jackfi-product-card__actions { display: flex; margin: 5px 0 8px; position: static; }
-  .jackfi-product-card.has-reviews { padding-bottom: 17px; }
-}
-
-@media (max-width: 700px) {
-  .jackfi-product-card-root { display: block !important; height: 100% !important; position: static !important; }
-  .jackfi-product-card {
-    display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; height: 100% !important;
-    min-height: 0 !important; padding-bottom: 65px; position: relative !important;
-  }
-  .jackfi-product-card > * { float: none !important; position: static !important; }
   .jackfi-product-card .jackfi-product-card__actions {
-    bottom: 5px; display: flex; left: 7px; margin: 0; position: absolute !important; right: 7px;
+    display: flex;
+    margin: 0;
+    margin-top: auto;
+    padding-top: 12px;
+    position: static !important;
   }
 }
 @media (max-width: 600px) {
