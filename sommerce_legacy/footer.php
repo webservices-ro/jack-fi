@@ -7,17 +7,38 @@ $show_footer = (bool) yiw_get_option( 'show_footer' );
 $footer_layout = yiw_get_option( 'footer_layout' );
 $copyright_type = yiw_get_option( 'copyright_type' );
 
-$newsletter_html = '';
+$newsletter_form = null;
 if ( $show_newsletter ) {
-	$attrs = array();
-	foreach ( array( 'title', 'description', 'action', 'name', 'email' ) as $key ) {
-		$attrs[] = ' ' . $key . '="' . esc_attr( yiw_get_option( 'newsletter_form_' . $key ) ) . '"';
+	$newsletter_method = strtolower( (string) yiw_get_option( 'newsletter_form_method', 'post' ) );
+	if ( ! in_array( $newsletter_method, array( 'get', 'post' ), true ) ) {
+		$newsletter_method = 'post';
 	}
-	foreach ( array( 'name' => 'name_label', 'email' => 'email_label', 'submit' => 'submit', 'hidden_fields' => 'hidden_fields' ) as $option => $attribute ) {
-		$attrs[] = ' ' . $attribute . '="' . esc_attr( yiw_get_option( 'newsletter_form_label_' . $option ) ) . '"';
+
+	$parsed_hidden_fields = array();
+	parse_str( (string) yiw_get_option( 'newsletter_form_label_hidden_fields' ), $parsed_hidden_fields );
+	$newsletter_hidden_fields = array();
+	foreach ( $parsed_hidden_fields as $name => $value ) {
+		if ( ! is_scalar( $value ) ) {
+			continue;
+		}
+
+		$field_name = sanitize_text_field( (string) $name );
+		if ( '' === $field_name ) {
+			continue;
+		}
+
+		$newsletter_hidden_fields[] = array(
+			'name'  => $field_name,
+			'value' => sanitize_text_field( (string) $value ),
+		);
 	}
-	$attrs[] = ' method="' . esc_attr( yiw_get_option( 'newsletter_form_method' ) ) . '"';
-	$newsletter_html = do_shortcode( '[newsletter_form' . implode( '', $attrs ) . ']' );
+
+	$newsletter_form = array(
+		'action'          => esc_url_raw( (string) yiw_get_option( 'newsletter_form_action' ) ),
+		'method'          => $newsletter_method,
+		'emailFieldName'  => strtoupper( sanitize_text_field( (string) yiw_get_option( 'newsletter_form_email', 'EMAIL' ) ) ),
+		'hiddenFields'    => $newsletter_hidden_fields,
+	);
 }
 
 ob_start();
@@ -49,7 +70,7 @@ $copyright_html = ob_get_clean();
 
 $footer_data = array(
 	'showNewsletter'    => $show_newsletter,
-	'newsletterHtml'    => $newsletter_html,
+	'newsletterForm'    => $newsletter_form,
 	'showFooter'        => $show_footer,
 	'footerClass'       => 'footer-' . $footer_layout . ' columns-' . yiw_get_option( 'footer_columns' ),
 	'footerMainHtml'    => $footer_main_html,

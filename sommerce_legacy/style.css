@@ -366,7 +366,6 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 #footer .widget ul { margin:0; list-style:none; }
 #footer .widget ul li a, #footer p { color:#767778; }
 #footer .widget ul li a { line-height:2em; }
-#footer .widget ul li a:hover { color:#000; }
 #footer .hentry-post { margin-bottom:1.4em; }
 #footer .title { font-size:13px; color:#414243; margin:0; float:none; width:auto; font-weight:bold; }
 #footer p { margin-top:0.4em; line-height:1.5em; }

@@ -39,6 +39,8 @@ The React layer must not assume it runs on a standalone page. It can be mounted 
 
 PHP is the trust boundary. Values from remote manifests or future HTTP requests must be validated and sanitized before reaching WordPress APIs or HTML.
 
+The footer mount payload may include the configured newsletter form action, method, email field name, and sanitized hidden fields. React submits directly to the configured signup endpoint; Mailchimp API credentials are not exposed to the browser.
+
 ### Build, package, and release
 
 Vite produces hashed assets and a manifest. `scripts/package-plugin.sh` builds the installable ZIP under `release/`. `scripts/create-update-manifest.mjs` generates update metadata. `scripts/deploy.sh` and `.github/workflows/release-plugin.yml` coordinate GitHub releases.

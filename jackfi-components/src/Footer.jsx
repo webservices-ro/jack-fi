@@ -1,4 +1,5 @@
 import "./Footer.css";
+import { useState } from "react";
 
 function Html({ html }) {
   return html ? (
@@ -20,9 +21,78 @@ const popularProducts = [
   ["Neotech Neet 1008 2m", "2550 lei", "1990 lei", productImage("#151515")],
 ];
 
-function DefaultFooter() {
+function NewsletterForm({ form }) {
+  const [configurationError, setError] = useState(false);
+  const action = form?.action?.trim();
+
   return (
-    <div className="jackfi-footer-fallback">
+    <section className="jackfi-footer-newsletter">
+      <h3>
+        Pentru a fi la curent cu ultimele noutăți și știri, abonați-vă la
+        Newsletter
+      </h3>
+      <form
+        className="jackfi-newsletter-form"
+        action={action || undefined}
+        method={form?.method || "post"}
+        onSubmit={(event) => {
+          if (!action) {
+            event.preventDefault();
+            setError(true);
+          }
+        }}
+      >
+        <label>
+          Email Address*
+          <input
+            type="email"
+            name={form?.emailFieldName || "EMAIL"}
+            required
+          />
+        </label>
+        <label>
+          First Name
+          <input type="text" name="FNAME" />
+        </label>
+        <label>
+          Last Name
+          <input type="text" name="LNAME" />
+        </label>
+        <small>* = câmp necesar</small>
+        <fieldset>
+          <legend>Preferred Format</legend>
+          <label>
+            <input
+              type="radio"
+              name="EMAILTYPE"
+              value="html"
+              defaultChecked
+            />{" "}
+            HTML
+          </label>
+          <label>
+            <input type="radio" name="EMAILTYPE" value="text" /> Text
+          </label>
+        </fieldset>
+        {(form?.hiddenFields || []).map(({ name, value }) => (
+          <input key={name} type="hidden" name={name} value={value} />
+        ))}
+        <button type="submit">Abonează-te</button>
+      </form>
+      {configurationError ? (
+        <p className="jackfi-newsletter-warning" role="alert">
+          Formularul de abonare nu este configurat.
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+function DefaultFooter({ newsletterForm, showNewsletter }) {
+  return (
+    <div
+      className={`jackfi-footer-fallback${showNewsletter ? " has-newsletter" : ""}`}
+    >
       <section>
         <h3>Linkuri Utile</h3>
         <a href="/termeni-conditii/">Termeni &amp; Condiții</a>
@@ -48,8 +118,13 @@ function DefaultFooter() {
           <a href="tel:0724065445">0724.065.445</a>
         </p>
         <a href="mailto:sales@audioconcept.ro">sales@audioconcept.ro</a>
-        <strong>Adresa noastră este:</strong>
+        <strong>Departament Tehnic:</strong>
         <p>
+          <a href="tel:0724065445">0724.065.445</a>
+        </p>
+        <a href="mailto:sales@audioconcept.ro">sales@audioconcept.ro</a>
+        <strong>Adresa noastră este:</strong>
+        <p className="jackfi-footer-address">
           Str. IZVOR 82-84
           <br />
           ORAR Luni-Vineri 12-20
@@ -61,6 +136,12 @@ function DefaultFooter() {
           Pentru detalii și programări inclusiv sâmbăta vă rugăm sunați la{" "}
           <a href="tel:0724065445">0724.065.445</a>
         </p>
+        <img
+          className="jackfi-footer-map"
+          src="https://www.jack-fi.ro/wp-content/uploads/2012/04/minimap.jpg"
+          alt="Hartă - Str. Izvor 82-84"
+          loading="lazy"
+        />
         <p>
           <a href="/protectia-consumatorului/">ANPC</a> Asociația Națională
           pentru Protecția Consumatorului
@@ -84,45 +165,7 @@ function DefaultFooter() {
           </a>
         ))}
       </section>
-      <section>
-        <h3>
-          Pentru a fi la curent cu ultimele noutăți și știri, abonați-vă la
-          Newsletter
-        </h3>
-        <form
-          className="jackfi-footer-newsletter"
-          action="#"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <label>
-            Email Address*
-            <input type="email" required />
-          </label>
-          <label>
-            First Name
-            <input type="text" />
-          </label>
-          <label>
-            Last Name
-            <input type="text" />
-          </label>
-          <label>
-            Untitled
-            <input type="text" />
-          </label>
-          <small>* = câmp necesar</small>
-          <fieldset>
-            <legend>Preferred Format</legend>
-            <label>
-              <input type="radio" name="format" defaultChecked /> HTML
-            </label>
-            <label>
-              <input type="radio" name="format" /> Text
-            </label>
-          </fieldset>
-          <button type="submit">Abonează-te</button>
-        </form>
-      </section>
+      {showNewsletter ? <NewsletterForm form={newsletterForm} /> : null}
     </div>
   );
 }
@@ -134,6 +177,8 @@ export default function Footer({ data = {} }) {
     footerClass = "",
     footerMainHtml = "",
     footerSidebarHtml = "",
+    newsletterForm = null,
+    showNewsletter = false,
     showFooter = true,
   } = data;
 
@@ -143,9 +188,19 @@ export default function Footer({ data = {} }) {
         <div className={`group ${footerClass}`} id="footer">
           <div className="inner">
             {footerMainHtml ? (
-              <Html html={footerMainHtml} />
+              <div
+                className={`jackfi-footer-fallback${showNewsletter ? " has-newsletter" : ""}`}
+              >
+                <Html html={footerMainHtml} />
+                {showNewsletter ? (
+                  <NewsletterForm form={newsletterForm} />
+                ) : null}
+              </div>
             ) : (
-              <DefaultFooter />
+              <DefaultFooter
+                newsletterForm={newsletterForm}
+                showNewsletter={showNewsletter}
+              />
             )}
             {footerSidebarHtml ? (
               <div className="footer-sidebar">
