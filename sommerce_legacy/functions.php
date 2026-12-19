@@ -13,6 +13,40 @@ require_once dirname(__FILE__) . '/core/core.php';
 require_once dirname(__FILE__) . '/inc/release-updater.php';
 
 /**
+ * Apply the active product category to legacy /categorie/.../ shop URLs.
+ * WooCommerce filters use the main query to calculate available producers.
+ */
+function sommerce_scope_category_archive_query( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
+	$segments = array_values( array_filter( explode( '/', $path ) ) );
+	$category = false;
+	for ( $segment_count = count( $segments ); $segment_count > 0 && ! $category; $segment_count-- ) {
+		$category = get_term_by( 'slug', sanitize_title( implode( '-', array_slice( $segments, -$segment_count ) ) ), 'product_cat' );
+	}
+	foreach ( array_reverse( $segments ) as $segment ) {
+		$category = get_term_by( 'slug', sanitize_title( $segment ), 'product_cat' );
+		if ( $category ) break;
+	}
+
+	if ( ! $category ) {
+		return;
+	}
+
+	$tax_query = (array) $query->get( 'tax_query' );
+	$tax_query[] = array(
+		'taxonomy' => 'product_cat',
+		'field'    => 'term_id',
+		'terms'    => (int) $category->term_id,
+	);
+	$query->set( 'tax_query', $tax_query );
+}
+add_action( 'pre_get_posts', 'sommerce_scope_category_archive_query', 20 );
+
+/**
  * Register the React navigation bundle shipped with the theme.
  */
 function sommerce_register_react_menu_assets() {
