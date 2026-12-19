@@ -1157,3 +1157,27 @@ input[type=number]::-webkit-inner-spin-button {
 .single-product.woocommerce div.product .summary > .yith-wcwl-add-to-wishlist{
     display: none;
 }
+
+/* Recent posts shown above the WooCommerce shop filters. */
+#sidebar.shop .shop-sidebar-news {
+    background: #eeeeee;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 12px 8px 8px;
+}
+#sidebar.shop .shop-sidebar-news__item {
+    align-items: flex-start;
+    color: #222;
+    display: flex;
+    font-size: 12px;
+    gap: 8px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    text-decoration: none;
+}
+#sidebar.shop .shop-sidebar-news__item:last-child { margin-bottom: 0; }
+#sidebar.shop .shop-sidebar-news__image { flex: 0 0 48px; }
+#sidebar.shop .shop-sidebar-news__image img { display: block; height: 48px; object-fit: cover; width: 48px; }
+#sidebar.shop .shop-sidebar-news__content { min-width: 0; }
+#sidebar.shop .shop-sidebar-news__content strong { display: block; font-weight: normal; }
+#sidebar.shop .shop-sidebar-news__content em { color: #777; display: block; font-size: 11px; margin-top: 5px; }
