@@ -13,6 +13,24 @@
 
 	                <?php 
                     if ( ! function_exists( 'dynamic_sidebar' ) || ! dynamic_sidebar( 'Shop Sidebar' ) ) {
+                        $active_filter_keys = array( 'filter_producator', 'filter_producer', 'filter_brand', 'filter_product_cat', 'min_price', 'max_price' );
+                        $active_filters = array();
+                        foreach ( $active_filter_keys as $active_filter_key ) {
+                            if ( isset( $_GET[ $active_filter_key ] ) && '' !== (string) $_GET[ $active_filter_key ] ) {
+                                $active_filters[ $active_filter_key ] = sanitize_text_field( wp_unslash( $_GET[ $active_filter_key ] ) );
+                            }
+                        }
+                        if ( $active_filters ) {
+                            echo '<div class="widget sommerce-active-filters"><h3>' . esc_html__( 'Filtre active', 'yiw' ) . '</h3><ul>';
+                            foreach ( $active_filters as $active_filter_key => $active_filter_value ) {
+                                $remove_url = remove_query_arg( $active_filter_key );
+                                $label = ucwords( str_replace( array( '_', '-' ), ' ', $active_filter_value ) );
+                                if ( 'min_price' === $active_filter_key ) $label = __( 'Preț minim: ', 'yiw' ) . $active_filter_value;
+                                if ( 'max_price' === $active_filter_key ) $label = __( 'Preț maxim: ', 'yiw' ) . $active_filter_value;
+                                echo '<li><a href="' . esc_url( $remove_url ) . '"><span aria-hidden="true">×</span> ' . esc_html( $label ) . '</a></li>';
+                            }
+                            echo '</ul></div>';
+                        }
                         $queried_product_category = get_queried_object();
                         $current_product_category = ( $queried_product_category instanceof WP_Term && 'product_cat' === $queried_product_category->taxonomy )
                             ? (int) $queried_product_category->term_id
@@ -77,12 +95,21 @@
                                     break;
                                 }
                             }
-                            if ( class_exists( 'WC_Widget_Layered_Nav' ) ) {
-                                $producer_widget_args = array( 'title' => __( 'Filtru producător', 'yiw' ) );
-                                if ( $producer_taxonomy ) {
-                                    $producer_widget_args['taxonomy'] = $producer_taxonomy;
+                            if ( $producer_taxonomy ) {
+                                $producer_terms = get_terms( array(
+                                    'taxonomy'   => $producer_taxonomy,
+                                    'hide_empty' => true,
+                                ) );
+                                $producer_filter_name = preg_replace( '/^pa_/', '', $producer_taxonomy );
+                                echo '<div class="widget"><h3>' . esc_html__( 'Filtru producător', 'yiw' ) . '</h3><ul>';
+                                foreach ( $producer_terms as $producer_term ) {
+                                    $producer_url = add_query_arg(
+                                        array_merge( wp_unslash( $_GET ), array( 'filter_' . $producer_filter_name => $producer_term->slug ) ),
+                                        home_url( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) )
+                                    );
+                                    echo '<li><a href="' . esc_url( $producer_url ) . '">' . esc_html( $producer_term->name ) . ' (' . (int) $producer_term->count . ')</a></li>';
                                 }
-                                the_widget( 'WC_Widget_Layered_Nav', $producer_widget_args );
+                                echo '</ul></div>';
                             }
                         }
                     }
