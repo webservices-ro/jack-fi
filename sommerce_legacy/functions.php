@@ -45,6 +45,34 @@ function sommerce_scope_category_archive_query( $query ) {
 		'terms'    => (int) $category->term_id,
 	);
 	$query->set( 'tax_query', $tax_query );
+
+	foreach ( array( 'product_cat', 'producator', 'producer', 'brand' ) as $filter_name ) {
+		$request_key = 'filter_' . $filter_name;
+		if ( empty( $_GET[ $request_key ] ) ) {
+			continue;
+		}
+
+		$taxonomy = 'product_cat' === $filter_name ? 'product_cat' : '';
+		if ( ! $taxonomy ) {
+			foreach ( array( 'pa_' . $filter_name, 'product_' . $filter_name, $filter_name ) as $candidate ) {
+				if ( taxonomy_exists( $candidate ) ) {
+					$taxonomy = $candidate;
+					break;
+				}
+			}
+		}
+		if ( ! $taxonomy ) {
+			continue;
+		}
+
+		$terms = array_map( 'sanitize_title', (array) wp_unslash( $_GET[ $request_key ] ) );
+		$tax_query[] = array(
+			'taxonomy' => $taxonomy,
+			'field'    => 'slug',
+			'terms'    => $terms,
+		);
+	}
+	$query->set( 'tax_query', $tax_query );
 }
 add_action( 'pre_get_posts', 'sommerce_scope_category_archive_query', 20 );
 
