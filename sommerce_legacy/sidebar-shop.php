@@ -27,9 +27,11 @@
                             for ( $segment_count = count( $segments ); $segment_count > 0 && ! $fallback_category; $segment_count-- ) {
                                 $fallback_category = get_term_by( 'slug', sanitize_title( implode( '-', array_slice( $segments, -$segment_count ) ) ), 'product_cat' );
                             }
-                            foreach ( array_reverse( $segments ) as $segment ) {
-                                $fallback_category = get_term_by( 'slug', sanitize_title( $segment ), 'product_cat' );
-                                if ( $fallback_category ) break;
+                            if ( ! $fallback_category ) {
+                                foreach ( array_reverse( $segments ) as $segment ) {
+                                    $fallback_category = get_term_by( 'slug', sanitize_title( $segment ), 'product_cat' );
+                                    if ( $fallback_category ) break;
+                                }
                             }
                             $current_product_category = $fallback_category ? (int) $fallback_category->term_id : 0;
                         }
@@ -44,24 +46,44 @@
                             $category_navigation_parent = $category_navigation_parent && ! is_wp_error( $category_navigation_parent )
                                 ? ( (int) $category_navigation_parent->parent ?: $current_product_category )
                                 : 0;
-                            echo '<div class="widget"><h3>' . esc_html__( 'Categorii produse', 'yiw' ) . '</h3><ul>';
-                            wp_list_categories( array(
+                            $category_terms = get_terms( array(
                                 'taxonomy'   => 'product_cat',
-                                'child_of'   => $category_navigation_parent,
-                                'title_li'   => '',
+                                'parent'     => $category_navigation_parent,
                                 'hide_empty' => true,
-                                'show_count' => true,
                             ) );
-                            echo '</ul></div>';
-                        }
-                        if ( class_exists( 'WC_Widget_Layered_Nav' ) ) {
-                            $producer_filter_args = array(
-                                'title' => __( 'Filtru producător', 'yiw' ),
-                            );
-                            if ( taxonomy_exists( 'pa_producator' ) ) {
-                                $producer_filter_args['taxonomy'] = 'pa_producator';
+                            $category_filter_base = home_url( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) );
+                            echo '<div class="widget"><h3>' . esc_html__( 'Categorii produse', 'yiw' ) . '</h3><ul>';
+                            foreach ( $category_terms as $category_term ) {
+                                $category_filter_url = add_query_arg(
+                                    array_merge( wp_unslash( $_GET ), array( 'filter_product_cat' => $category_term->slug ) ),
+                                    $category_filter_base
+                                );
+                                echo '<li><a href="' . esc_url( $category_filter_url ) . '">' . esc_html( $category_term->name ) . ' (' . (int) $category_term->count . ')</a></li>';
                             }
-                            the_widget( 'WC_Widget_Layered_Nav', $producer_filter_args );
+                            echo '</ul></div>';
+
+                            $producer_taxonomy = '';
+                            foreach ( array( 'pa_producator', 'pa_producer', 'pa_brand', 'product_brand' ) as $candidate_taxonomy ) {
+                                if ( taxonomy_exists( $candidate_taxonomy ) ) {
+                                    $producer_taxonomy = $candidate_taxonomy;
+                                    break;
+                                }
+                            }
+                            foreach ( get_object_taxonomies( 'product', 'objects' ) as $taxonomy_name => $taxonomy_object ) {
+                                if ( $producer_taxonomy ) break;
+                                $taxonomy_label = remove_accents( strtolower( $taxonomy_object->label . ' ' . $taxonomy_name ) );
+                                if ( false !== strpos( $taxonomy_label, 'producator' ) || false !== strpos( $taxonomy_label, 'brand' ) ) {
+                                    $producer_taxonomy = $taxonomy_name;
+                                    break;
+                                }
+                            }
+                            if ( class_exists( 'WC_Widget_Layered_Nav' ) ) {
+                                $producer_widget_args = array( 'title' => __( 'Filtru producător', 'yiw' ) );
+                                if ( $producer_taxonomy ) {
+                                    $producer_widget_args['taxonomy'] = $producer_taxonomy;
+                                }
+                                the_widget( 'WC_Widget_Layered_Nav', $producer_widget_args );
+                            }
                         }
                     }
 	                ?>

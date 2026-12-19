@@ -27,9 +27,11 @@ function sommerce_scope_category_archive_query( $query ) {
 	for ( $segment_count = count( $segments ); $segment_count > 0 && ! $category; $segment_count-- ) {
 		$category = get_term_by( 'slug', sanitize_title( implode( '-', array_slice( $segments, -$segment_count ) ) ), 'product_cat' );
 	}
-	foreach ( array_reverse( $segments ) as $segment ) {
-		$category = get_term_by( 'slug', sanitize_title( $segment ), 'product_cat' );
-		if ( $category ) break;
+	if ( ! $category ) {
+		foreach ( array_reverse( $segments ) as $segment ) {
+			$category = get_term_by( 'slug', sanitize_title( $segment ), 'product_cat' );
+			if ( $category ) break;
+		}
 	}
 
 	if ( ! $category ) {
