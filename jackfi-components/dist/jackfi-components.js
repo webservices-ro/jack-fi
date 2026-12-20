@@ -522,15 +522,6 @@ function O({ data: e = {} }) {
 			children: /* @__PURE__ */ c("div", {
 				className: "sommerce-header__inner",
 				children: [
-					/* @__PURE__ */ c("a", {
-						className: "sommerce-header__logo",
-						href: n,
-						title: t,
-						children: [r ? /* @__PURE__ */ s("img", {
-							alt: `${t} logo`,
-							src: r
-						}) : /* @__PURE__ */ s("span", { children: t }), i && /* @__PURE__ */ s("small", { children: i })]
-					}),
 					/* @__PURE__ */ s("nav", {
 						"aria-label": "Utility navigation",
 						className: "sommerce-header__utility",
@@ -543,69 +534,83 @@ function O({ data: e = {} }) {
 							}, `${e.label}-${e.url}`);
 						})
 					}),
-					/* @__PURE__ */ c("form", {
-						action: o,
-						className: "sommerce-header__search",
-						method: "get",
-						role: "search",
+					/* @__PURE__ */ c("div", {
+						className: "sommerce-header__middle",
 						children: [
-							/* @__PURE__ */ s("label", {
-								className: "screen-reader-text",
-								htmlFor: "sommerce-header-search",
-								children: "Search"
+							/* @__PURE__ */ c("a", {
+								className: "sommerce-header__logo",
+								href: n,
+								title: t,
+								children: [r ? /* @__PURE__ */ s("img", {
+									alt: `${t} logo`,
+									src: r
+								}) : /* @__PURE__ */ s("span", { children: t }), i && /* @__PURE__ */ s("small", { children: i })]
 							}),
-							/* @__PURE__ */ s("input", {
-								id: "sommerce-header-search",
-								name: "s",
-								placeholder: "Caută produse sau branduri...",
-								type: "search"
-							}),
-							/* @__PURE__ */ s("button", {
-								"aria-label": "Caută",
-								type: "submit",
-								children: /* @__PURE__ */ c("svg", {
-									"aria-hidden": "true",
-									className: "sommerce-header__search-icon",
-									viewBox: "0 0 24 24",
-									children: [/* @__PURE__ */ s("circle", {
-										cx: "10",
-										cy: "10",
-										r: "7.5"
-									}), /* @__PURE__ */ s("path", { d: "m16 16 6 6" })]
-								})
-							})
-						]
-					}),
-					l && /* @__PURE__ */ c("a", {
-						className: "sommerce-header__cart",
-						href: l.url,
-						children: [/* @__PURE__ */ c("span", {
-							className: "sommerce-header__cart-icon-wrap",
-							children: [/* @__PURE__ */ c("svg", {
-								"aria-hidden": "true",
-								className: "sommerce-header__cart-icon",
-								viewBox: "0 0 24 24",
+							/* @__PURE__ */ c("form", {
+								action: o,
+								className: "sommerce-header__search",
+								method: "get",
+								role: "search",
 								children: [
-									/* @__PURE__ */ s("path", { d: "M1 3h3l3 13h13l2-10H5" }),
-									/* @__PURE__ */ s("circle", {
-										cx: "9",
-										cy: "20",
-										r: "1.5"
+									/* @__PURE__ */ s("label", {
+										className: "screen-reader-text",
+										htmlFor: "sommerce-header-search",
+										children: "Search"
 									}),
-									/* @__PURE__ */ s("circle", {
-										cx: "18",
-										cy: "20",
-										r: "1.5"
+									/* @__PURE__ */ s("input", {
+										id: "sommerce-header-search",
+										name: "s",
+										placeholder: "Caută produse sau branduri...",
+										type: "search"
+									}),
+									/* @__PURE__ */ s("button", {
+										"aria-label": "Caută",
+										type: "submit",
+										children: /* @__PURE__ */ c("svg", {
+											"aria-hidden": "true",
+											className: "sommerce-header__search-icon",
+											viewBox: "0 0 24 24",
+											children: [/* @__PURE__ */ s("circle", {
+												cx: "10",
+												cy: "10",
+												r: "7.5"
+											}), /* @__PURE__ */ s("path", { d: "m16 16 6 6" })]
+										})
 									})
 								]
-							}), l.count ? /* @__PURE__ */ s("b", {
-								className: "sommerce-header__cart-count",
-								children: l.count
-							}) : null]
-						}), /* @__PURE__ */ c("span", {
-							className: "sommerce-header__cart-copy",
-							children: [/* @__PURE__ */ s("small", { children: "Coșul meu" }), /* @__PURE__ */ s("strong", { children: l.total })]
-						})]
+							}),
+							l && /* @__PURE__ */ c("a", {
+								className: "sommerce-header__cart",
+								href: l.url,
+								children: [/* @__PURE__ */ c("span", {
+									className: "sommerce-header__cart-icon-wrap",
+									children: [/* @__PURE__ */ c("svg", {
+										"aria-hidden": "true",
+										className: "sommerce-header__cart-icon",
+										viewBox: "0 0 24 24",
+										children: [
+											/* @__PURE__ */ s("path", { d: "M1 3h3l3 13h13l2-10H5" }),
+											/* @__PURE__ */ s("circle", {
+												cx: "9",
+												cy: "20",
+												r: "1.5"
+											}),
+											/* @__PURE__ */ s("circle", {
+												cx: "18",
+												cy: "20",
+												r: "1.5"
+											})
+										]
+									}), l.count ? /* @__PURE__ */ s("b", {
+										className: "sommerce-header__cart-count",
+										children: l.count
+									}) : null]
+								}), /* @__PURE__ */ c("span", {
+									className: "sommerce-header__cart-copy",
+									children: [/* @__PURE__ */ s("small", { children: "Coșul meu" }), /* @__PURE__ */ s("strong", { children: l.total })]
+								})]
+							})
+						]
 					}),
 					/* @__PURE__ */ s("div", {
 						className: "sommerce-header__menu",
