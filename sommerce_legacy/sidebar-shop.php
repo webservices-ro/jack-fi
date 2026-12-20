@@ -92,7 +92,7 @@
                                     }
                                 }
                             }
-                            echo '<div class="widget"><h3>' . esc_html__( 'Categorii produse', 'yiw' ) . '</h3><ul>';
+                            echo '<div class="widget"><h3>' . esc_html__( 'Filtru produse', 'yiw' ) . '</h3><ul>';
                             foreach ( $category_terms as $category_term ) {
                                 $category_count_query = new WP_Query( array(
                                     'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 1,
@@ -133,10 +133,16 @@
                                         $count_category_id = (int) $count_category->term_id;
                                     }
                                 }
-                                $producer_terms = get_terms( array(
+                                global $wp_query;
+                                $producer_visible_product_ids = ! empty( $wp_query->posts ) ? wp_list_pluck( $wp_query->posts, 'ID' ) : array();
+                                $producer_terms_args = array(
                                     'taxonomy'   => $producer_taxonomy,
                                     'hide_empty' => true,
-                                ) );
+                                );
+                                if ( $producer_visible_product_ids ) {
+                                    $producer_terms_args['object_ids'] = $producer_visible_product_ids;
+                                }
+                                $producer_terms = get_terms( $producer_terms_args );
                                 $producer_filter_name = preg_replace( '/^pa_/', '', $producer_taxonomy );
                                 $producer_count_meta_query = array();
                                 if ( isset( $_GET['min_price'] ) && is_numeric( $_GET['min_price'] ) ) {
@@ -154,6 +160,7 @@
                                         'fields'         => 'ids',
                                         'no_found_rows'  => false,
                                         'meta_query'     => $producer_count_meta_query,
+                                        'post__in'       => $producer_visible_product_ids,
                                         'tax_query'      => array(
                                             'relation' => 'AND',
                                             array(
