@@ -74,6 +74,11 @@
   #header .sommerce-header--modern .sommerce-header__menu::after {
     border-bottom: 1px solid #333; bottom: 0; content: ''; left: 50%; position: absolute; transform: translateX(-50%); width: 100vw;
   }
+  .sommerce-header--modern .sommerce-header__menu,
+  .sommerce-header--modern .sommerce-menu,
+  .sommerce-header--modern .sommerce-menu__panel {
+    background: #101011 !important; background-image: none !important;
+  }
   .sommerce-header--modern .sommerce-menu,
   .sommerce-header--modern .sommerce-menu__panel { width: 100%; }
   .sommerce-header--modern .sommerce-menu__panel { border-top: 0; }
