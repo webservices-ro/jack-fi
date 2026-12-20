@@ -70,13 +70,29 @@
                                 'hide_empty' => true,
                             ) );
                             $category_filter_base = home_url( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) );
+                            $category_count_tax_query = array();
+                            $category_count_producer = ! empty( $_GET['filter_producator'] ) ? sanitize_title( wp_unslash( $_GET['filter_producator'] ) ) : '';
+                            if ( $category_count_producer ) {
+                                foreach ( array( 'pa_producator', 'pa_producer', 'pa_brand', 'product_brand' ) as $candidate_taxonomy ) {
+                                    if ( taxonomy_exists( $candidate_taxonomy ) ) {
+                                        $category_count_tax_query[] = array( 'taxonomy' => $candidate_taxonomy, 'field' => 'slug', 'terms' => $category_count_producer );
+                                        break;
+                                    }
+                                }
+                            }
                             echo '<div class="widget"><h3>' . esc_html__( 'Categorii produse', 'yiw' ) . '</h3><ul>';
                             foreach ( $category_terms as $category_term ) {
+                                $category_count_query = new WP_Query( array(
+                                    'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 1,
+                                    'fields' => 'ids', 'no_found_rows' => false,
+                                    'tax_query' => array_merge( array( array( 'taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => (int) $category_term->term_id ) ), $category_count_tax_query ),
+                                ) );
+                                $category_product_count = (int) $category_count_query->found_posts;
                                 $category_filter_url = add_query_arg(
                                     array_merge( wp_unslash( $_GET ), array( 'filter_product_cat' => $category_term->slug ) ),
                                     $category_filter_base
                                 );
-                                echo '<li><a href="' . esc_url( $category_filter_url ) . '">' . esc_html( $category_term->name ) . ' (' . (int) $category_term->count . ')</a></li>';
+                                if ( $category_product_count > 0 ) echo '<li><a href="' . esc_url( $category_filter_url ) . '">' . esc_html( $category_term->name ) . ' (' . $category_product_count . ')</a></li>';
                             }
                             echo '</ul></div>';
 
@@ -96,6 +112,13 @@
                                 }
                             }
                             if ( $producer_taxonomy ) {
+                                $count_category_id = $current_product_category;
+                                if ( ! empty( $_GET['filter_product_cat'] ) ) {
+                                    $count_category = get_term_by( 'slug', sanitize_title( wp_unslash( $_GET['filter_product_cat'] ) ), 'product_cat' );
+                                    if ( $count_category && ! is_wp_error( $count_category ) ) {
+                                        $count_category_id = (int) $count_category->term_id;
+                                    }
+                                }
                                 $producer_terms = get_terms( array(
                                     'taxonomy'   => $producer_taxonomy,
                                     'hide_empty' => true,
@@ -103,11 +126,35 @@
                                 $producer_filter_name = preg_replace( '/^pa_/', '', $producer_taxonomy );
                                 echo '<div class="widget"><h3>' . esc_html__( 'Filtru producător', 'yiw' ) . '</h3><ul>';
                                 foreach ( $producer_terms as $producer_term ) {
+                                    $producer_count_query = new WP_Query( array(
+                                        'post_type'      => 'product',
+                                        'post_status'    => 'publish',
+                                        'posts_per_page' => 1,
+                                        'fields'         => 'ids',
+                                        'no_found_rows'  => false,
+                                        'tax_query'      => array(
+                                            'relation' => 'AND',
+                                            array(
+                                                'taxonomy' => 'product_cat',
+                                                'field'    => 'term_id',
+                                                'terms'    => $count_category_id,
+                                            ),
+                                            array(
+                                                'taxonomy' => $producer_taxonomy,
+                                                'field'    => 'term_id',
+                                                'terms'    => (int) $producer_term->term_id,
+                                            ),
+                                        ),
+                                    ) );
+                                    $scoped_producer_count = (int) $producer_count_query->found_posts;
+                                    wp_reset_postdata();
                                     $producer_url = add_query_arg(
                                         array_merge( wp_unslash( $_GET ), array( 'filter_' . $producer_filter_name => $producer_term->slug ) ),
                                         home_url( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) )
                                     );
-                                    echo '<li><a href="' . esc_url( $producer_url ) . '">' . esc_html( $producer_term->name ) . ' (' . (int) $producer_term->count . ')</a></li>';
+                                    if ( $scoped_producer_count > 0 ) {
+                                        echo '<li><a href="' . esc_url( $producer_url ) . '">' . esc_html( $producer_term->name ) . ' (' . $scoped_producer_count . ')</a></li>';
+                                    }
                                 }
                                 echo '</ul></div>';
                             }

@@ -39,11 +39,14 @@ function sommerce_scope_category_archive_query( $query ) {
 	}
 
 	$tax_query = (array) $query->get( 'tax_query' );
-	$tax_query[] = array(
-		'taxonomy' => 'product_cat',
-		'field'    => 'term_id',
-		'terms'    => (int) $category->term_id,
-	);
+	$has_category_filter = ! empty( $_GET['filter_product_cat'] );
+	if ( ! $has_category_filter ) {
+		$tax_query[] = array(
+			'taxonomy' => 'product_cat',
+			'field'    => 'term_id',
+			'terms'    => (int) $category->term_id,
+		);
+	}
 	$query->set( 'tax_query', $tax_query );
 
 	foreach ( array( 'product_cat', 'producator', 'producer', 'brand' ) as $filter_name ) {

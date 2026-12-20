@@ -57,4 +57,57 @@ jQuery( document ).ready( function( $ ) {
         $qty.trigger( 'change' );
     });
 
+    // Filter the shop asynchronously while retaining normal links as a fallback.
+    var ajaxShopFilter = function ( url, pushState ) {
+        var $content = $( '#content' ),
+            $sidebar = $( '#sidebar.shop' );
+
+        if ( ! $content.length || ! $sidebar.length ) {
+            window.location.href = url;
+            return;
+        }
+
+        $content.add( $sidebar ).addClass( 'sommerce-filter-loading' );
+        fetch( url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } } )
+            .then( function ( response ) {
+                if ( ! response.ok ) throw new Error( 'Filter request failed' );
+                return response.text();
+            } )
+            .then( function ( html ) {
+                var documentFromResponse = new DOMParser().parseFromString( html, 'text/html' ),
+                    nextContent = documentFromResponse.querySelector( '#content' ),
+                    nextSidebar = documentFromResponse.querySelector( '#sidebar.shop' );
+
+                if ( ! nextContent || ! nextSidebar ) throw new Error( 'Filter response is incomplete' );
+                $content.replaceWith( nextContent );
+                $sidebar.replaceWith( nextSidebar );
+                if ( pushState ) window.history.pushState( {}, '', url );
+                window.scrollTo( { top: 0, behavior: 'smooth' } );
+            } )
+            .catch( function () { window.location.href = url; } )
+            .finally( function () {
+                $( '#content, #sidebar.shop' ).removeClass( 'sommerce-filter-loading' );
+            } );
+    };
+
+    $( document ).on( 'click', '#sidebar.shop a[href*="filter_"], #sidebar.shop a[href*="min_price="], #sidebar.shop a[href*="max_price="]', function ( event ) {
+        event.preventDefault();
+        ajaxShopFilter( this.href, true );
+    } );
+
+    $( document ).on( 'submit', '#sidebar.shop form', function ( event ) {
+        var form = this,
+            hasPriceFields = form.querySelector( '[name="min_price"], [name="max_price"]' );
+        if ( ! hasPriceFields ) return;
+        event.preventDefault();
+        var url = new URL( window.location.href );
+        new FormData( form ).forEach( function ( value, key ) {
+            if ( value ) url.searchParams.set( key, value );
+            else url.searchParams.delete( key );
+        } );
+        ajaxShopFilter( url.toString(), true );
+    } );
+
+    window.addEventListener( 'popstate', function () { ajaxShopFilter( window.location.href, false ); } );
+
 });
