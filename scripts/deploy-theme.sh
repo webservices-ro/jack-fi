@@ -6,8 +6,8 @@ cd "$project_root"
 
 style_file="sommerce_legacy/style.css"
 child_style_file="sommerce_legacy/sommerce-child/style.css"
-current_version=$(sed -n 's/^Version:[[:space:]]*//p' "$style_file" | head -1)
-child_version=$(sed -n 's/^Version:[[:space:]]*//p' "$child_style_file" | head -1)
+current_version=$(sed -n 's/^Version:[[:space:]]*//p' "$style_file" | tr -d '\r' | head -1)
+child_version=$(sed -n 's/^Version:[[:space:]]*//p' "$child_style_file" | tr -d '\r' | head -1)
 
 if [ "$current_version" != "$child_version" ]; then
   printf 'Parent theme version %s does not match child theme version %s.\n' "$current_version" "$child_version" >&2
