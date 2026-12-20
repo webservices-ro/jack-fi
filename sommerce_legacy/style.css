@@ -110,10 +110,11 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 #slogan 	{ max-width:800px; text-align:center; margin:1em auto 3em; }
 #slider 	{ height:338px; padding-top:40px; }
 #primary    { padding:0; }
-.sommerce-phone-banner {
+h2.sommerce-phone-banner {
     box-sizing: border-box;
     max-width: var(--sommerce-content-max-width);
     width: 100%;
+    margin-inline: auto;
     text-align: right;
 }
 #content 	{ width:640px; }
@@ -329,7 +330,7 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 .sommerce-mobile-filter-close { display: none; }
 
 @media (max-width: 980px) {
-    .sommerce-phone-banner { width: auto; text-align: center; }
+    h2.sommerce-phone-banner { width: auto; text-align: center; }
     .woocommerce-ordering select {
         box-sizing: border-box;
         min-height: 46px;
