@@ -314,7 +314,10 @@ function yiw_header_style() {
 			}
 
 
-			$role = 'background:' . $color_bg . ' url(\'' . $url_image . '\') ' . $repeat . ' ' . $position . ';';
+			// Temporarily omit only this image while keeping other header backgrounds.
+			if ( $url_image !== 'https://dev.jackfi.ro/wp-content/uploads/2020/11/header.jpg' ) {
+				$role = 'background:' . $color_bg . ' url(\'' . $url_image . '\') ' . $repeat . ' ' . $position . ';';
+			}
 			break;
 
 	}
