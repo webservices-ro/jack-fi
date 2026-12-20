@@ -319,6 +319,9 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 /* ====================== START PRIMARY CONTENT ====================== */     
 #sidebar .widget ul a { color: #595959 }
 #sidebar .widget ul a:hover { color: #000 }
+.layout-sidebar-left #sidebar.shop, .layout-sidebar-right #sidebar.shop { display: flex; flex-direction: column; }
+#sidebar.shop .sommerce-producer-filter { order: 2; }
+#sidebar.shop .sommerce-category-filter { order: 3; }
 :root { --sommerce-page-title-gap: 10px; }
 .woocommerce-ordering + .page-title { margin-top: var(--sommerce-page-title-gap); }
 .woocommerce .page-title { margin-top: var(--sommerce-page-title-gap); }

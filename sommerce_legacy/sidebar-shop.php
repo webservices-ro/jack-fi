@@ -92,7 +92,7 @@
                                     }
                                 }
                             }
-                            echo '<div class="widget"><h3>' . esc_html__( 'Filtru produse', 'yiw' ) . '</h3><ul>';
+                            echo '<div class="widget sommerce-category-filter"><h3>' . esc_html__( 'Filtru produse', 'yiw' ) . '</h3><ul>';
                             foreach ( $category_terms as $category_term ) {
                                 $category_count_query = new WP_Query( array(
                                     'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 1,
@@ -151,7 +151,7 @@
                                 if ( isset( $_GET['max_price'] ) && is_numeric( $_GET['max_price'] ) ) {
                                     $producer_count_meta_query[] = array( 'key' => '_price', 'value' => (float) $_GET['max_price'], 'compare' => '<=', 'type' => 'DECIMAL' );
                                 }
-                                echo '<div class="widget"><h3>' . esc_html__( 'Filtru producător', 'yiw' ) . '</h3><ul>';
+                                echo '<div class="widget sommerce-producer-filter"><h3>' . esc_html__( 'Filtru producător', 'yiw' ) . '</h3><ul>';
                                 foreach ( $producer_terms as $producer_term ) {
                                     $producer_count_query = new WP_Query( array(
                                         'post_type'      => 'product',
