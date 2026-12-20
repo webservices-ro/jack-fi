@@ -39,7 +39,7 @@ export default function Header({ data = {} }) {
   } = data
 
   return (
-    <div className="sommerce-header">
+    <div className="sommerce-header sommerce-header--modern">
       <div className="sommerce-header__container">
         <div className="sommerce-header__inner">
         <a className="sommerce-header__logo" href={homeUrl} title={siteName}>

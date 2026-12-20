@@ -499,7 +499,7 @@ function E({ name: e }) {
 function D({ data: e = {} }) {
 	let { siteName: t = "Jack-fi", homeUrl: n = "/", logoUrl: r = "", description: i = "", utilityItems: a = [], searchAction: o = "/", cart: l = null, menuItems: u = [] } = e;
 	return /* @__PURE__ */ s("div", {
-		className: "sommerce-header",
+		className: "sommerce-header sommerce-header--modern",
 		children: /* @__PURE__ */ s("div", {
 			className: "sommerce-header__container",
 			children: /* @__PURE__ */ c("div", {
