@@ -399,14 +399,17 @@
     box-sizing: border-box; font-size: 16px; height: 44px; line-height: 1.2; width: 100%;
   }
   .sommerce-header__search button {
-    align-items: center; align-self: stretch; display: flex; flex: 0 0 52px; justify-content: center; padding: 0;
+    align-items: center; align-self: stretch; background: transparent; display: flex; flex: 0 0 52px; justify-content: center; padding: 0;
   }
+  .sommerce-header__search-icon { fill: none; height: 22px; stroke: currentColor; stroke-width: 1.7; width: 22px; }
   .sommerce-header__cart {
     bottom: auto; box-sizing: border-box; font-size: 13px; gap: 5px; justify-content: center; left: auto;
     max-width: calc(50% - 18px); min-height: 44px; overflow: hidden; padding: 5px 8px; right: 12px;
     top: calc(var(--jackfi-mobile-logo-height) + 72px); width: calc(50% - 18px) !important;
   }
-  .sommerce-header__cart-icon { font-size: 22px; }
+  .sommerce-header__cart-icon { fill: none; height: 22px; stroke: currentColor; stroke-width: 1.7; width: 22px; }
+  .sommerce-header__cart-icon-wrap { flex: 0 0 22px; position: relative; }
+  .sommerce-header__cart-count { font-size: 11px; }
   .sommerce-menu-root, .sommerce-menu__toggle { width: 100%; }
   .sommerce-menu__toggle { justify-content: center; }
   .sommerce-menu__panel {
