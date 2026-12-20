@@ -13,7 +13,7 @@
   .sommerce-header--modern { height: 196px; min-height: 196px; }
   #header:has(.sommerce-header--modern),
   #header:has(.sommerce-header--modern) > [data-sommerce-header-root] {
-    height: 196px !important; margin-bottom: -24px !important; min-height: 196px !important;
+    height: 196px !important; margin-bottom: -50px !important; min-height: 196px !important;
   }
   .sommerce-header--modern,
   #header .sommerce-header--modern {
@@ -71,9 +71,7 @@
   .sommerce-header--modern .sommerce-header__cart-copy small { color: #ddd; font-size: 16px; }
   .sommerce-header--modern .sommerce-header__cart-copy strong { color: #fff; font-size: 24px; }
   #header .sommerce-header--modern .sommerce-header__menu { bottom: 0 !important; left: 0 !important; right: 0 !important; transform: none !important; width: 100%; }
-  #header .sommerce-header--modern .sommerce-header__menu::after {
-    border-bottom: 1px solid #333; bottom: 0; content: ''; left: 50%; position: absolute; transform: translateX(-50%); width: 100vw;
-  }
+  #header .sommerce-header--modern .sommerce-header__menu::after { display: none; }
   .sommerce-header--modern .sommerce-header__menu,
   .sommerce-header--modern .sommerce-menu,
   .sommerce-header--modern .sommerce-menu__panel {
@@ -85,7 +83,7 @@
   .sommerce-header--modern .sommerce-menu__panel::before {
     border-top: 1px solid #333; content: ''; left: 50%; position: absolute; top: 0; transform: translateX(-50%); width: 100vw;
   }
-  .sommerce-header--modern .sommerce-menu__panel::after { bottom: 0; }
+  .sommerce-header--modern .sommerce-menu__panel::after { display: none; }
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item { flex: 1 1 auto; }
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list { justify-content: space-between; }
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__link {
@@ -322,7 +320,7 @@
 @media (max-width: 600px) {
   :root {
     --jackfi-mobile-logo-height: 105px;
-    --jackfi-mobile-header-controls-height: 124px;
+    --jackfi-mobile-header-controls-height: 87px;
   }
   html, body {
     box-sizing: border-box !important; margin-left: 0 !important; margin-right: 0 !important;
