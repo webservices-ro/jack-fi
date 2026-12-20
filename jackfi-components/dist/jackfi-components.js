@@ -301,7 +301,10 @@ function g(e = "") {
 function _(e = "") {
 	return e.replace(/^\s*-\s*/, "");
 }
-function v({ items: e, closeMenu: t }) {
+function v(e = "") {
+	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes("oferte speciale");
+}
+function y({ items: e, closeMenu: t }) {
 	let n = i(null), a = e?.length === 1 && e[0].children?.length ? e[0] : null, o = a?.label || "Branduri", l = (a?.children || e || []).filter((e) => e.image);
 	return r(() => {
 		let e = n.current, t = e?.closest(".is-producers-menu");
@@ -336,7 +339,7 @@ function v({ items: e, closeMenu: t }) {
 		}, e.id ?? `${e.label}-${e.url}`))]
 	}) : null;
 }
-function y({ items: e, closeMenu: t, depth: n = 0, parentUrl: r = "" }) {
+function b({ items: e, closeMenu: t, depth: n = 0, parentUrl: r = "" }) {
 	return e?.length ? /* @__PURE__ */ c("ul", {
 		className: "sommerce-menu__list",
 		"data-depth": n,
@@ -350,31 +353,45 @@ function y({ items: e, closeMenu: t, depth: n = 0, parentUrl: r = "" }) {
 					children: "→"
 				})]
 			})
-		}) : null, e.map((e) => /* @__PURE__ */ s(C, {
+		}) : null, e.map((e) => /* @__PURE__ */ s(w, {
 			closeMenu: t,
 			depth: n,
 			item: e
 		}, e.id ?? `${n}-${e.label}-${e.url}`))]
 	}) : null;
 }
-function b({ closeMenu: e, depth: t, hasChildren: n = !1, item: r, onParentClick: i }) {
+function x({ closeMenu: e, depth: t, hasChildren: n = !1, item: r, onParentClick: i }) {
+	let a = !t && v(r.label);
 	return /* @__PURE__ */ c("a", {
 		"aria-current": r.current ? "page" : void 0,
 		className: "sommerce-menu__link",
 		href: r.url,
 		onClick: n ? i : e,
-		children: [/* @__PURE__ */ s("span", { children: _(r.label) }), n ? /* @__PURE__ */ s("span", {
-			"aria-hidden": "true",
-			className: `sommerce-menu__arrow sommerce-menu__link-arrow${t > 0 ? " is-sideways" : ""}`
-		}) : null]
+		children: [
+			a ? /* @__PURE__ */ c("svg", {
+				"aria-hidden": "true",
+				className: "sommerce-menu__sale-icon",
+				viewBox: "0 0 24 24",
+				children: [/* @__PURE__ */ s("path", { d: "M2 14 14 2h8v8L10 22z" }), /* @__PURE__ */ s("circle", {
+					cx: "17.5",
+					cy: "6.5",
+					r: "1.3"
+				})]
+			}) : null,
+			/* @__PURE__ */ s("span", { children: _(r.label) }),
+			n ? /* @__PURE__ */ s("span", {
+				"aria-hidden": "true",
+				className: `sommerce-menu__arrow sommerce-menu__link-arrow${t > 0 ? " is-sideways" : ""}`
+			}) : null
+		]
 	});
 }
-function x({ closeMenu: e, depth: t, item: n }) {
+function S({ closeMenu: e, depth: t, item: n }) {
 	let [r, i] = a(!1), o = t === 0 && g(n.label);
 	return /* @__PURE__ */ c("li", {
 		className: `sommerce-menu__item has-children${n.current ? " is-current" : ""}${r ? " is-submenu-open" : ""}${o ? " is-producers-menu" : ""}`,
 		children: [
-			/* @__PURE__ */ s(b, {
+			/* @__PURE__ */ s(x, {
 				closeMenu: e,
 				depth: t,
 				hasChildren: !0,
@@ -394,10 +411,10 @@ function x({ closeMenu: e, depth: t, item: n }) {
 					className: "sommerce-menu__arrow"
 				})
 			}),
-			o ? /* @__PURE__ */ s(v, {
+			o ? /* @__PURE__ */ s(y, {
 				items: n.children,
 				closeMenu: e
-			}) : /* @__PURE__ */ s(y, {
+			}) : /* @__PURE__ */ s(b, {
 				items: n.children,
 				closeMenu: e,
 				depth: t + 1,
@@ -406,20 +423,20 @@ function x({ closeMenu: e, depth: t, item: n }) {
 		]
 	});
 }
-function S({ closeMenu: e, depth: t, item: n }) {
+function C({ closeMenu: e, depth: t, item: n }) {
 	return /* @__PURE__ */ s("li", {
 		className: `sommerce-menu__item${n.current ? " is-current" : ""}`,
-		children: /* @__PURE__ */ s(b, {
+		children: /* @__PURE__ */ s(x, {
 			closeMenu: e,
 			depth: t,
 			item: n
 		})
 	});
 }
-function C(e) {
-	return e.item.children?.length ? /* @__PURE__ */ s(x, { ...e }) : /* @__PURE__ */ s(S, { ...e });
+function w(e) {
+	return e.item.children?.length ? /* @__PURE__ */ s(S, { ...e }) : /* @__PURE__ */ s(C, { ...e });
 }
-function w({ items: t, label: r = "Menu" }) {
+function T({ items: t, label: r = "Menu" }) {
 	let [i, o] = a(!1), l = n(), u = e(() => o(!1), []);
 	return /* @__PURE__ */ c("nav", {
 		"aria-label": r,
@@ -444,7 +461,7 @@ function w({ items: t, label: r = "Menu" }) {
 			onClose: u,
 			open: i,
 			title: "MENU",
-			children: /* @__PURE__ */ s(y, {
+			children: /* @__PURE__ */ s(b, {
 				items: t,
 				closeMenu: u
 			})
@@ -452,13 +469,13 @@ function w({ items: t, label: r = "Menu" }) {
 	});
 }
 // jackfi-components/src/Header.jsx
-function T(e) {
+function E(e) {
 	if (e.icon && e.icon !== "lock") return e.icon;
 	if (e.icon === "lock") return /login/i.test(e.label) ? "login" : "logout";
 	let t = e.label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 	return t.includes("logout") || t.includes("deconect") ? "logout" : t.includes("login") || t.includes("autentif") ? "login" : t.includes("showroom") ? "showroom" : t.includes("contact") ? "contact" : t.includes("cum cumpar") ? "how-to-buy" : "";
 }
-function E({ name: e }) {
+function D({ name: e }) {
 	return e ? /* @__PURE__ */ s("svg", {
 		"aria-hidden": "true",
 		className: "sommerce-header__utility-icon",
@@ -496,7 +513,7 @@ function E({ name: e }) {
 		})
 	}) : null;
 }
-function D({ data: e = {} }) {
+function O({ data: e = {} }) {
 	let { siteName: t = "Jack-fi", homeUrl: n = "/", logoUrl: r = "", description: i = "", utilityItems: a = [], searchAction: o = "/", cart: l = null, menuItems: u = [] } = e;
 	return /* @__PURE__ */ s("div", {
 		className: "sommerce-header sommerce-header--modern",
@@ -518,11 +535,11 @@ function D({ data: e = {} }) {
 						"aria-label": "Utility navigation",
 						className: "sommerce-header__utility",
 						children: a.map((e) => {
-							let t = T(e);
+							let t = E(e);
 							return /* @__PURE__ */ c("a", {
 								className: t ? `has-icon is-${t}` : "",
 								href: e.url,
-								children: [/* @__PURE__ */ s(E, { name: t }), e.label]
+								children: [/* @__PURE__ */ s(D, { name: t }), e.label]
 							}, `${e.label}-${e.url}`);
 						})
 					}),
@@ -592,7 +609,7 @@ function D({ data: e = {} }) {
 					}),
 					/* @__PURE__ */ s("div", {
 						className: "sommerce-header__menu",
-						children: /* @__PURE__ */ s(w, {
+						children: /* @__PURE__ */ s(T, {
 							items: u,
 							label: "MENU"
 						})
@@ -603,30 +620,30 @@ function D({ data: e = {} }) {
 	});
 }
 // jackfi-components/src/ProductCard.jsx
-function O(e) {
+function k(e) {
 	return e.replace(/pre(?:ț|t)ul\s+ini(?:ț|t)ial\s+a\s+fost\s*:?/gi, "").replace(/pre(?:ț|t)ul\s+curent\s+este\s*:?/gi, "").replace(/\s*interval\s+de\s+pre(?:ț|t)uri\s*:\s*[\d.,]+\s*lei\s*p(?:â|a)na\s+la\s*[\d.,]+\s*lei/gi, "").replace(/(\d{4,}(?:[.,]\d+)?)\s*(?:lei\s*)?[-–—]\s*\d{4,}(?:[.,]\d+)?(\s*lei)?/gi, "$1$2").replace(/\b\d{4,}(?:[.,]\d+)?\b/g, (e) => {
 		let t = /^\d{1,3}(?:\.\d{3})+$/.test(e) ? e.replace(/\./g, "") : e.replace(",", "."), n = Number(t);
 		return Number.isFinite(n) ? n.toLocaleString("ro-RO") : e;
 	});
 }
-function k(e) {
+function A(e) {
 	let t = document.createElement("textarea");
 	return t.innerHTML = e, t.value;
 }
-function A(e) {
-	return k(O(e.replace(/<[^>]+>/g, " ").replace(/.*?interval\s+de\s+pre(?:ț|t)uri.*?:\s*[\d.,]+\s*lei\s*p(?:â|a)na\s+la\s*[\d.,]+\s*lei.*/i, "")).replace(/\s+/g, " ").trim());
-}
 function j(e) {
-	let t = O(e), n = t.match(/<del[^>]*>([\s\S]*?)<\/del>/i), r = t.match(/<ins[^>]*>([\s\S]*?)<\/ins>/i);
-	if (n || r) return /* @__PURE__ */ c(o, { children: [n && /* @__PURE__ */ s("del", { children: A(n[1]) }), r && /* @__PURE__ */ s("ins", { children: A(r[1]) })] });
+	return A(k(e.replace(/<[^>]+>/g, " ").replace(/.*?interval\s+de\s+pre(?:ț|t)uri.*?:\s*[\d.,]+\s*lei\s*p(?:â|a)na\s+la\s*[\d.,]+\s*lei.*/i, "")).replace(/\s+/g, " ").trim());
+}
+function M(e) {
+	let t = k(e), n = t.match(/<del[^>]*>([\s\S]*?)<\/del>/i), r = t.match(/<ins[^>]*>([\s\S]*?)<\/ins>/i);
+	if (n || r) return /* @__PURE__ */ c(o, { children: [n && /* @__PURE__ */ s("del", { children: j(n[1]) }), r && /* @__PURE__ */ s("ins", { children: j(r[1]) })] });
 	let i = t.replace(/<[^>]+>/g, " ");
 	if (/interval\s+de\s+pre(?:ț|t)uri|p(?:â|a)na\s+la/i.test(i)) {
 		let e = i.match(/\d{1,3}(?:[.\s]\d{3})*(?:[.,]\d+)?/);
 		if (e) return `${e[0]} lei`;
 	}
-	return A(t);
+	return j(t);
 }
-function M({ data: e = {} }) {
+function N({ data: e = {} }) {
 	let { image: t = "", imageAlt: n = "", images: r = [], gallery: i = [], title: a = "", price: o = "", priceHtml: l = "", rating: u = 0, ratingCount: d = 0, ratingHtml: f = "", url: p = "#", detailsUrl: m = p, optionsUrl: h = p, optionsLabel: g = "Opțiuni" } = e, _ = (Array.isArray(r) && r.length ? r : Array.isArray(i) && i.length ? i : t ? [t] : []).map((e) => typeof e == "string" ? { src: e } : e).filter((e) => e?.src || e?.url || e?.image), v = _[0], y = v?.src || v?.url || v?.image, b = v?.alt || n || a;
 	return /* @__PURE__ */ c("article", {
 		className: `jackfi-product-card${d > 0 || u > 0 || f ? " has-reviews" : ""}`,
@@ -649,7 +666,7 @@ function M({ data: e = {} }) {
 			}),
 			(l || o) && /* @__PURE__ */ s("div", {
 				className: "jackfi-product-card__price",
-				children: l ? /* @__PURE__ */ s("span", { children: j(l) }) : o
+				children: l ? /* @__PURE__ */ s("span", { children: M(l) }) : o
 			}),
 			(f || d > 0 || u > 0) && /* @__PURE__ */ c("div", {
 				className: "jackfi-product-card__rating",
@@ -678,4 +695,4 @@ function M({ data: e = {} }) {
 		]
 	});
 }
-export { m as Footer, D as Header, w as Menu, w as MobileNavbar, h as MobileDrawer, M as ProductCard };
+export { m as Footer, O as Header, T as Menu, T as MobileNavbar, h as MobileDrawer, N as ProductCard };

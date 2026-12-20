@@ -9,6 +9,10 @@ function displayLabel(label = '') {
   return label.replace(/^\s*-\s*/, '')
 }
 
+function isSpecialOffersLabel(label = '') {
+  return label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes('oferte speciale')
+}
+
 function ProducersMenu({ items, closeMenu }) {
   const menuRef = useRef(null)
   const groupedItems = items?.length === 1 && items[0].children?.length ? items[0] : null
@@ -70,6 +74,8 @@ function MenuItems({ items, closeMenu, depth = 0, parentUrl = '' }) {
 }
 
 function MenuLink({ closeMenu, depth, hasChildren = false, item, onParentClick }) {
+  const isSpecialOffers = !depth && isSpecialOffersLabel(item.label)
+
   return (
     <a
       aria-current={item.current ? 'page' : undefined}
@@ -77,6 +83,12 @@ function MenuLink({ closeMenu, depth, hasChildren = false, item, onParentClick }
       href={item.url}
       onClick={hasChildren ? onParentClick : closeMenu}
     >
+      {isSpecialOffers ? (
+        <svg aria-hidden="true" className="sommerce-menu__sale-icon" viewBox="0 0 24 24">
+          <path d="M2 14 14 2h8v8L10 22z" />
+          <circle cx="17.5" cy="6.5" r="1.3" />
+        </svg>
+      ) : null}
       <span>{displayLabel(item.label)}</span>
       {hasChildren ? (
         <span
