@@ -82,7 +82,7 @@ export default function Header({ data = {} }) {
                 {cart.count ? <b className="sommerce-header__cart-count">{cart.count}</b> : null}
               </span>
               <span className="sommerce-header__cart-copy"><small>Coșul meu</small><strong>{cart.total}</strong></span>
-              <span className="sommerce-header__cart-mobile-summary">{cart.count} items: {cart.total}</span>
+              <span className="sommerce-header__cart-mobile-summary">{cart.total}</span>
             </a>
           )}
         </div>
