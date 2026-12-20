@@ -707,5 +707,6 @@ if ( ! function_exists( 'yit_woocommerce_default_shiptoaddress' ) ) {
 //-------------------------------------------------------------------------
 
 function yiw_enqueue_woocommerce_assets() {
-    wp_enqueue_script( 'yiw-woocommerce', get_template_directory_uri() . '/js/woocommerce.js',array( 'jquery', 'jquery-cookie' ), '1.0', true );
+    $script_path = get_template_directory() . '/js/woocommerce.js';
+    wp_enqueue_script( 'yiw-woocommerce', get_template_directory_uri() . '/js/woocommerce.js', array( 'jquery' ), file_exists( $script_path ) ? filemtime( $script_path ) : '1.0', true );
 }

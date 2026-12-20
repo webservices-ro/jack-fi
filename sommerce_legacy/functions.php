@@ -11,6 +11,7 @@
 // include all framework
 require_once dirname(__FILE__) . '/core/core.php';
 require_once dirname(__FILE__) . '/inc/release-updater.php';
+add_action( 'wp_enqueue_scripts', 'yiw_enqueue_woocommerce_assets', 30 );
 
 /**
  * Apply the active product category to legacy /categorie/.../ shop URLs.
