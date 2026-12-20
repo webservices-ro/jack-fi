@@ -71,6 +71,9 @@
   .sommerce-header--modern .sommerce-header__cart-copy small { color: #ddd; font-size: 16px; }
   .sommerce-header--modern .sommerce-header__cart-copy strong { color: #fff; font-size: 24px; }
   #header .sommerce-header--modern .sommerce-header__menu { bottom: 0 !important; left: 0 !important; right: 0 !important; transform: none !important; width: 100%; }
+  #header .sommerce-header--modern .sommerce-header__menu::before {
+    background: #101011; content: ''; inset: 0 auto 0 50%; position: absolute; transform: translateX(-50%); width: 100vw; z-index: -1;
+  }
   #header .sommerce-header--modern .sommerce-header__menu::after { display: none; }
   .sommerce-header--modern .sommerce-header__menu,
   .sommerce-header--modern .sommerce-menu,
@@ -113,6 +116,7 @@
 .sommerce-header__container { height: 100%; margin: 0 auto; max-width: 1176px; min-width: 0; position: relative; width: 100%; }
 .sommerce-header__inner { height: 220px; margin: 0 auto; max-width: 1176px; min-height: 220px; position: relative; }
 .sommerce-header__middle { display: contents; }
+.sommerce-header__cart-mobile-summary { display: none; }
 .sommerce-header__logo { color: var(--jackfi-color-text); display: block; left: 0; position: absolute; text-decoration: none; top: 14px; }
 .sommerce-header__logo img { display: block; height: auto; max-height: 120px; max-width: 340px; }
 .sommerce-header__logo small { display: block; margin-top: 5px; }
@@ -412,6 +416,8 @@
   .sommerce-header__cart-copy { display: flex; gap: 0; line-height: 1.1; white-space: nowrap; }
   .sommerce-header__cart-copy small { font-size: 13px; }
   .sommerce-header__cart-copy strong { font-size: 13px; }
+  .sommerce-header__cart-copy { display: none; }
+  .sommerce-header__cart-mobile-summary { display: block; white-space: nowrap; }
   .sommerce-menu-root, .sommerce-menu__toggle { width: 100%; }
   .sommerce-menu__toggle { justify-content: center; }
   .sommerce-menu__panel {
