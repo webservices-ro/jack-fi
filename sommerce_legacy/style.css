@@ -109,7 +109,15 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 #nav 		{ float:left; margin-top:15px; }
 #slogan 	{ max-width:800px; text-align:center; margin:1em auto 3em; }
 #slider 	{ height:338px; padding-top:40px; }
-#primary    { padding:40px 0 30px; }
+#primary    { padding:0; }
+.sommerce-phone-banner {
+    box-sizing: border-box;
+    width: 1176px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: right;
+}
 #content 	{ width:640px; }
 #sidebar 	{ width:280px; }
 #footer 	{ padding:30px 0; clear:both; }
@@ -319,6 +327,7 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 .sommerce-mobile-filter-close { display: none; }
 
 @media (max-width: 980px) {
+    .sommerce-phone-banner { width: auto; text-align: center; }
     .sommerce-mobile-filter-toggle {
         display: block;
         position: relative;

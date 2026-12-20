@@ -84,6 +84,7 @@ jQuery( document ).ready( function( $ ) {
                 if ( ! $( '#sidebar.shop .sommerce-mobile-filter-close' ).length ) {
                     $( '<button/>', { class: 'sommerce-mobile-filter-close', type: 'button', text: '×', 'aria-label': 'Închide filtrele' } ).prependTo( '#sidebar.shop' );
                 }
+                $( document.body ).trigger( 'init_price_filter' );
                 if ( pushState ) window.history.pushState( {}, '', url );
                 window.scrollTo( { top: 0, behavior: 'smooth' } );
             } )
