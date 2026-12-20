@@ -103,7 +103,7 @@
 }
   #header:has(.sommerce-header--modern),
 #header:has(.sommerce-header--modern) > [data-sommerce-header-root] {
-  height: 196px !important; min-height: 196px !important;
+  height: 196px !important; margin-bottom: -24px !important; min-height: 196px !important;
 }
 #header > [data-sommerce-header-root] { display: block; height: 220px; min-height: 220px; width: 100%; }
 .sommerce-header { height: 220px; min-height: 220px; position: relative; width: 100%; }
