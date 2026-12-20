@@ -113,8 +113,8 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 .sommerce-phone-banner {
     box-sizing: border-box;
     max-width: var(--sommerce-content-max-width);
-    width: auto;
-    margin: 0;
+    width: 100%;
+    margin-inline: auto;
     text-align: right;
 }
 #content 	{ width:640px; }
