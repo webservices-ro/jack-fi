@@ -114,7 +114,6 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
     box-sizing: border-box;
     max-width: var(--sommerce-content-max-width);
     width: 100%;
-    margin: 0;
     text-align: right;
 }
 #content 	{ width:640px; }
