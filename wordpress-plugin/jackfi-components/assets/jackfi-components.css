@@ -492,6 +492,15 @@
     right: 0 !important;
     transform: none !important;
   }
+  #header .sommerce-header--modern .sommerce-header__menu:after {
+    content: "";
+    border-bottom: 1px solid #333;
+    width: 100vw;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%);
+  }
   .sommerce-header--modern .sommerce-menu,
   .sommerce-header--modern .sommerce-menu__panel {
     width: 100%;
@@ -570,6 +579,9 @@
 .sommerce-menu-root {
   z-index: 100000000;
   position: relative;
+}
+#header .sommerce-header--modern .sommerce-header__cart {
+  border: 0 !important;
 }
 #header {
   box-sizing: border-box;
