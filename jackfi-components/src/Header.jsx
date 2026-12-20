@@ -62,12 +62,24 @@ export default function Header({ data = {} }) {
         <form action={searchAction} className="sommerce-header__search" method="get" role="search">
           <label className="screen-reader-text" htmlFor="sommerce-header-search">Search</label>
           <input id="sommerce-header-search" name="s" placeholder="Caută produse sau branduri..." type="search" />
-          <button aria-label="Submit search" type="submit">⌕</button>
+          <button aria-label="Caută" type="submit">
+            <svg aria-hidden="true" className="sommerce-header__search-icon" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="m16 16 6 6" />
+            </svg>
+          </button>
         </form>
 
         {cart && (
           <a className="sommerce-header__cart" href={cart.url}>
-            <span aria-hidden="true" className="sommerce-header__cart-icon">🛒</span>
+            <span className="sommerce-header__cart-icon-wrap">
+              <svg aria-hidden="true" className="sommerce-header__cart-icon" viewBox="0 0 24 24">
+                <path d="M1 3h3l3 13h13l2-10H5" />
+                <circle cx="9" cy="20" r="1.5" />
+                <circle cx="18" cy="20" r="1.5" />
+              </svg>
+              {cart.count ? <b className="sommerce-header__cart-count">{cart.count}</b> : null}
+            </span>
             <span className="sommerce-header__cart-copy"><small>Coșul meu</small><strong>{cart.total}</strong></span>
           </a>
         )}

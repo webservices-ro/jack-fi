@@ -544,19 +544,47 @@ function D({ data: e = {} }) {
 								type: "search"
 							}),
 							/* @__PURE__ */ s("button", {
-								"aria-label": "Submit search",
+								"aria-label": "Caută",
 								type: "submit",
-								children: "⌕"
+								children: /* @__PURE__ */ c("svg", {
+									"aria-hidden": "true",
+									className: "sommerce-header__search-icon",
+									viewBox: "0 0 24 24",
+									children: [/* @__PURE__ */ s("circle", {
+										cx: "10",
+										cy: "10",
+										r: "7.5"
+									}), /* @__PURE__ */ s("path", { d: "m16 16 6 6" })]
+								})
 							})
 						]
 					}),
 					l && /* @__PURE__ */ c("a", {
 						className: "sommerce-header__cart",
 						href: l.url,
-						children: [/* @__PURE__ */ s("span", {
-							"aria-hidden": "true",
-							className: "sommerce-header__cart-icon",
-							children: "🛒"
+						children: [/* @__PURE__ */ c("span", {
+							className: "sommerce-header__cart-icon-wrap",
+							children: [/* @__PURE__ */ c("svg", {
+								"aria-hidden": "true",
+								className: "sommerce-header__cart-icon",
+								viewBox: "0 0 24 24",
+								children: [
+									/* @__PURE__ */ s("path", { d: "M1 3h3l3 13h13l2-10H5" }),
+									/* @__PURE__ */ s("circle", {
+										cx: "9",
+										cy: "20",
+										r: "1.5"
+									}),
+									/* @__PURE__ */ s("circle", {
+										cx: "18",
+										cy: "20",
+										r: "1.5"
+									})
+								]
+							}), l.count ? /* @__PURE__ */ s("b", {
+								className: "sommerce-header__cart-count",
+								children: l.count
+							}) : null]
 						}), /* @__PURE__ */ c("span", {
 							className: "sommerce-header__cart-copy",
 							children: [/* @__PURE__ */ s("small", { children: "Coșul meu" }), /* @__PURE__ */ s("strong", { children: l.total })]
