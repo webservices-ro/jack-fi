@@ -215,3 +215,9 @@ div.pp_default .pp_contract {
     max-width: 100%;
   }
 }
+
+@media (min-width: 981px) {
+  #header {
+    background: #0A1622 !important;
+  }
+}
