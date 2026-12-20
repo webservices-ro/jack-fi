@@ -5,13 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function sommerce_github_releases() {
-	$cache_key = 'jackfi_release_repository_releases';
-	$releases  = get_transient( $cache_key );
-
-	if ( false !== $releases ) {
-		return $releases;
-	}
-
 	$response = wp_remote_get(
 		'https://api.github.com/repos/alexbran8/realeases-jackfi/releases?per_page=100',
 		array(
@@ -32,7 +25,6 @@ function sommerce_github_releases() {
 		return false;
 	}
 
-	set_transient( $cache_key, $releases, 6 * HOUR_IN_SECONDS );
 	return $releases;
 }
 

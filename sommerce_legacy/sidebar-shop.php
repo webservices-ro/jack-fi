@@ -138,6 +138,13 @@
                                     'hide_empty' => true,
                                 ) );
                                 $producer_filter_name = preg_replace( '/^pa_/', '', $producer_taxonomy );
+                                $producer_count_meta_query = array();
+                                if ( isset( $_GET['min_price'] ) && is_numeric( $_GET['min_price'] ) ) {
+                                    $producer_count_meta_query[] = array( 'key' => '_price', 'value' => (float) $_GET['min_price'], 'compare' => '>=', 'type' => 'DECIMAL' );
+                                }
+                                if ( isset( $_GET['max_price'] ) && is_numeric( $_GET['max_price'] ) ) {
+                                    $producer_count_meta_query[] = array( 'key' => '_price', 'value' => (float) $_GET['max_price'], 'compare' => '<=', 'type' => 'DECIMAL' );
+                                }
                                 echo '<div class="widget"><h3>' . esc_html__( 'Filtru producător', 'yiw' ) . '</h3><ul>';
                                 foreach ( $producer_terms as $producer_term ) {
                                     $producer_count_query = new WP_Query( array(
@@ -146,6 +153,7 @@
                                         'posts_per_page' => 1,
                                         'fields'         => 'ids',
                                         'no_found_rows'  => false,
+                                        'meta_query'     => $producer_count_meta_query,
                                         'tax_query'      => array(
                                             'relation' => 'AND',
                                             array(
