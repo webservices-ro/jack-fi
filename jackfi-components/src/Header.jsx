@@ -75,6 +75,7 @@ export default function Header({ data = {} }) {
           <form action={searchAction} className="sommerce-header__search" method="get" role="search">
             <label className="screen-reader-text" htmlFor="sommerce-header-search">Search</label>
             <input id="sommerce-header-search" name="s" placeholder="Caută produse sau branduri..." type="search" />
+            <input name="post_type" type="hidden" value="product" />
             <button aria-label="Caută" type="submit">
               <svg aria-hidden="true" className="sommerce-header__search-icon" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="7.5" />
