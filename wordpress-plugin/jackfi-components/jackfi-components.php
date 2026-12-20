@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function jackfi_components_github_releases() {
-	$cache_key = 'jackfi_release_repository_releases';
+	$cache_key = 'jackfi_components_release_repository_releases';
 	$releases  = get_transient( $cache_key );
 
 	if ( false !== $releases ) {
@@ -130,6 +130,7 @@ function jackfi_components_filter_plugin_updates( $transient ) {
 	return $transient;
 }
 add_filter( 'pre_set_site_transient_update_plugins', 'jackfi_components_filter_plugin_updates' );
+add_filter( 'site_transient_update_plugins', 'jackfi_components_filter_plugin_updates' );
 
 if ( ! function_exists( 'jackfi_components_enqueue_assets' ) ) {
 	/** Load the React application; component discovery and mounting happen in JavaScript. */
