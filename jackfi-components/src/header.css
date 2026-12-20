@@ -17,7 +17,9 @@
     color: #fff;
   }
   .sommerce-header--modern .sommerce-header__container,
-  .sommerce-header--modern .sommerce-header__inner { max-width: 1176px; }
+  .sommerce-header--modern .sommerce-header__inner {
+    height: 300px; max-width: 1176px; min-height: 300px;
+  }
   .sommerce-header--modern .sommerce-header__middle {
     align-items: center; display: flex; gap: 7%; height: auto; inset: 40px 0 64px; position: absolute;
   }
