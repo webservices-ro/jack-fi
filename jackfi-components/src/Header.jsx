@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Menu from './Menu.jsx'
 import './header.css'
 
@@ -33,13 +34,24 @@ function UtilityIcon({ name }) {
 }
 
 export default function Header({ data = {} }) {
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 981px)').matches,
+  )
   const {
     siteName = 'Jack-fi', homeUrl = '/', logoUrl = '', description = '',
     utilityItems = [], searchAction = '/', cart = null, menuItems = [],
   } = data
 
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 981px)')
+    const updateDesktopState = (event) => setIsDesktop(event.matches)
+
+    desktopQuery.addEventListener('change', updateDesktopState)
+    return () => desktopQuery.removeEventListener('change', updateDesktopState)
+  }, [])
+
   return (
-    <div className="sommerce-header sommerce-header--modern">
+    <div className={isDesktop ? 'sommerce-header sommerce-header--modern' : 'sommerce-header'}>
       <div className="sommerce-header__container">
         <div className="sommerce-header__inner">
         <nav aria-label="Utility navigation" className="sommerce-header__utility">
