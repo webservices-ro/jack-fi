@@ -81,6 +81,9 @@ jQuery( document ).ready( function( $ ) {
                 if ( ! nextContent || ! nextSidebar ) throw new Error( 'Filter response is incomplete' );
                 $content.replaceWith( nextContent );
                 $sidebar.replaceWith( nextSidebar );
+                if ( ! $( '#sidebar.shop .sommerce-mobile-filter-close' ).length ) {
+                    $( '<button/>', { class: 'sommerce-mobile-filter-close', type: 'button', text: '×', 'aria-label': 'Închide filtrele' } ).prependTo( '#sidebar.shop' );
+                }
                 if ( pushState ) window.history.pushState( {}, '', url );
                 window.scrollTo( { top: 0, behavior: 'smooth' } );
             } )
@@ -89,6 +92,30 @@ jQuery( document ).ready( function( $ ) {
                 $( '#content, #sidebar.shop' ).removeClass( 'sommerce-filter-loading' );
             } );
     };
+
+    if ( $( '#sidebar' ).length && ! $( '#sommerce-mobile-filter-toggle' ).length ) {
+        $( '<button/>', {
+            id: 'sommerce-mobile-filter-toggle',
+            class: 'sommerce-mobile-filter-toggle',
+            type: 'button',
+            text: 'Filtrează'
+        } ).insertBefore( '#content' );
+        $( '<button/>', {
+            class: 'sommerce-mobile-filter-close',
+            type: 'button',
+            text: '×',
+            'aria-label': 'Închide filtrele'
+        } ).prependTo( '#sidebar' );
+        $( document ).on( 'click', '#sommerce-mobile-filter-toggle', function () {
+            var sidebar = document.getElementById( 'sidebar' );
+            if ( sidebar ) sidebar.classList.add( 'sommerce-mobile-filter-open' );
+            $( 'body' ).addClass( 'sommerce-mobile-filter-lock' );
+        } );
+        $( document ).on( 'click', '.sommerce-mobile-filter-close', function () {
+            $( '#sidebar' ).removeClass( 'sommerce-mobile-filter-open' );
+            $( 'body' ).removeClass( 'sommerce-mobile-filter-lock' );
+        } );
+    }
 
     $( document ).on( 'click', '#sidebar.shop a[href*="filter_"], #sidebar.shop a[href*="min_price="], #sidebar.shop a[href*="max_price="]', function ( event ) {
         event.preventDefault();
