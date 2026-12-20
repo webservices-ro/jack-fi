@@ -8,13 +8,6 @@
 
 /* Modern desktop header. These rules are scoped to the new modifier class. */
 @media (min-width: 981px) {
-  #header:has(.sommerce-header--modern),
-  #header:has(.sommerce-header--modern) > [data-sommerce-header-root],
-  .sommerce-header--modern { height: 196px; min-height: 196px; }
-  #header:has(.sommerce-header--modern),
-  #header:has(.sommerce-header--modern) > [data-sommerce-header-root] {
-    height: 196px !important; margin-bottom: -50px !important; min-height: 196px !important;
-  }
   .sommerce-header--modern,
   #header .sommerce-header--modern {
     background: #101011;
