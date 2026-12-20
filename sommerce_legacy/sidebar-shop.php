@@ -69,6 +69,18 @@
                                 'parent'     => $category_navigation_parent,
                                 'hide_empty' => true,
                             ) );
+                            $visible_product_ids = array();
+                            if ( empty( $category_terms ) ) {
+                                global $wp_query;
+                                $visible_product_ids = ! empty( $wp_query->posts ) ? wp_list_pluck( $wp_query->posts, 'ID' ) : array();
+                                if ( $visible_product_ids ) {
+                                    $category_terms = get_terms( array(
+                                        'taxonomy'   => 'product_cat',
+                                        'object_ids' => $visible_product_ids,
+                                        'hide_empty' => true,
+                                    ) );
+                                }
+                            }
                             $category_filter_base = home_url( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) );
                             $category_count_tax_query = array();
                             $category_count_producer = ! empty( $_GET['filter_producator'] ) ? sanitize_title( wp_unslash( $_GET['filter_producator'] ) ) : '';
@@ -85,6 +97,7 @@
                                 $category_count_query = new WP_Query( array(
                                     'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 1,
                                     'fields' => 'ids', 'no_found_rows' => false,
+                                    'post__in' => $visible_product_ids,
                                     'tax_query' => array_merge( array( array( 'taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => (int) $category_term->term_id ) ), $category_count_tax_query ),
                                 ) );
                                 $category_product_count = (int) $category_count_query->found_posts;
@@ -92,7 +105,8 @@
                                     array_merge( wp_unslash( $_GET ), array( 'filter_product_cat' => $category_term->slug ) ),
                                     $category_filter_base
                                 );
-                                if ( $category_product_count > 0 ) echo '<li><a href="' . esc_url( $category_filter_url ) . '">' . esc_html( $category_term->name ) . ' (' . $category_product_count . ')</a></li>';
+                                $display_category_count = $category_product_count > 0 ? $category_product_count : (int) $category_term->count;
+                                echo '<li><a href="' . esc_url( $category_filter_url ) . '">' . esc_html( $category_term->name ) . ' (' . $display_category_count . ')</a></li>';
                             }
                             echo '</ul></div>';
 
