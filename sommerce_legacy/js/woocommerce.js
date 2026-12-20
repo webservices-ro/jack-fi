@@ -1,5 +1,9 @@
 jQuery( document ).ready( function( $ ) {
 
+    if ( window.innerWidth <= 980 ) {
+        $( '.woocommerce-ordering select option[value="menu_order"]' ).text( 'Sortare implicită' );
+    }
+
     // Quantity buttons
     var add_quantity_button = function () {
         $( 'div.quantity:not(.buttons_added), td.quantity:not(.buttons_added)' ).addClass( 'buttons_added' ).append( '<input type="button" value="+" class="plus" />' ).prepend( '<input type="button" value="-" class="minus" />' );
