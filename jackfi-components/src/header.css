@@ -17,7 +17,7 @@
   }
   .sommerce-header--modern,
   #header .sommerce-header--modern {
-    background: radial-gradient(ellipse at 32% 40%, #282829, transparent 65%), #101011;
+    background: #101011;
     color: #fff;
   }
   .sommerce-header--modern .sommerce-header__container,
@@ -324,7 +324,7 @@
 @media (max-width: 600px) {
   :root {
     --jackfi-mobile-logo-height: 105px;
-    --jackfi-mobile-header-controls-height: 87px;
+    --jackfi-mobile-header-controls-height: 124px;
   }
   html, body {
     box-sizing: border-box !important; margin-left: 0 !important; margin-right: 0 !important;
