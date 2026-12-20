@@ -30,7 +30,16 @@
     color: #fff; height: 74px; right: 0; top: 78px; width: 210px;
   }
   .sommerce-header--modern .sommerce-header__cart-icon { filter: none; font-size: 42px; }
+  .sommerce-header--modern .sommerce-header__cart-copy {
+    display: flex; flex-direction: column; gap: 2px; line-height: 1.1;
+  }
+  .sommerce-header--modern .sommerce-header__cart-copy small { color: #ddd; font-size: 16px; }
+  .sommerce-header--modern .sommerce-header__cart-copy strong { color: #fff; font-size: 24px; }
   #header .sommerce-header--modern .sommerce-header__menu { bottom: 0 !important; left: 0 !important; right: 0 !important; transform: none !important; width: 100%; }
+  .sommerce-header--modern .sommerce-menu,
+  .sommerce-header--modern .sommerce-menu__panel { width: 100%; }
+  .sommerce-header--modern .sommerce-menu__panel { border-top: 1px solid #333; }
+  .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item { flex: 1 1 auto; }
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list { justify-content: space-between; }
   .sommerce-header--modern .sommerce-menu__link {
     background: transparent; border: 0; color: #f2f2f2; font-size: 18px; font-weight: 400; min-height: 64px; padding: 0 18px;

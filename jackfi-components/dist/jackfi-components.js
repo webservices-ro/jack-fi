@@ -540,13 +540,13 @@ function D({ data: e = {} }) {
 							/* @__PURE__ */ s("input", {
 								id: "sommerce-header-search",
 								name: "s",
-								placeholder: "search",
+								placeholder: "Caută produse sau branduri...",
 								type: "search"
 							}),
 							/* @__PURE__ */ s("button", {
 								"aria-label": "Submit search",
 								type: "submit",
-								children: "→"
+								children: "⌕"
 							})
 						]
 					}),
@@ -557,13 +557,10 @@ function D({ data: e = {} }) {
 							"aria-hidden": "true",
 							className: "sommerce-header__cart-icon",
 							children: "🛒"
-						}), /* @__PURE__ */ c("span", { children: [
-							l.count,
-							" ",
-							l.count === 1 ? "item" : "items",
-							": ",
-							l.total
-						] })]
+						}), /* @__PURE__ */ c("span", {
+							className: "sommerce-header__cart-copy",
+							children: [/* @__PURE__ */ s("small", { children: "Coșul meu" }), /* @__PURE__ */ s("strong", { children: l.total })]
+						})]
 					}),
 					/* @__PURE__ */ s("div", {
 						className: "sommerce-header__menu",
