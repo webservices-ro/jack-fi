@@ -105,8 +105,6 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 .inner { position:relative; } 
 
 /* ==== Widths, heights, floats and margins of all basic sections === */
-#header 	{  }
-#nav 		{ float:left; margin-top:15px; }
 #slogan 	{ max-width:800px; text-align:center; margin:1em auto 3em; }
 #slider 	{ height:338px; padding-top:40px; }
 #primary    { padding:0; }
@@ -121,7 +119,7 @@ h2.sommerce-phone-banner {
 #sidebar 	{ width:280px; }
 #footer 	{ padding:30px 0; clear:both; }
 #copyright .inner 	{ padding:24px 0; }
-#nav_uber{float:left;margin-top:-33px;z-index:99999999;}#slogan{max-width:800px;text-align:center;margin:1em;auto 3em;}
+#slogan{max-width:800px;text-align:center;margin:1em;auto 3em;}
 /* layouts */
 .layout-sidebar-left #sidebar, .layout-sidebar-right #content { float:left; }
 .layout-sidebar-right #sidebar, .layout-sidebar-left #content { float:right; }
@@ -138,41 +136,6 @@ h2.sommerce-phone-banner {
 
 
 
-/* ====================== START HEADER ====================== */
-#header { background:#000 url('images/headers/002.jpg') top center no-repeat; min-height:100px; }
-
-.search-no-results .page-title { float: none !important; }
-
-/* logo */
-#logo { float:left; margin-top:20px; }
-#logo .logo-title { display:inline-block; font-size:30px; line-height:24px; color:#fff; padding-right:0.3em; font-family:'Lobster', serif; text-shadow:5px 5px 5px #000; }
-#logo .logo-description { display:inline-block; line-height:30px; color:#fff; font-size:1em; margin:0 0 0 1.2em; }
-
-/* linksbar */
-#linksbar { list-style:none; margin:10px 0 0; float:right; background:rgba(0,0,0,0.27); border-radius:5px; -moz-border-radius:5px; -webkit-border-radius:5px; overflow:hidden; }
-#linksbar li { float:left; }
-#linksbar li a { padding:10px; }
-#linksbar li, #linksbar li a { display:inline-block; color:#fff; font-size:1em; font-family:'Droid Sans'; line-height:16px; }
-#linksbar li a:hover { color:#b9b8b8; }
-#linksbar li:last-child {margin-right:-10px;}
-#linksbar .basketpopup { display:none; }
-#linksbar li.icon { padding-left:20px; background:8px center no-repeat; }
-#linksbar li.pencil { background-image:url('images/icons/linksbar/pencil.png'); }
-#linksbar li.lock 	{ background-image:url('images/icons/linksbar/lock.png'); }
-#linksbar li.cart 	{ background-image:url('images/icons/linksbar/cart.png'); }    
-#linksbar li.mail 	{ background-image:url('images/icons/linksbar/mail.png'); }
-
-/****************************** ELEGANT *******************************************/
-#nav.elegant {height:45px;}
-#nav.elegant ul { list-style:none; margin:0 0 0 -15px; }
-#nav.elegant ul li { float:left; padding:15px; line-height:15px; position:relative; }
-#nav.elegant ul li a { color:#fff; font-family:'Droid Sans'; font-size:1em; }        
-#nav.elegant ul li a:hover { color:#b9b8b8; }        
-
-/* submenu */
-#nav.elegant ul.sub-menu, #nav.elegant ul.children { position:absolute; top:30px; left:15px; padding:10px 0; min-width:200px; margin-top:15px; background:#242424; background:rgba(36,36,36,0.92); box-shadow:3px 3px 3px rgba(0, 0, 0, 0.26); z-index:100; }
-#nav.elegant ul.sub-menu ul.sub-menu, #nav.elegant ul.children ul.children { left: 200px; }
-#nav.elegant ul.sub-menu li, #nav.elegant ul.children li { padding:0; float:none; }      
 #nav.elegant ul.sub-menu li:hover, #nav.elegant ul.children li:hover { background-color:#444; }      
 #nav.elegant ul.sub-menu li a, #nav.elegant ul.children li a { display:block; padding:10px 15px; }
 
@@ -304,15 +267,6 @@ h2.sommerce-phone-banner {
 #slider.thumbnails .showcase-plus-anchor:hover { background-position:-32px 0;}
 #slider.thumbnails div.showcase-tooltip{background-color:#fff;color:#000;text-align:center;padding:5px 8px;background-image:url(images/white-opacity-80.png);}
 #slider.thumbnails div.showcase-tooltip img { width:auto; height:auto; border:0 !important; padding:0; display:block; }
-
-/* searchform */
-#header #searchform { margin:10px 0; float:right; background:rgba(255,255,255,0.2); border-radius:5px; -moz-border-radius:5px; -webkit-border-radius:5px; position:absolute; right:0; bottom:10px; }
-#header #s, #header #searchsubmit, #header #searchform .screen-reader-text { border:0; background:0; color:#fff; padding:6px 6px 6px 10px; }
-#header #s { width:150px; }
-#header #searchsubmit { width:40px; text-indent:-9999px; background:url('images/arrow-search.png') no-repeat center; }
-#header #searchform .screen-reader-text { display:block; left:0; position:absolute; cursor:text; }
-/* ====================== END HEADER ====================== */         
-
 
 
 /* ====================== START PRIMARY CONTENT ====================== */     

@@ -29,18 +29,18 @@
   .sommerce-header--modern .sommerce-header__utility::after { bottom: 0; }
   .sommerce-header--modern .sommerce-header__utility a { font-size: 14px; padding: 0 16px; }
   .sommerce-header--modern .sommerce-header__utility a + a::before { color: #666; margin-right: 16px; }
-  .sommerce-header--modern .sommerce-header__logo { top: calc(50% - 52px); transform: translateY(-50%); }
+  .sommerce-header--modern .sommerce-header__logo { top: 138px; transform: translateY(-50%); }
   .sommerce-header--modern .sommerce-header__logo img { max-height: 92px; max-width: 250px; }
   .sommerce-header--modern .sommerce-header__search {
     background: rgba(255,255,255,.08); border: 2px solid #888 !important; border-radius: 10px !important;
-    height: 52px; left: 50%; right: auto; top: calc(50% - 52px); transform: translate(-50%, -50%); width: min(62%, 720px);
+    height: 52px; left: 50%; right: auto; top: 138px; transform: translate(-50%, -50%); width: min(62%, 720px);
   }
   .sommerce-header--modern .sommerce-header__search input { font-size: 18px; padding: 0 18px; }
   .sommerce-header--modern .sommerce-header__search button { background: #db101b; min-width: 48px; padding: 0; }
   .sommerce-header--modern .sommerce-header__search-icon { fill: none; height: 25px; stroke: currentColor; stroke-width: 1.7; width: 25px; }
   .sommerce-header--modern .sommerce-header__cart {
     background: transparent; border: 0 !important; border-radius: 0 !important;
-    color: #fff; height: 52px; right: 0; top: calc(50% - 52px); transform: translateY(-50%); width: 210px;
+    color: #fff; height: 52px; right: 0; top: 138px; transform: translateY(-50%); width: 210px;
   }
   .sommerce-header--modern .sommerce-header__cart-icon-wrap { position: relative; }
   .sommerce-header--modern .sommerce-header__cart-icon { fill: none; height: 42px; stroke: currentColor; stroke-width: 1.7; width: 42px; }
@@ -87,6 +87,10 @@
 #header {
   box-sizing: border-box; height: 220px !important; min-height: 220px !important;
   overflow: visible; position: relative !important;
+}
+#header:has(.sommerce-header--modern),
+#header:has(.sommerce-header--modern) > [data-sommerce-header-root] {
+  height: 300px !important; min-height: 300px !important;
 }
 #header > [data-sommerce-header-root] { display: block; height: 220px; min-height: 220px; width: 100%; }
 .sommerce-header { height: 220px; min-height: 220px; position: relative; width: 100%; }
