@@ -29,18 +29,18 @@
   .sommerce-header--modern .sommerce-header__utility::after { bottom: 0; }
   .sommerce-header--modern .sommerce-header__utility a { font-size: 14px; padding: 0 16px; }
   .sommerce-header--modern .sommerce-header__utility a + a::before { color: #666; margin-right: 16px; }
-  .sommerce-header--modern .sommerce-header__logo { top: calc(50% - 28px); transform: translateY(-50%); }
+  .sommerce-header--modern .sommerce-header__logo { top: calc(50% + 28px); transform: translateY(-50%); }
   .sommerce-header--modern .sommerce-header__logo img { max-height: 92px; max-width: 250px; }
   .sommerce-header--modern .sommerce-header__search {
     background: rgba(255,255,255,.08); border: 2px solid #888 !important; border-radius: 10px !important;
-    height: 52px; left: 50%; right: auto; top: calc(50% - 28px); transform: translate(-50%, -50%); width: min(62%, 720px);
+    height: 52px; left: 50%; right: auto; top: calc(50% + 28px); transform: translate(-50%, -50%); width: min(62%, 720px);
   }
   .sommerce-header--modern .sommerce-header__search input { font-size: 18px; padding: 0 18px; }
   .sommerce-header--modern .sommerce-header__search button { background: #db101b; min-width: 48px; padding: 0; }
   .sommerce-header--modern .sommerce-header__search-icon { fill: none; height: 25px; stroke: currentColor; stroke-width: 1.7; width: 25px; }
   .sommerce-header--modern .sommerce-header__cart {
     background: transparent; border: 0 !important; border-radius: 0 !important;
-    color: #fff; height: 52px; right: 0; top: calc(50% - 28px); transform: translateY(-50%); width: 210px;
+    color: #fff; height: 52px; right: 0; top: calc(50% + 28px); transform: translateY(-50%); width: 210px;
   }
   .sommerce-header--modern .sommerce-header__cart-icon-wrap { position: relative; }
   .sommerce-header--modern .sommerce-header__cart-icon { fill: none; height: 42px; stroke: currentColor; stroke-width: 1.7; width: 42px; }
@@ -68,6 +68,9 @@
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list { justify-content: space-between; }
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__link {
     background: transparent; border: 0; color: #f2f2f2; font-size: 18px; font-weight: 400; min-height: 64px; padding: 0 18px;
+  }
+  .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item:last-child > .sommerce-menu__link {
+    gap: 12px; justify-content: center;
   }
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__link:hover,
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list > .sommerce-menu__item > .sommerce-menu__link:focus-visible,
