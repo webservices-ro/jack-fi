@@ -69,13 +69,13 @@ function MenuItems({ items, closeMenu, depth = 0, parentUrl = '' }) {
   )
 }
 
-function MenuLink({ closeMenu, depth, hasChildren = false, item }) {
+function MenuLink({ closeMenu, depth, hasChildren = false, item, onParentClick }) {
   return (
     <a
       aria-current={item.current ? 'page' : undefined}
       className="sommerce-menu__link"
       href={item.url}
-      onClick={closeMenu}
+      onClick={hasChildren ? onParentClick : closeMenu}
     >
       <span>{displayLabel(item.label)}</span>
       {hasChildren ? (
@@ -91,12 +91,21 @@ function MenuLink({ closeMenu, depth, hasChildren = false, item }) {
 function ParentMenuItem({ closeMenu, depth, item }) {
   const [submenuOpen, setSubmenuOpen] = useState(false)
   const itemIsProducersMenu = depth === 0 && isProducersLabel(item.label)
+  const toggleFromLabel = (event) => {
+    if (window.innerWidth <= 980) {
+      event.preventDefault()
+      event.stopPropagation()
+      setSubmenuOpen((value) => !value)
+    } else {
+      closeMenu()
+    }
+  }
 
   return (
     <li
       className={`sommerce-menu__item has-children${item.current ? ' is-current' : ''}${submenuOpen ? ' is-submenu-open' : ''}${itemIsProducersMenu ? ' is-producers-menu' : ''}`}
     >
-      <MenuLink closeMenu={closeMenu} depth={depth} hasChildren item={item} />
+      <MenuLink closeMenu={closeMenu} depth={depth} hasChildren item={item} onParentClick={toggleFromLabel} />
       <button
         aria-expanded={submenuOpen}
         aria-label={`${submenuOpen ? 'Collapse' : 'Expand'} ${item.label}`}
