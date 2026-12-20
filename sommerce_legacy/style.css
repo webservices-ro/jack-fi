@@ -311,6 +311,9 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
 /* ====================== START PRIMARY CONTENT ====================== */     
 #sidebar .widget ul a { color: #595959 }
 #sidebar .widget ul a:hover { color: #000 }
+:root { --sommerce-page-title-gap: 10px; }
+.woocommerce-ordering + .page-title { margin-top: var(--sommerce-page-title-gap); }
+.woocommerce .page-title { margin-top: var(--sommerce-page-title-gap); }
 
 .sommerce-mobile-filter-toggle,
 .sommerce-mobile-filter-close { display: none; }
@@ -330,12 +333,23 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
         font-size: 18px;
         font-weight: 700;
     }
+    .woocommerce-ordering {
+        float: none !important;
+        width: calc(100% - 32px) !important;
+        margin: 0 auto 16px !important;
+    }
+    .woocommerce-ordering select {
+        box-sizing: border-box;
+        display: block;
+        width: 100% !important;
+    }
     #sidebar.shop, #sidebar {
         position: fixed;
         z-index: 100001;
         top: 0;
         left: 0;
-        width: min(86vw, 360px) !important;
+        width: 100vw !important;
+        max-width: none !important;
         height: 100vh;
         margin: 0;
         padding: 54px 14px 24px;
@@ -344,6 +358,11 @@ body .last, body .widget-last { margin-right:0; border-right:0; }
         box-shadow: 8px 0 24px rgba(0,0,0,.35);
         transform: translateX(-105%);
         transition: transform .2s ease;
+    }
+    #sidebar.shop > .widget, #sidebar > .widget {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
     }
     #sidebar.shop.sommerce-mobile-filter-open, #sidebar.sommerce-mobile-filter-open {
         display: block !important;

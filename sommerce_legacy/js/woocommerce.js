@@ -111,6 +111,13 @@ jQuery( document ).ready( function( $ ) {
             if ( sidebar ) sidebar.classList.add( 'sommerce-mobile-filter-open' );
             $( 'body' ).addClass( 'sommerce-mobile-filter-lock' );
         } );
+        document.addEventListener( 'click', function ( event ) {
+            var toggle = event.target.closest && event.target.closest( '#sommerce-mobile-filter-toggle' );
+            if ( ! toggle ) return;
+            var sidebar = document.getElementById( 'sidebar' );
+            if ( sidebar ) sidebar.classList.add( 'sommerce-mobile-filter-open' );
+            document.body.classList.add( 'sommerce-mobile-filter-lock' );
+        }, true );
         $( document ).on( 'click', '.sommerce-mobile-filter-close', function () {
             $( '#sidebar' ).removeClass( 'sommerce-mobile-filter-open' );
             $( 'body' ).removeClass( 'sommerce-mobile-filter-lock' );

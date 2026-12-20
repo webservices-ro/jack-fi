@@ -12,6 +12,7 @@
 require_once dirname(__FILE__) . '/core/core.php';
 require_once dirname(__FILE__) . '/inc/release-updater.php';
 add_action( 'wp_enqueue_scripts', 'yiw_enqueue_woocommerce_assets', 30 );
+remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
 
 /**
  * Apply the active product category to legacy /categorie/.../ shop URLs.
