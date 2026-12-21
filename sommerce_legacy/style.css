@@ -272,6 +272,56 @@ h2.sommerce-phone-banner {
 /* ====================== START PRIMARY CONTENT ====================== */     
 #sidebar .widget ul a { color: #595959 }
 #sidebar .widget ul a:hover { color: #000 }
+.showroom-sidebar-widget {
+    box-sizing: border-box;
+    width: 180px;
+    max-width: 100%;
+    padding: 8px 6px;
+    border: 1px solid #dfe1e3;
+    border-radius: 11px;
+    background: #f0f0f0;
+    color: #595959;
+    font: 13px/1.5 Arial, Helvetica, sans-serif;
+}
+.showroom-sidebar-widget h3 {
+    margin: 0 0 14px;
+    color: #222;
+    font: 16px/1.3 "Yanone Kaffeesatz", serif;
+}
+.showroom-sidebar-widget ul { padding: 0; }
+.showroom-sidebar-widget ul li { line-height: 26px; }
+.showroom-sidebar-widget ul li a,
+.showroom-sidebar-contact p a,
+.showroom-sidebar-anpc a {
+    color: #595959;
+    text-decoration: none;
+}
+.showroom-sidebar-widget ul li a:hover,
+.showroom-sidebar-contact p a:hover,
+.showroom-sidebar-anpc a:hover { color: #00a4e4; }
+.showroom-sidebar-contact strong {
+    display: block;
+    margin-top: 5px;
+    color: #d00;
+    font-size: 15px;
+}
+.showroom-sidebar-contact p {
+    margin: 4px 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+.showroom-sidebar-contact > p:first-of-type { margin-bottom: 4px; }
+.showroom-sidebar-contact .showroom-sidebar-address { margin-top: 26px; }
+.showroom-sidebar-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 2px;
+}
+.showroom-sidebar-contact .showroom-sidebar-anpc { margin-top: 8px; }
+.showroom-sidebar-anpc a { color: #00a4e4; }
+.showroom-sidebar-widget + .showroom-sidebar-widget { margin-top: 20px; }
 :root { --sommerce-content-max-width: 1176px; }
 .layout-sidebar-left #sidebar.shop, .layout-sidebar-right #sidebar.shop { display: flex; flex-direction: column; }
 #sidebar.shop .sommerce-producer-filter { order: 2; }

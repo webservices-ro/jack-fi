@@ -326,6 +326,19 @@ function sommerce_get_react_menu_items() {
 /**
  * Build the data consumed by the complete React header.
  */
+function sommerce_is_showroom_page() {
+	if ( ! is_page() ) {
+		return false;
+	}
+
+	if ( is_page( 'showroom' ) ) {
+		return true;
+	}
+
+	$showroom_page = get_page_by_path( 'showroom' );
+	return $showroom_page && in_array( (int) $showroom_page->ID, get_post_ancestors( get_queried_object_id() ), true );
+}
+
 function sommerce_get_react_header_data() {
 	$account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
 	$utility_items = array(

@@ -7,7 +7,8 @@
 
 get_header() ?>                        
         
-		<div class="layout-<?php echo yiw_layout_page() ?> group">
+		<?php $page_layout = sommerce_is_showroom_page() ? 'sidebar-right' : yiw_layout_page(); ?>
+		<div class="layout-<?php echo esc_attr( $page_layout ); ?> group">
         
             <!-- START CONTENT -->
             <div id="content" role="main" class="group">
