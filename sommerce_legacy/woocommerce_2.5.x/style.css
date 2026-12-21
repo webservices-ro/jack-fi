@@ -186,7 +186,7 @@ table.shop_table td.actions .button,table.shop_table td.actions .button-alt,tabl
 table.shop_table tbody tr{background:#fff;}
 table.shop_table tbody a{color:#000;}
 table.shop_table tbody a:hover{color:#444;}
-table.shop_table td.product-thumbnail img{width:36px;}
+table.shop_table td.product-thumbnail img{width:150px;height:150px;object-fit:contain;}
 ul.cart_list, ul.product_list_widget{list-style:none outside !important;padding:0 !important;margin:0 !important;}
 ul.cart_list li, ul.product_list_widget li{padding:4px 0 !important;margin:0 !important;overflow:hidden;zoom:1;}
 ul.cart_list li a, ul.product_list_widget li a{display:block;font-weight:bold;line-height:20px;}
@@ -248,6 +248,7 @@ td.quantity{min-width:80px;}
 .form-row .required{color:#c00;font-weight:bold;}
 .form-row .input-checkbox{display:inline;margin:-2px 8px 0 0;text-align:center;vertical-align:middle;}
 .form-row label.checkbox{display:inline;}
+#billing_company_field, #shipping_company_field{clear:both;float:none;width:100%;}
 form .form-row, #content .form-row{}
 form .form-row input.input-text,
 #content .form-row input.input-text,

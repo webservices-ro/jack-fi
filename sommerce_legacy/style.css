@@ -60,6 +60,7 @@ a, a:hover { text-decoration:none }
 a { color:#D77002; }
 a:hover { color:#000; }
 h1, h2, h3, h4, h5, h6 { color:#232221; }
+h1, h2, h3, h4, h5, h6, .special-font, form.woocommerce-shipping-calculator p a { font-family: 'Yanone Kaffeesatz' !important; }
 h1 { font-size:2.3em }
 h2,form.woocommerce-shipping-calculator p a { font-size:2.1em }
 h3 { font-size:1.9em }
