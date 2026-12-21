@@ -1236,6 +1236,9 @@ td.quantity {
     float: none;
     width: 100%;
 }
+#billing_state_field, #shipping_state_field {
+    margin-bottom: 11px !important;
+}
 .form-row label.checkbox {
     display: inline;
 }

@@ -251,6 +251,7 @@ td.quantity{min-width:80px;}
 .form-row .input-checkbox{display:inline;margin:-2px 8px 0 0;text-align:center;vertical-align:middle;}
 .form-row label.checkbox{display:inline;}
 #billing_company_field, #shipping_company_field{clear:both;float:none;width:100%;}
+#billing_state_field, #shipping_state_field{margin-bottom:11px !important;}
 form .form-row, #content .form-row{}
 form .form-row input.input-text,
 #content .form-row input.input-text,
