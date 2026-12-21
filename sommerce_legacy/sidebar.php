@@ -2,7 +2,7 @@
 				
 			    $post_id = isset( $post->ID ) ? $post->ID : 0;
             
-            if( sommerce_is_showroom_page() || yiw_layout_page() != 'sidebar-no' ) : ?>  
+            if( sommerce_is_showroom_page() || yiw_layout_page() != 'sidebar-no' ) : ?>
 		
 				<div id="sidebar" class="group">
 					<?php 

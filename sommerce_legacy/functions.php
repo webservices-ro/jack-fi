@@ -339,6 +339,63 @@ function sommerce_is_showroom_page() {
 	return $showroom_page && in_array( (int) $showroom_page->ID, get_post_ancestors( get_queried_object_id() ), true );
 }
 
+function sommerce_render_showroom_gallery( $output, $attr, $instance ) {
+	if ( ! sommerce_is_showroom_page() ) {
+		return $output;
+	}
+
+	$gallery_post_id = ! empty( $attr['id'] ) ? absint( $attr['id'] ) : get_queried_object_id();
+	$include = isset( $attr['include'] ) ? $attr['include'] : ( isset( $attr['ids'] ) ? $attr['ids'] : '' );
+	$image_ids = array();
+	if ( is_string( $include ) && '' !== trim( $include ) ) {
+		$image_ids = array_filter( array_map( 'absint', explode( ',', $include ) ) );
+	} else {
+		$image_ids = get_posts( array(
+			'post_parent'    => $gallery_post_id,
+			'post_type'      => 'attachment',
+			'post_mime_type' => 'image',
+			'posts_per_page' => -1,
+			'orderby'        => 'menu_order ID',
+			'order'          => 'ASC',
+			'fields'         => 'ids',
+		) );
+	}
+
+	if ( ! empty( $attr['exclude'] ) ) {
+		$excluded_ids = array_map( 'absint', explode( ',', (string) $attr['exclude'] ) );
+		$image_ids = array_values( array_diff( $image_ids, $excluded_ids ) );
+	}
+
+	$images = array();
+	$size = ! empty( $attr['size'] ) ? sanitize_key( $attr['size'] ) : 'thumbnail';
+	foreach ( $image_ids as $image_id ) {
+		$full_image = wp_get_attachment_image_src( $image_id, 'full' );
+		if ( ! $full_image ) {
+			continue;
+		}
+
+		$thumbnail = wp_get_attachment_image_src( $image_id, $size );
+		$images[] = array(
+			'src'       => $full_image[0],
+			'thumbnail' => $thumbnail ? $thumbnail[0] : $full_image[0],
+			'alt'       => get_post_meta( $image_id, '_wp_attachment_image_alt', true ),
+		);
+	}
+
+	if ( empty( $images ) ) {
+		return $output;
+	}
+
+	$gallery_data = array(
+		'title'         => get_the_title( get_queried_object_id() ),
+		'images'        => $images,
+		'thumbnailOnly' => true,
+	);
+
+	return '<div class="jackfi-showroom-gallery" data-sommerce-product-gallery-root data-sommerce-product-gallery="' . esc_attr( wp_json_encode( $gallery_data ) ) . '"></div>';
+}
+add_filter( 'post_gallery', 'sommerce_render_showroom_gallery', 10, 3 );
+
 function sommerce_get_react_header_data() {
 	$account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
 	$utility_items = array(
