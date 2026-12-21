@@ -15,7 +15,7 @@ add_action( 'wp_enqueue_scripts', 'yiw_enqueue_woocommerce_assets', 30 );
 remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
 
 /**
- * Apply the active product category to legacy /categorie/.../ shop URLs.
+ * Apply product category and taxonomy filters to legacy routes and product searches.
  * WooCommerce filters use the main query to calculate available producers.
  */
 function sommerce_scope_category_archive_query( $query ) {
@@ -36,13 +36,14 @@ function sommerce_scope_category_archive_query( $query ) {
 		}
 	}
 
-	if ( ! $category ) {
+	$is_product_search = $query->is_search() && in_array( 'product', (array) $query->get( 'post_type' ), true );
+	if ( ! $category && ! $is_product_search ) {
 		return;
 	}
 
 	$tax_query = (array) $query->get( 'tax_query' );
 	$has_category_filter = ! empty( $_GET['filter_product_cat'] );
-	if ( ! $has_category_filter ) {
+	if ( $category && ! $has_category_filter ) {
 		$tax_query[] = array(
 			'taxonomy' => 'product_cat',
 			'field'    => 'term_id',

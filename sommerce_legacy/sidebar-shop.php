@@ -54,25 +54,39 @@
                             $current_product_category = $fallback_category ? (int) $fallback_category->term_id : 0;
                         }
 
+                        $search_post_types = (array) get_query_var( 'post_type' );
+                        $is_product_search = is_search() && in_array( 'product', $search_post_types, true );
+
                         // Do not fall back to the blog/default sidebar on product archives.
                         // That fallback is what shows Search, Archives and Categories here.
                         if ( class_exists( 'WC_Widget_Price_Filter' ) ) {
                             the_widget( 'WC_Widget_Price_Filter' );
                         }
-                        if ( taxonomy_exists( 'product_cat' ) && $current_product_category ) {
-                            $category_navigation_parent = get_term( $current_product_category, 'product_cat' );
-                            $category_navigation_parent = $category_navigation_parent && ! is_wp_error( $category_navigation_parent )
-                                ? ( (int) $category_navigation_parent->parent ?: $current_product_category )
-                                : 0;
-                            $category_terms = get_terms( array(
+                        if ( taxonomy_exists( 'product_cat' ) && ( $current_product_category || $is_product_search ) ) {
+                            global $wp_query;
+                            $visible_product_ids = $is_product_search && ! empty( $wp_query->posts )
+                                ? wp_list_pluck( $wp_query->posts, 'ID' )
+                                : array();
+                            $category_terms_args = array(
                                 'taxonomy'   => 'product_cat',
-                                'parent'     => $category_navigation_parent,
                                 'hide_empty' => true,
-                            ) );
-                            $visible_product_ids = array();
-                            if ( empty( $category_terms ) ) {
-                                global $wp_query;
-                                $visible_product_ids = ! empty( $wp_query->posts ) ? wp_list_pluck( $wp_query->posts, 'ID' ) : array();
+                            );
+                            if ( $current_product_category ) {
+                                $category_navigation_parent = get_term( $current_product_category, 'product_cat' );
+                                $category_navigation_parent = $category_navigation_parent && ! is_wp_error( $category_navigation_parent )
+                                    ? ( (int) $category_navigation_parent->parent ?: $current_product_category )
+                                    : 0;
+                                $category_terms_args['parent'] = $category_navigation_parent;
+                            } elseif ( $visible_product_ids ) {
+                                $category_terms_args['object_ids'] = $visible_product_ids;
+                            }
+                            $category_terms = $is_product_search && ! $visible_product_ids
+                                ? array()
+                                : get_terms( $category_terms_args );
+                            if ( empty( $category_terms ) && $current_product_category ) {
+                                if ( ! $visible_product_ids ) {
+                                    $visible_product_ids = ! empty( $wp_query->posts ) ? wp_list_pluck( $wp_query->posts, 'ID' ) : array();
+                                }
                                 if ( $visible_product_ids ) {
                                     $category_terms = get_terms( array(
                                         'taxonomy'   => 'product_cat',
@@ -105,7 +119,9 @@
                                     array_merge( wp_unslash( $_GET ), array( 'filter_product_cat' => $category_term->slug ) ),
                                     $category_filter_base
                                 );
-                                $display_category_count = $category_product_count > 0 ? $category_product_count : (int) $category_term->count;
+                                $display_category_count = $is_product_search
+                                    ? $category_product_count
+                                    : ( $category_product_count > 0 ? $category_product_count : (int) $category_term->count );
                                 echo '<li><a href="' . esc_url( $category_filter_url ) . '">' . esc_html( $category_term->name ) . ' (' . $display_category_count . ')</a></li>';
                             }
                             echo '</ul></div>';
@@ -125,7 +141,7 @@
                                     break;
                                 }
                             }
-                            if ( $producer_taxonomy ) {
+                            if ( $producer_taxonomy && ( ! $is_product_search || $visible_product_ids ) ) {
                                 $count_category_id = $current_product_category;
                                 if ( ! empty( $_GET['filter_product_cat'] ) ) {
                                     $count_category = get_term_by( 'slug', sanitize_title( wp_unslash( $_GET['filter_product_cat'] ) ), 'product_cat' );
@@ -153,6 +169,19 @@
                                 }
                                 echo '<div class="widget sommerce-producer-filter"><h3>' . esc_html__( 'Filtru producător', 'yiw' ) . '</h3><ul>';
                                 foreach ( $producer_terms as $producer_term ) {
+                                    $producer_count_tax_query = array( 'relation' => 'AND' );
+                                    if ( $count_category_id ) {
+                                        $producer_count_tax_query[] = array(
+                                            'taxonomy' => 'product_cat',
+                                            'field'    => 'term_id',
+                                            'terms'    => $count_category_id,
+                                        );
+                                    }
+                                    $producer_count_tax_query[] = array(
+                                        'taxonomy' => $producer_taxonomy,
+                                        'field'    => 'term_id',
+                                        'terms'    => (int) $producer_term->term_id,
+                                    );
                                     $producer_count_query = new WP_Query( array(
                                         'post_type'      => 'product',
                                         'post_status'    => 'publish',
@@ -161,19 +190,7 @@
                                         'no_found_rows'  => false,
                                         'meta_query'     => $producer_count_meta_query,
                                         'post__in'       => $producer_visible_product_ids,
-                                        'tax_query'      => array(
-                                            'relation' => 'AND',
-                                            array(
-                                                'taxonomy' => 'product_cat',
-                                                'field'    => 'term_id',
-                                                'terms'    => $count_category_id,
-                                            ),
-                                            array(
-                                                'taxonomy' => $producer_taxonomy,
-                                                'field'    => 'term_id',
-                                                'terms'    => (int) $producer_term->term_id,
-                                            ),
-                                        ),
+                                        'tax_query'      => $producer_count_tax_query,
                                     ) );
                                     $scoped_producer_count = (int) $producer_count_query->found_posts;
                                     wp_reset_postdata();
