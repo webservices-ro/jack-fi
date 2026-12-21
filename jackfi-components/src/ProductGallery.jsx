@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './ProductGallery.css'
 
 export default function ProductGallery({ data = {} }) {
-  const { title = '', images = [] } = data
+  const { title = '', images = [], thumbnailOnly = false } = data
   const [selected, setSelected] = useState(0)
   const [open, setOpen] = useState(false)
   const [enlarged, setEnlarged] = useState(false)
@@ -85,11 +85,16 @@ export default function ProductGallery({ data = {} }) {
   }
   const move = (offset) => choose((selected + offset + images.length) % images.length)
   const tiles = (className = '') => <div className={`jackfi-product-gallery__tiles ${className}`}>
-    {images.map((item, index) => <button className={index === selected ? 'is-selected' : ''} type="button" key={`${className}-${item.src}-${index}`} onClick={() => choose(index)} aria-label={`Imaginea ${index + 1}`}><img src={item.src} alt="" /></button>)}
+    {images.map((item, index) => <button className={index === selected ? 'is-selected' : ''} type="button" key={`${className}-${item.src}-${index}`} onClick={() => {
+      choose(index)
+      if (thumbnailOnly) setOpen(true)
+    }} aria-label={`Imaginea ${index + 1}`}><img src={item.thumbnail || item.src} alt="" /></button>)}
   </div>
-  return <div className="jackfi-product-gallery">
-    <button className="jackfi-product-gallery__main" type="button" onClick={() => setOpen(true)} aria-label={`Mărește imaginea pentru ${title}`}><img src={image.src} alt={image.alt || title} /></button>
-    {images.length > 1 && tiles()}
+  return <div className={`jackfi-product-gallery${thumbnailOnly ? ' jackfi-product-gallery--thumbnails-only' : ''}`}>
+    {thumbnailOnly ? tiles('jackfi-product-gallery__tiles--grid') : <>
+      <button className="jackfi-product-gallery__main" type="button" onClick={() => setOpen(true)} aria-label={`Mărește imaginea pentru ${title}`}><img src={image.src} alt={image.alt || title} /></button>
+      {images.length > 1 && tiles()}
+    </>}
     {open && <div className={`jackfi-product-gallery__modal${enlarged ? ' is-enlarged' : ''}`} role="dialog" aria-modal="true" aria-label={title} onMouseDown={handleModalMouseDown}>
       <div className="jackfi-product-gallery__dialog">
         <strong className="jackfi-product-gallery__counter">{selected + 1} / {images.length}</strong>
