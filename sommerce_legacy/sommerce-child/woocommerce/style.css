@@ -1587,7 +1587,7 @@ ul.product_list_widget li ins {
 .cart_table_item td.product-name .variation dt{ float: left; margin-right: 5px; }
 .cart_table_item td.product-name .variation p{ line-height: 1.50em; }
 
-ul#shipping_method{ list-style: none;}
+ul#shipping_method{list-style:none !important;margin:0 !important;padding:0 !important;}
 
 /* ============ CART PAGE ============= */
 .woocommerce-cart input.button.alt.checkout-button {

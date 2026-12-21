@@ -282,6 +282,7 @@ form.login{border:1px solid #ccc;padding:20px;border:1px solid #E7E7E7;margin:20
 div.shipping-address{padding:0;clear:left;}
 #shiptobilling{float:right;line-height:1.62em !important;margin:0 0 0 0 !important;padding:0;}
 #shiptobilling label{font-size:0.9em;}
+ul#shipping_method{list-style:none !important;margin:0 !important;padding:0 !important;}
 .checkout .col-2 h3{float:left;clear:none;}
 .checkout .col-2 .notes{clear:left;}
 .checkout .col-2 .form-row-first{clear:left;}
