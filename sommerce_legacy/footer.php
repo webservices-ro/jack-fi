@@ -63,6 +63,9 @@ wp_nav_menu(
 		'depth'         => 1,
 	)
 );
+$footer_menu_html = ob_get_clean();
+
+ob_start();
 
 if ( 'two-columns' === $copyright_type ) {
 	echo '<p class="left">';
@@ -84,6 +87,7 @@ $footer_data = array(
 	'footerClass'       => 'footer-' . $footer_layout . ' columns-' . yiw_get_option( 'footer_columns' ),
 	'footerMainHtml'    => $footer_main_html,
 	'footerSidebarHtml' => $footer_sidebar_html,
+	'footerMenuHtml'    => $footer_menu_html,
 	'copyrightClass'    => $copyright_type,
 	'copyrightHtml'     => $copyright_html,
 );

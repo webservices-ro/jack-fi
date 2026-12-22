@@ -88,51 +88,33 @@ function NewsletterForm({ form }) {
   );
 }
 
-function DefaultFooter({ newsletterForm, showNewsletter }) {
+function DefaultFooter({ menuHtml }) {
   return (
-    <div
-      className={`jackfi-footer-fallback${showNewsletter ? " has-newsletter" : ""}`}
-    >
+    <div className="jackfi-footer-fallback has-newsletter">
       <section>
         <h3>Linkuri Utile</h3>
-        <a href="/termeni-conditii/">Termeni &amp; Condiții</a>
-        <a href="/blog/">BLOG</a>
-        <a href="/contact/">Contact</a>
-        <a href="/cum-cumpar/">Cum Cumpăr</a>
-        <a href="/retur/">Returnarea produselor</a>
-        <a href="/contul-meu/">Contul Meu</a>
-        <a href="/status-comanda/">Status Comanda</a>
-        <a href="/contact/">Find us on Google+</a>
+        {menuHtml ? <Html html={menuHtml} /> : null}
       </section>
       <section>
         <h3>Cum ne găsești</h3>
         <strong>Office:</strong>
         <p>
-          <a href="tel:0724065445">0724.065.445</a>
-          <br />
+          <a href="tel:0724065445">0724.065.445</a><br />
           <a href="tel:0723425255">0723.425.255</a>
         </p>
         <a href="mailto:support@jack-fi.ro">support@jack-fi.ro</a>
         <strong>Departament Vânzări:</strong>
-        <p>
-          <a href="tel:0724065445">0724.065.445</a>
-        </p>
+        <p><a href="tel:0724065445">0724.065.445</a></p>
         <a href="mailto:sales@audioconcept.ro">sales@audioconcept.ro</a>
         <strong>Departament Tehnic:</strong>
-        <p>
-          <a href="tel:0724065445">0724.065.445</a>
-        </p>
+        <p><a href="tel:0724065445">0724.065.445</a></p>
         <a href="mailto:sales@audioconcept.ro">sales@audioconcept.ro</a>
         <strong>Adresa noastră este:</strong>
         <p className="jackfi-footer-address">
-          Str. IZVOR 82-84
-          <br />
-          ORAR Luni-Vineri 12-20
-          <br />
-          Sâmbăta cu programare
-          <br />
-          PREALABILA 11-16
-          <br />
+          Str. IZVOR 82-84<br />
+          ORAR Luni-Vineri 12-20<br />
+          Sâmbăta cu programare<br />
+          PREALABILA 11-16<br />
           Pentru detalii și programări inclusiv sâmbăta vă rugăm sunați la{" "}
           <a href="tel:0724065445">0724.065.445</a>
         </p>
@@ -150,22 +132,13 @@ function DefaultFooter({ newsletterForm, showNewsletter }) {
       <section>
         <h3>Cele mai căutate produse</h3>
         {popularProducts.map(([name, oldPrice, price, image]) => (
-          <a
-            className="jackfi-footer-product"
-            href="/categorie/boxe/"
-            key={name}
-          >
+          <a className="jackfi-footer-product" href="/categorie/boxe/" key={name}>
             <img src={image} alt="" />
-            <span>
-              <b>{name}</b>
-              <small>
-                <del>{oldPrice}</del> {price}
-              </small>
-            </span>
+            <span><b>{name}</b><small><del>{oldPrice}</del> {price}</small></span>
           </a>
         ))}
       </section>
-      {showNewsletter ? <NewsletterForm form={newsletterForm} /> : null}
+      <NewsletterForm form={null} />
     </div>
   );
 }
@@ -176,6 +149,7 @@ export default function Footer({ data = {} }) {
     copyrightHtml = "",
     footerClass = "",
     footerMainHtml = "",
+    footerMenuHtml = "",
     footerSidebarHtml = "",
     newsletterForm = null,
     showNewsletter = false,
@@ -187,21 +161,7 @@ export default function Footer({ data = {} }) {
       {showFooter ? (
         <div className={`group ${footerClass}`} id="footer">
           <div className="inner">
-            {footerMainHtml ? (
-              <div
-                className={`jackfi-footer-fallback${showNewsletter ? " has-newsletter" : ""}`}
-              >
-                <Html html={footerMainHtml} />
-                {showNewsletter ? (
-                  <NewsletterForm form={newsletterForm} />
-                ) : null}
-              </div>
-            ) : (
-              <DefaultFooter
-                newsletterForm={newsletterForm}
-                showNewsletter={showNewsletter}
-              />
-            )}
+            <DefaultFooter menuHtml={footerMenuHtml} />
             {footerSidebarHtml ? (
               <div className="footer-sidebar">
                 <Html html={footerSidebarHtml} />
