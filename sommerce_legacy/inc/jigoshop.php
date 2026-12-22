@@ -406,7 +406,7 @@ class yiwProductsPricesFilter {
 		add_meta_box('products-by-prices', 'Prices Filter', array(__CLASS__, 'nav_menu_meta_box'), 'nav-menus', 'side', 'low');
 	}
 
-	function nav_menu_meta_box() { ?>
+	static function nav_menu_meta_box() { ?>
 	<div class="prices">        
 		<input type="hidden" name="jigoshop_currency" id="jigoshop_currency" value="<?php echo get_jigoshop_currency_symbol( get_option('jigoshop_currency') ) ?>" />
 		<input type="hidden" name="jigoshop_shop_url" id="jigoshop_shop_url" value="<?php echo get_option('permalink_structure') == '' ? site_url() . '/?post_type=product' : get_permalink( get_option('jigoshop_shop_page_id') ) ?>" />
