@@ -29,6 +29,7 @@
     gap: 20px;
     height: auto;
     inset: 40px 0 64px;
+    justify-content: center;
     position: absolute;
   }
   .sommerce-header--modern .sommerce-header__middle .sommerce-header__logo,
@@ -44,7 +45,8 @@
     position: relative;
   }
   .sommerce-header--modern .sommerce-header__middle .sommerce-header__search {
-    flex: 1 1 auto;
+    flex: 0 1 calc(70% - 270.2px);
+    min-width: 0;
     position: relative;
     width: auto;
   }
@@ -62,7 +64,7 @@
     padding: 0;
     right: 0;
     top: 0;
-    justify-content: center;
+    justify-content: flex-end;
   }
   .sommerce-header--modern .sommerce-header__utility::after,
   .sommerce-header--modern .sommerce-menu__panel::after {
