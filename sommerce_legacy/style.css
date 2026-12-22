@@ -503,15 +503,6 @@ h2.sommerce-phone-banner {
 #copyright p { color:#3a3939; }
 .logo { font-family:'Lobster', serif; color:#a8a8a8; font-size:24px; padding-right:15px; display:block; float:left; line-height:16px; }  
 
-/* centered footer */
-#copyright.centered { text-align:center; }
-#copyright.centered ul { margin:0; list-style:none; }
-#copyright.centered li { padding:0 10px; border-right:1px solid #acabab; line-height:12px; display:inline; }
-#copyright.centered li a { color:#666; }
-#copyright.centered li a:hover { color:#000; }
-#copyright.centered ul, #copyright.centered p { margin-bottom:15px; }
-#copyright.centered ul, #copyright.centered p, #footer.centered a { font-size:12px; }
-#copyright.centered li:last-child { border-right:0; }
 /* ====================== END FOOTER ====================== */  
 
 

@@ -93,7 +93,7 @@ function DefaultFooter({ menuHtml }) {
     <div className="jackfi-footer-fallback has-newsletter">
       <section>
         <h3>Linkuri Utile</h3>
-        {menuHtml ? <Html html={menuHtml} /> : null}
+        {menuHtml ? <div className="jackfi-footer-menu"><Html html={menuHtml} /></div> : null}
       </section>
       <section>
         <h3>Cum ne găsești</h3>
