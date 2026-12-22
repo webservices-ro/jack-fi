@@ -1,6 +1,6 @@
 {
   "name": "jackfi-components",
-  "version": "0.1.50",
+  "version": "0.1.51",
   "type": "module",
   "files": [
     "dist"
