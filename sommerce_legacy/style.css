@@ -327,6 +327,7 @@ h2.sommerce-phone-banner {
 .layout-sidebar-left #sidebar.shop, .layout-sidebar-right #sidebar.shop { display: flex; flex-direction: column; }
 #sidebar.shop .sommerce-producer-filter { order: 2; }
 #sidebar.shop .sommerce-category-filter { order: 3; }
+#sidebar.shop .sommerce-producer-category-filter { order: 0; }
 :root { --sommerce-page-title-gap: 10px; }
 .woocommerce-ordering + .page-title { margin-top: var(--sommerce-page-title-gap); }
 .woocommerce .page-title { margin-top: var(--sommerce-page-title-gap); }

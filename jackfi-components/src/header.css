@@ -26,7 +26,7 @@
   .sommerce-header--modern .sommerce-header__middle {
     align-items: center;
     display: flex;
-    gap: 7%;
+    gap: 20px;
     height: auto;
     inset: 40px 0 64px;
     position: absolute;
@@ -49,12 +49,13 @@
     width: auto;
   }
   .sommerce-header--modern .sommerce-header__middle .sommerce-header__cart {
-    flex: 0 0 210px;
+    flex: 0 0 126px;
     position: relative;
+    transform: scale(1.05);
+    transform-origin: center;
   }
   .sommerce-header--modern .sommerce-header__utility {
     background: transparent;
-    border-bottom: 1px solid #333;
     border-radius: 0;
     height: 40px;
     left: 0;
@@ -88,8 +89,8 @@
     transform: translateY(-50%);
   }
   .sommerce-header--modern .sommerce-header__logo img {
-    max-height: 92px;
-    max-width: 250px;
+    max-height: 120px;
+    max-width: 325px;
   }
   .sommerce-header--modern .sommerce-header__search {
     background: rgba(255, 255, 255, 0.08);
@@ -123,49 +124,50 @@
     border: 0 !important;
     border-radius: 0 !important;
     color: #fff;
-    height: 52px;
+    gap: 5px;
+    height: 31px;
+    padding: 0;
     right: 0;
     top: 138px;
-    transform: translateY(-50%);
-    width: 210px;
+    width: 126px;
   }
   .sommerce-header--modern .sommerce-header__cart-icon-wrap {
     position: relative;
   }
   .sommerce-header--modern .sommerce-header__cart-icon {
     fill: none;
-    height: 42px;
+    height: 25px;
     stroke: currentColor;
     stroke-width: 1.7;
-    width: 42px;
+    width: 25px;
   }
   .sommerce-header--modern .sommerce-header__cart-count {
     background: #df121d;
     border-radius: 50%;
     color: #fff;
     font:
-      bold 13px/22px Arial,
+      bold 8px/13px Arial,
       sans-serif;
-    height: 22px;
+    height: 13px;
     position: absolute;
-    right: -9px;
+    right: -5px;
     text-align: center;
-    top: -5px;
-    width: 22px;
+    top: -3px;
+    width: 13px;
   }
   .sommerce-header--modern .sommerce-header__cart-copy {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     line-height: 1.1;
   }
   .sommerce-header--modern .sommerce-header__cart-copy small {
     color: #ddd;
-    font-size: 16px;
+    font-size: 10px;
   }
   .sommerce-header--modern .sommerce-header__cart-copy strong {
     color: #fff;
-    font-size: 24px;
+    font-size: 14px;
   }
   #header .sommerce-header--modern .sommerce-header__menu {
     bottom: 0 !important;
@@ -217,6 +219,14 @@
   }
   .sommerce-header--modern .sommerce-menu__panel > .sommerce-menu__list {
     justify-content: space-between;
+  }
+  .sommerce-header--modern
+    .sommerce-menu__panel
+    > .sommerce-menu__list
+    > .sommerce-menu__item.has-children
+    > .sommerce-menu__link {
+    gap: 5px;
+    justify-content: flex-start;
   }
   .sommerce-header--modern
     .sommerce-menu__panel

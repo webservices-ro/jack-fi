@@ -149,6 +149,8 @@ add_action( 'woocommerce_product_thumbnails', 'woocommerce_show_product_sale_fla
 function yiw_shop_layouts( $default_layout ) {
     if ( get_post_type() == 'product' && is_single() )
         return yiw_get_option( 'shop_layout_page_single', 'sidebar-no' );
+    elseif ( is_tax( array( 'producator', 'producer', 'brand', 'pa_producator', 'pa_producer', 'pa_brand', 'product_brand' ) ) )
+        return 'sidebar-left';
     elseif ( is_post_type_archive( 'product' ) || ( get_post_type() == 'product' && is_search() ) || is_tax( 'product_cat' ) || is_tax( 'product_tag'))
         return ( $l=get_post_meta( get_option( 'woocommerce_shop_page_id' ), '_layout_page', true )) ? $l : YIW_DEFAULT_LAYOUT_PAGE;
     else

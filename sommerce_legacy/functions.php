@@ -14,6 +14,15 @@ require_once dirname(__FILE__) . '/inc/release-updater.php';
 add_action( 'wp_enqueue_scripts', 'yiw_enqueue_woocommerce_assets', 30 );
 remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
 
+function sommerce_catalog_orderby_labels( $options ) {
+	if ( isset( $options['popularity'] ) ) {
+		$options['popularity'] = 'Sortează după popularitate';
+	}
+
+	return $options;
+}
+add_filter( 'woocommerce_catalog_orderby', 'sommerce_catalog_orderby_labels', 20 );
+
 /**
  * Apply product category and taxonomy filters to legacy routes and product searches.
  * WooCommerce filters use the main query to calculate available producers.
@@ -23,21 +32,25 @@ function sommerce_scope_category_archive_query( $query ) {
 		return;
 	}
 
-	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
-	$segments = array_values( array_filter( explode( '/', $path ) ) );
+	$is_producer_archive = $query->is_tax()
+		&& in_array( $query->get( 'taxonomy' ), array( 'producator', 'producer', 'brand', 'pa_producator', 'pa_producer', 'pa_brand', 'product_brand' ), true );
 	$category = false;
-	for ( $segment_count = count( $segments ); $segment_count > 0 && ! $category; $segment_count-- ) {
-		$category = get_term_by( 'slug', sanitize_title( implode( '-', array_slice( $segments, -$segment_count ) ) ), 'product_cat' );
-	}
-	if ( ! $category ) {
-		foreach ( array_reverse( $segments ) as $segment ) {
-			$category = get_term_by( 'slug', sanitize_title( $segment ), 'product_cat' );
-			if ( $category ) break;
+	if ( ! $is_producer_archive ) {
+		$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
+		$segments = array_values( array_filter( explode( '/', $path ) ) );
+		for ( $segment_count = count( $segments ); $segment_count > 0 && ! $category; $segment_count-- ) {
+			$category = get_term_by( 'slug', sanitize_title( implode( '-', array_slice( $segments, -$segment_count ) ) ), 'product_cat' );
+		}
+		if ( ! $category ) {
+			foreach ( array_reverse( $segments ) as $segment ) {
+				$category = get_term_by( 'slug', sanitize_title( $segment ), 'product_cat' );
+				if ( $category ) break;
+			}
 		}
 	}
 
 	$is_product_search = $query->is_search() && in_array( 'product', (array) $query->get( 'post_type' ), true );
-	if ( ! $category && ! $is_product_search ) {
+	if ( ! $category && ! $is_product_search && ! $is_producer_archive ) {
 		return;
 	}
 
