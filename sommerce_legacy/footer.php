@@ -54,6 +54,16 @@ if ( $show_footer && 'no-sidebar' !== $footer_layout ) {
 $footer_sidebar_html = ob_get_clean();
 
 ob_start();
+wp_nav_menu(
+	array(
+		'theme_location' => 'footer-nav',
+		'container'      => false,
+		'menu_id'       => 'footer-nav',
+		'fallback_cb'   => '',
+		'depth'         => 1,
+	)
+);
+
 if ( 'two-columns' === $copyright_type ) {
 	echo '<p class="left">';
 	yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_left', 'Copyright <a href="%site_url%"><strong>%name_site%</strong></a> 2010' ) ) ) );
@@ -61,7 +71,6 @@ if ( 'two-columns' === $copyright_type ) {
 	yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_right', 'Powered by <a href="http://www.yourinspirationweb.com/en"><strong>Your Inspiration Web</strong></a>' ) ) ) );
 	echo '</p>';
 } elseif ( 'centered' === $copyright_type ) {
-	wp_nav_menu( array( 'theme_location' => 'footer-nav', 'container' => false, 'menu_id' => 'footer-nav', 'fallback_cb' => '', 'depth' => 1 ) );
 	echo '<p class="center">';
 	yiw_convertTags( do_shortcode( stripslashes( yiw_get_option( 'copyright_text_centered' ) ) ) );
 	echo '</p>';
