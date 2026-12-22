@@ -54,7 +54,7 @@
 .jackfi-footer-root #footer .inner,
 .jackfi-footer-root #copyright .inner { box-sizing: border-box; margin-left: auto; margin-right: auto; max-width: 1176px; width: calc(100% - 40px); }
 .jackfi-footer-fallback { box-sizing: border-box; color: #fff; display: grid; gap: 32px; grid-template-columns: 1fr 1.15fr 1.15fr; margin: -30px auto 0; max-width: 1176px; padding: 38px 0 48px; position: relative; width: 100%; }
-.jackfi-footer-fallback.has-newsletter { grid-template-columns: 1fr 1.15fr 1.15fr 1.6fr; }
+.jackfi-footer-fallback.has-newsletter { grid-template-columns: 1fr 1.15fr 1.15fr 1.15fr 1.6fr; }
 .jackfi-footer-fallback::before { background: #2e2e2e; content: ''; inset: 0 auto 0 50%; position: absolute; transform: translateX(-50%); width: 100vw; z-index: 0; }
 .jackfi-footer-fallback > * { position: relative; z-index: 1; }
 .jackfi-footer-fallback > .widget { float: none; margin: 0; width: auto; }
