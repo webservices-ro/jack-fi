@@ -54,6 +54,12 @@ if ( $show_footer && 'no-sidebar' !== $footer_layout ) {
 $footer_sidebar_html = ob_get_clean();
 
 ob_start();
+if ( $show_footer ) {
+	dynamic_sidebar( 'Footer Hours' );
+}
+$footer_hours_html = ob_get_clean();
+
+ob_start();
 wp_nav_menu(
 	array(
 		'theme_location' => 'footer-nav',
@@ -88,6 +94,7 @@ $footer_data = array(
 	'footerMainHtml'    => $footer_main_html,
 	'footerSidebarHtml' => $footer_sidebar_html,
 	'footerMenuHtml'    => $footer_menu_html,
+	'footerHoursHtml'   => $footer_hours_html,
 	'copyrightClass'    => $copyright_type,
 	'copyrightHtml'     => $copyright_html,
 );

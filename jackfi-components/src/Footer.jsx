@@ -88,7 +88,7 @@ function NewsletterForm({ form }) {
   );
 }
 
-function DefaultFooter({ menuHtml }) {
+function DefaultFooter({ menuHtml, hoursHtml }) {
   return (
     <div className="jackfi-footer-fallback has-newsletter">
       <section>
@@ -112,7 +112,7 @@ function DefaultFooter({ menuHtml }) {
       </section>
       <section>
         <h3>Unde ne găsești</h3>
-        <p className="jackfi-footer-address">Str. IZVOR 82-84<br />ORAR Luni-Vineri 12-20<br />Sâmbăta cu programare<br />PREALABILA 11-16<br />Pentru detalii și programări inclusiv sâmbăta vă rugăm sunați la <a href="tel:0724065445">0724.065.445</a></p>
+        {hoursHtml ? <Html html={hoursHtml} /> : <p className="jackfi-footer-address">Str. IZVOR 82-84<br />ORAR Luni-Vineri 12-20<br />Sâmbăta cu programare<br />PREALABILA 11-16<br />Pentru detalii și programări inclusiv sâmbăta vă rugăm sunați la <a href="tel:0724065445">0724.065.445</a></p>}
         <img className="jackfi-footer-map" src="https://www.jack-fi.ro/wp-content/uploads/2012/04/minimap.jpg" alt="Hartă - Str. Izvor 82-84" loading="lazy" />
         <p><a href="/protectia-consumatorului/">ANPC</a> 
         <p>Asociația Națională pentru Protecția Consumatorului</p></p>
@@ -138,6 +138,7 @@ export default function Footer({ data = {} }) {
     footerClass = "",
     footerMainHtml = "",
     footerMenuHtml = "",
+    footerHoursHtml = "",
     footerSidebarHtml = "",
     newsletterForm = null,
     showNewsletter = false,
@@ -149,7 +150,7 @@ export default function Footer({ data = {} }) {
       {showFooter ? (
         <div className={`group ${footerClass}`} id="footer">
           <div className="inner">
-            <DefaultFooter menuHtml={footerMenuHtml} />
+            <DefaultFooter menuHtml={footerMenuHtml} hoursHtml={footerHoursHtml} />
             {footerSidebarHtml ? (
               <div className="footer-sidebar">
                 <Html html={footerSidebarHtml} />

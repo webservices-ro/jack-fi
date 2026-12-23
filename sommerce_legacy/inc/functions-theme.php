@@ -129,6 +129,7 @@ function yiw_theme_setup() {
 	register_sidebar( yiw_sidebar_args( 'Blog Sidebar', __( 'The sidebar shown on page with Blog template or on Home Page set with posts', 'yiw' ) ) );
 	register_sidebar( yiw_sidebar_args( 'Shop Sidebar', __( 'The sidebar for all shop pages', 'yiw' ) ) );
 	register_sidebar( yiw_sidebar_args( 'Footer Main', __( 'The footer main section.', 'yiw' ), 'widget', 'h3' ) );
+	register_sidebar( yiw_sidebar_args( 'Footer Hours', __( 'Editable opening hours and contact information shown in the footer.', 'yiw' ), 'widget', 'h3' ) );
 	if ( yiw_get_option( 'footer_layout' ) != 'no-sidebar' )
 		register_sidebar( yiw_sidebar_args( 'Footer Sidebar', __( 'The footer main section.', 'yiw' ), 'widget', 'h3' ) );
 
