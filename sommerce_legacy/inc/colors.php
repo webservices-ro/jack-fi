@@ -584,7 +584,7 @@ $yiw_colors = array(
 	
 			'footer-border' => array(    
 				'default' => '#d1d2d2',
-				'css_role' => '#footer .footer-sidebar, #copyright .inner', 
+				'css_role' => '#footer .footer-sidebar, #copyright .inner, #copyright .jackfi-footer-copyright',
 				'css_attr' => 'border-color', 
 				'panel_title' => __( "Border footer", 'yiw' ),  
 				'panel_desc' => __( "The border that divide footer sidebar from main section.", 'yiw' ) 
@@ -632,7 +632,7 @@ $yiw_colors = array(
 	
 			'copyright-border-footer' => array(    
 				'default' => '#d1d2d2',
-				'css_role' => '#copyright .inner', 
+				'css_role' => '#copyright .inner, #copyright .jackfi-footer-copyright',
 				'css_attr' => 'border-top-color', 
 				'panel_title' => __( "Border Top copyright", 'yiw' ),  
 				'panel_desc' => __( "Select the color of top border of the copyright section.", 'yiw' ) 

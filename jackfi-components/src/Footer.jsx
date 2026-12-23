@@ -133,7 +133,6 @@ function DefaultFooter({ menuHtml, hoursHtml }) {
 
 export default function Footer({ data = {} }) {
   const {
-    copyrightClass = "",
     copyrightHtml = "",
     footerClass = "",
     footerMainHtml = "",
@@ -161,8 +160,8 @@ export default function Footer({ data = {} }) {
         </div>
       ) : null}
 
-      <div className={`group ${copyrightClass}`} id="copyright">
-        <div className="inner group">
+      <div id="copyright">
+        <div className="jackfi-footer-copyright">
           <Html html={copyrightHtml} />
         </div>
       </div>
