@@ -1,5 +1,4 @@
 import "./Footer.css";
-import { useState } from "react";
 
 function Html({ html }) {
   return html ? (
@@ -10,74 +9,7 @@ function Html({ html }) {
   ) : null;
 }
 
-function NewsletterForm({ form }) {
-  const [configurationError, setError] = useState(false);
-  const action = form?.action?.trim();
-
-  return (
-    <section className="jackfi-footer-newsletter">
-      <h3>
-        Pentru a fi la curent cu ultimele noutăți și știri, abonați-vă la
-        Newsletter
-      </h3>
-      <form
-        className="jackfi-newsletter-form"
-        action={action || undefined}
-        method={form?.method || "post"}
-        onSubmit={(event) => {
-          if (!action) {
-            event.preventDefault();
-            setError(true);
-          }
-        }}
-      >
-        <label>
-          Email Address*
-          <input
-            type="email"
-            name={form?.emailFieldName || "EMAIL"}
-            required
-          />
-        </label>
-        <label>
-          First Name
-          <input type="text" name="FNAME" />
-        </label>
-        <label>
-          Last Name
-          <input type="text" name="LNAME" />
-        </label>
-        <small>* = câmp necesar</small>
-        <fieldset>
-          <legend>Preferred Format</legend>
-          <label>
-            <input
-              type="radio"
-              name="EMAILTYPE"
-              value="html"
-              defaultChecked
-            />{" "}
-            HTML
-          </label>
-          <label>
-            <input type="radio" name="EMAILTYPE" value="text" /> Text
-          </label>
-        </fieldset>
-        {(form?.hiddenFields || []).map(({ name, value }) => (
-          <input key={name} type="hidden" name={name} value={value} />
-        ))}
-        <button type="submit">Abonează-te</button>
-      </form>
-      {configurationError ? (
-        <p className="jackfi-newsletter-warning" role="alert">
-          Formularul de abonare nu este configurat.
-        </p>
-      ) : null}
-    </section>
-  );
-}
-
-function DefaultFooter({ menuHtml, hoursHtml }) {
+function DefaultFooter({ menuHtml, hoursHtml, footerSidebarHtml }) {
   return (
     <div className="jackfi-footer-fallback has-newsletter">
       <section>
@@ -124,7 +56,12 @@ function DefaultFooter({ menuHtml, hoursHtml }) {
           </a>
         </p>
       </section>
-      <NewsletterForm form={null} />
+      {footerSidebarHtml ? (
+        <section className="footer-sidebar">
+          <h3>Pentru a fi la curent cu ultimele noutăți și știri, abonați-vă la Newsletter</h3>
+          <Html html={footerSidebarHtml} />
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -137,7 +74,6 @@ export default function Footer({ data = {} }) {
     footerMenuHtml = "",
     footerHoursHtml = "",
     footerSidebarHtml = "",
-    newsletterForm = null,
     showNewsletter = false,
     showFooter = true,
   } = data;
@@ -147,12 +83,11 @@ export default function Footer({ data = {} }) {
       {showFooter ? (
         <div className={`group ${footerClass}`} id="footer">
           <div className="inner">
-            <DefaultFooter menuHtml={footerMenuHtml} hoursHtml={footerHoursHtml} />
-            {footerSidebarHtml ? (
-              <div className="footer-sidebar">
-                <Html html={footerSidebarHtml} />
-              </div>
-            ) : null}
+            <DefaultFooter
+              menuHtml={footerMenuHtml}
+              hoursHtml={footerHoursHtml}
+              footerSidebarHtml={footerSidebarHtml}
+            />
             <div className="clear" />
           </div>
         </div>

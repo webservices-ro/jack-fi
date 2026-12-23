@@ -134,6 +134,17 @@
   margin: 0;
   width: auto;
 }
+.jackfi-footer-root #footer .footer-sidebar {
+  box-sizing: border-box;
+  min-width: 0;
+  width: auto;
+}
+.jackfi-footer-root #footer .footer-sidebar h3 {
+  color: #fff;
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
 .jackfi-footer-fallback section {
   display: flex;
   flex-direction: column;
@@ -361,6 +372,9 @@
   font-size: 14px;
   font-weight: 700;
   padding: 8px 18px;
+}
+.jackfi-footer-root #footer .jackfi-newsletter-form button:hover {
+  color: #ef241d !important;
 }
 .jackfi-newsletter-warning {
   color: #fff;
