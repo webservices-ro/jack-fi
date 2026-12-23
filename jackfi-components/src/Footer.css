@@ -196,6 +196,14 @@
 .jackfi-footer-root #footer .widget ul li a:focus {
   color: #fff;
 }
+.jackfi-footer-root #footer a:hover,
+.jackfi-footer-root #footer a:focus,
+.jackfi-footer-root #footer button:hover,
+.jackfi-footer-root #footer button:focus,
+.jackfi-footer-root #footer .jackfi-footer-product:hover,
+.jackfi-footer-root #footer .jackfi-footer-product:focus {
+  color: #fff !important;
+}
 .jackfi-footer-fallback a:hover {
   color: #fff;
 }
@@ -234,6 +242,16 @@
 .jackfi-footer-address {
   font-weight: 700;
 }
+.jackfi-footer-address p {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.jackfi-footer-info-icon {
+  flex: 0 0 20px;
+  height: 20px;
+  width: 20px;
+}
 .jackfi-footer-fallback strong {
   color: #ef241d;
   font-size: 22px;
@@ -248,13 +266,20 @@
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 12px !important;
+  justify-items: center;
+  text-align: center;
 }
 .jackfi-footer-products > h3 {
   grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+  width: 100%;
 }
 .jackfi-footer-products .jackfi-footer-product {
   flex-direction: column;
   min-width: 0;
+  align-items: center;
+  text-align: center;
 }
 .jackfi-footer-product img {
   border: 1px solid #ddd;
