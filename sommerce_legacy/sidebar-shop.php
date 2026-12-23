@@ -299,6 +299,14 @@
                         }
                     }
 	                ?>
+
+					<div class="widget widget_text shop-sidebar-card-avantaj">
+						<div class="textwidget">
+							<a href="<?php echo esc_url( home_url( '/card-avantaj/' ) ); ?>">
+								<img src="<?php echo esc_url( home_url( '/wp-content/uploads/2012/11/ca-siderbar.jpg' ) ); ?>" width="175" height="390" alt="<?php esc_attr_e( 'Card Avantaj', 'yiw' ); ?>" loading="lazy" />
+							</a>
+						</div>
+					</div>
 			
 					<?php do_action( 'yiw_after_sidebar' ) ?>       
 					<?php do_action( 'yiw_after_sidebar_' . yiw_get_current_pagename() ) ?> 

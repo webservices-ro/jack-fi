@@ -390,6 +390,7 @@
     grid-template-columns: 1fr 1fr;
     margin: -20px auto 0;
     padding: 30px 18px;
+    row-gap: 20px;
     width: 100%;
   }
   .jackfi-footer-fallback {

@@ -231,3 +231,13 @@ body > .bgLight {
 body > .bgLight > [data-sommerce-footer-root] {
   margin-top: auto;
 }
+
+#sidebar.shop .shop-sidebar-card-avantaj {
+  order: 4;
+}
+
+#sidebar.shop .shop-sidebar-card-avantaj img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
