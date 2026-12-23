@@ -5,6 +5,9 @@ wordpress-plugin/*/dist/
 .env
 .env.local
 .env.*.local
-./jackfi-components/
 /sommerce_legacy/react-menu/
-wordpress-plugin/jackfi-components/assets
+wordpress-plugin/jackfi-components/assests/
+./jackfi-components/dist/
+jackfi-components/dist/jackfi-components.css
+sommerce_legacy/react-menu/dist/.vite/manifest.json
+wordpress-plugin/jackfi-components/assets/jackfi-components.css
