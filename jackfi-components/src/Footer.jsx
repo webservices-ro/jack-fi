@@ -102,9 +102,14 @@ function DefaultFooter({ menuHtml, hoursHtml }) {
       <section>
         <h3>Unde ne găsești</h3>
         {hoursHtml ? <Html html={hoursHtml} /> : <p className="jackfi-footer-address">Str. IZVOR 82-84<br />ORAR Luni-Vineri 12-20<br />Sâmbăta cu programare<br />PREALABILA 11-16<br />Pentru detalii și programări inclusiv sâmbăta vă rugăm sunați la <a href="tel:0724065445">0724.065.445</a></p>}
-        <img className="jackfi-footer-map" src="https://www.jack-fi.ro/wp-content/uploads/2012/04/minimap.jpg" alt="Hartă - Str. Izvor 82-84" loading="lazy" />
-        <p><a href="/protectia-consumatorului/">ANPC</a> 
-        <p>Asociația Națională pentru Protecția Consumatorului</p></p>
+        {/* <img className="jackfi-footer-map" src="https://www.jack-fi.ro/wp-content/uploads/2012/04/minimap.jpg" alt="Hartă - Str. Izvor 82-84" loading="lazy" /> */}
+        <iframe
+          className="jackfi-footer-google-map"
+          src="https://www.google.com/maps?q=Strada+Izvor+82-84,+Bucuresti&output=embed"
+          title="Hartă Google Maps - Str. Izvor 82-84"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </section>
       <NewsletterForm form={null} />
     </div>
