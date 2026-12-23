@@ -2,7 +2,7 @@
 Contributors: jackfi
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 0.1.52
+Stable tag: 0.1.53
 License: GPLv2 or later
 
 Mounts the standalone Jack-fi React header and footer. Header roots use
