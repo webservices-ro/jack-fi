@@ -221,3 +221,13 @@ div.pp_default .pp_contract {
     background: #0A1622 !important;
   }
 }
+
+body > .bgLight {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body > .bgLight > [data-sommerce-footer-root] {
+  margin-top: auto;
+}

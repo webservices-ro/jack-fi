@@ -99,14 +99,14 @@ $footer_data = array(
 	'copyrightHtml'     => $copyright_html,
 );
 			        ?>
-			        <div data-sommerce-footer-root data-footer="<?php echo esc_attr( wp_json_encode( $footer_data ) ); ?>"></div>
-		    
 				</div>     
 			    <!-- END BG WRAPPER --> 	      
 		    
 			</div>     
 		    <!-- END WRAPPER --> 	 	      
 		    
+			        <div data-sommerce-footer-root data-footer="<?php echo esc_attr( wp_json_encode( $footer_data ) ); ?>"></div>
+
 		</div>     
 	    <!-- END LIGHT WRAPPER --> 
 	
