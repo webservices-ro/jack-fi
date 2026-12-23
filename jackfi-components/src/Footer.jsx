@@ -10,17 +10,6 @@ function Html({ html }) {
   ) : null;
 }
 
-const productImage = (color) =>
-  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70"><rect width="90" height="70" fill="#222"/><rect x="22" y="12" width="46" height="46" rx="4" fill="${color}"/><circle cx="45" cy="35" r="13" fill="#111"/><circle cx="45" cy="35" r="7" fill="#444"/><rect x="28" y="57" width="34" height="3" fill="#aaa"/></svg>`)}`;
-
-const popularProducts = [
-  ["JBL Stage 220P", "3715 lei", "2890 lei", productImage("#353535")],
-  ["JBL Stage 200P", "3080 lei", "2390 lei", productImage("#51443c")],
-  ["JBL Stage 280F", "7700 lei", "6490 lei", productImage("#e8e8e8")],
-  ["JBL Stage 260F", "6600 lei", "4990 lei", productImage("#f2f2f2")],
-  ["Neotech Neet 1008 2m", "2550 lei", "1990 lei", productImage("#151515")],
-];
-
 function NewsletterForm({ form }) {
   const [configurationError, setError] = useState(false);
   const action = form?.action?.trim();
@@ -116,15 +105,6 @@ function DefaultFooter({ menuHtml, hoursHtml }) {
         <img className="jackfi-footer-map" src="https://www.jack-fi.ro/wp-content/uploads/2012/04/minimap.jpg" alt="Hartă - Str. Izvor 82-84" loading="lazy" />
         <p><a href="/protectia-consumatorului/">ANPC</a> 
         <p>Asociația Națională pentru Protecția Consumatorului</p></p>
-      </section>
-      <section className="jackfi-footer-products">
-        <h3>Cele mai căutate produse</h3>
-        {popularProducts.map(([name, oldPrice, price, image]) => (
-          <a className="jackfi-footer-product" href="/categorie/boxe/" key={name}>
-            <img src={image} alt="" />
-            <span><b>{name}</b><small><del>{oldPrice}</del> {price}</small></span>
-          </a>
-        ))}
       </section>
       <NewsletterForm form={null} />
     </div>
