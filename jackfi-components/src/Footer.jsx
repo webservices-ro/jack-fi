@@ -99,7 +99,7 @@ function DefaultFooter({ menuHtml, hoursHtml }) {
         <p><a href="tel:0724065445">0724.065.445</a></p>
         <a href="mailto:sales@audioconcept.ro">sales@audioconcept.ro</a>
       </section>
-      <section>
+      <section className="jackfi-footer-location">
         <h3>Unde ne găsești</h3>
         {hoursHtml ? <Html html={hoursHtml} /> : <p className="jackfi-footer-address">Str. IZVOR 82-84<br />ORAR Luni-Vineri 12-20<br />Sâmbăta cu programare<br />PREALABILA 11-16<br />Pentru detalii și programări inclusiv sâmbăta vă rugăm sunați la <a href="tel:0724065445">0724.065.445</a></p>}
         {/* <img className="jackfi-footer-map" src="https://www.jack-fi.ro/wp-content/uploads/2012/04/minimap.jpg" alt="Hartă - Str. Izvor 82-84" loading="lazy" /> */}
@@ -110,6 +110,19 @@ function DefaultFooter({ menuHtml, hoursHtml }) {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
+        <p>
+          <a
+            href="https://reclamatiisal.anpc.ro/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img
+              src="/wp-content/uploads/2026/12/sal_litigii.png"
+              alt="Soluționarea alternativă a litigiilor - ANPC"
+              loading="lazy"
+            />
+          </a>
+        </p>
       </section>
       <NewsletterForm form={null} />
     </div>
