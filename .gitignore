@@ -7,3 +7,4 @@ wordpress-plugin/*/dist/
 .env.*.local
 ./jackfi-components/
 /sommerce_legacy/react-menu/
+wordpress-plugin/jackfi-components/assets/jackfi-components.css
