@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import Slider from './Slider.jsx'
-import { ProductCard } from 'jackfi-components'
+import ProductCard from '../../jackfi-components/src/ProductCard.jsx'
 import './menu.css'
 
 document.querySelectorAll('[data-sommerce-slider-root]').forEach((element) => {
