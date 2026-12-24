@@ -241,3 +241,9 @@ body > .bgLight > [data-sommerce-footer-root] {
   height: auto;
   max-width: 100%;
 }
+
+@media (max-width: 980px) {
+  #sidebar.shop .shop-sidebar-card-avantaj img {
+    width: 100%;
+  }
+}

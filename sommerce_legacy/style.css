@@ -397,9 +397,11 @@ h2.sommerce-phone-banner {
         transition: transform .2s ease;
     }
     #sidebar.shop > .widget, #sidebar > .widget {
-        width: 90%;
-        margin-left: auto;
-        margin-right: auto;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
     }
     #sidebar.shop.sommerce-mobile-filter-open, #sidebar.sommerce-mobile-filter-open {
         display: block !important;
