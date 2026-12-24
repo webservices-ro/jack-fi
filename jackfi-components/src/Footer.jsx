@@ -1,4 +1,5 @@
 import "./Footer.css";
+import AnpcLogo from "./AnpcLogo.jsx";
 
 function Html({ html }) {
   return html ? (
@@ -15,6 +16,7 @@ function DefaultFooter({ menuHtml, hoursHtml, footerSidebarHtml }) {
       <section>
         <h3>Linkuri Utile</h3>
         {menuHtml ? <div className="jackfi-footer-menu"><Html html={menuHtml} /></div> : null}
+        <AnpcLogo />
       </section>
       <section>
         <h3>Cum ne găsești</h3>
@@ -42,19 +44,6 @@ function DefaultFooter({ menuHtml, hoursHtml, footerSidebarHtml }) {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
-        <p>
-          <a
-            href="https://reclamatiisal.anpc.ro/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <img
-              src="/wp-content/uploads/2026/12/sal_litigii.png"
-              alt="Soluționarea alternativă a litigiilor - ANPC"
-              loading="lazy"
-            />
-          </a>
-        </p>
       </section>
       {footerSidebarHtml ? (
         <section className="footer-sidebar">
