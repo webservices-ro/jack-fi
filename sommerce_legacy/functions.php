@@ -421,20 +421,27 @@ function sommerce_get_react_header_data() {
 	);
 
 	$locations = get_nav_menu_locations();
+	$linksbar_items = array();
 	if ( ! empty( $locations['linksbar'] ) ) {
 		$links = wp_get_nav_menu_items( $locations['linksbar'] );
 		foreach ( is_array( $links ) ? $links : array() as $link ) {
-			$utility_items[] = array(
+			$linksbar_item = array(
 				'label' => wp_strip_all_tags( $link->title ),
 				'url'   => esc_url_raw( $link->url ),
 				'icon'  => false !== stripos( $link->title, 'contact' ) ? 'contact' : '',
 			);
+			$utility_items[] = $linksbar_item;
+			$linksbar_items[] = $linksbar_item;
 		}
 	} else {
-		$utility_items[] = array( 'label' => __( 'Showroom', 'yiw' ), 'url' => home_url( '/showroom/' ), 'icon' => '' );
-		$utility_items[] = array( 'label' => __( 'Contact', 'yiw' ), 'url' => home_url( '/contact/' ), 'icon' => 'contact' );
-		$utility_items[] = array( 'label' => __( 'Cum Cumpar', 'yiw' ), 'url' => home_url( '/cum-cumpar/' ), 'icon' => '' );
+		$linksbar_items = array(
+			array( 'label' => __( 'Showroom', 'yiw' ), 'url' => home_url( '/showroom/' ), 'icon' => '' ),
+			array( 'label' => __( 'Contact', 'yiw' ), 'url' => home_url( '/contact/' ), 'icon' => 'contact' ),
+			array( 'label' => __( 'Cum Cumpar', 'yiw' ), 'url' => home_url( '/cum-cumpar/' ), 'icon' => '' ),
+		);
+		$utility_items = array_merge( $utility_items, $linksbar_items );
 	}
+	$menu_items = array_merge( sommerce_get_react_menu_items(), $linksbar_items );
 
 	$logo_url = '';
 	if ( yiw_get_option( 'show_image_logo' ) ) {
@@ -460,7 +467,7 @@ function sommerce_get_react_header_data() {
 		'utilityItems' => $utility_items,
 		'searchAction' => home_url( '/' ),
 		'cart'         => $cart,
-		'menuItems'    => sommerce_get_react_menu_items(),
+		'menuItems'    => $menu_items,
 	);
 }
 

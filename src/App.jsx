@@ -31,11 +31,17 @@ const menuItems = [
   { label: 'Producători', url: '#producatori' },
   { label: 'Blog', url: '#blog' },
   { label: 'Oferte Speciale', url: '#oferte' },
+  { label: 'Login', url: '#login', icon: 'login' },
+  { label: 'Logout', url: '#logout', icon: 'logout' },
+  { label: 'Showroom', url: '#showroom', icon: 'showroom' },
+  { label: 'Contact', url: '#contact', icon: 'contact' },
+  { label: 'Cum cumpăr', url: '#cum-cumpar', icon: 'how-to-buy' },
 ]
 
 const headerData = {
   siteName: 'Jack-fi', homeUrl: '#home', logoUrl: logo,
   utilityItems: [
+    { label: 'Login', url: '#login', icon: 'login' },
     { label: 'Logout', url: '#logout', icon: 'logout' },
     { label: 'Showroom', url: '#showroom', icon: 'showroom' },
     { label: 'Contact', url: '#contact', icon: 'contact' },
