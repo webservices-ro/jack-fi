@@ -467,7 +467,8 @@ function sommerce_get_react_header_data() {
 		'utilityItems' => $utility_items,
 		'searchAction' => home_url( '/' ),
 		'cart'         => $cart,
-		'menuItems'    => $menu_items,
+		'menuItems'    => sommerce_get_react_menu_items(),
+		'mobileMenuItems' => $menu_items,
 	);
 }
 

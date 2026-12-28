@@ -26,7 +26,8 @@ function UtilityIcon({ name }) {
 }
 
 export default function HeaderMarkup({ data = {}, modifier = '' }) {
-  const { siteName = 'Jack-fi', homeUrl = '/', logoUrl = '', description = '', utilityItems = [], searchAction = '/', cart = null, menuItems = [] } = data
+  const { siteName = 'Jack-fi', homeUrl = '/', logoUrl = '', description = '', utilityItems = [], searchAction = '/', cart = null, menuItems = [], mobileMenuItems = menuItems } = data
+  const navigationItems = modifier.includes('mobile') ? mobileMenuItems : menuItems
   return <div className={`sommerce-header ${modifier}`.trim()}>
     <div className="sommerce-header__container"><div className="sommerce-header__inner">
       <nav aria-label="Utility navigation" className="sommerce-header__utility">
@@ -37,7 +38,7 @@ export default function HeaderMarkup({ data = {}, modifier = '' }) {
         <form action={searchAction} className="sommerce-header__search" method="get" role="search"><label className="screen-reader-text" htmlFor="sommerce-header-search">Search</label><input id="sommerce-header-search" name="s" placeholder="Caută produse sau branduri..." type="search" /><input name="post_type" type="hidden" value="product" /><button aria-label="Caută" type="submit"><svg aria-hidden="true" className="sommerce-header__search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5" /><path d="m16 16 6 6" /></svg></button></form>
         {cart && <a className="sommerce-header__cart" href={cart.url}><span className="sommerce-header__cart-icon-wrap"><svg aria-hidden="true" className="sommerce-header__cart-icon" viewBox="0 0 24 24"><path d="M1 3h3l3 13h13l2-10H5" /><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /></svg>{cart.count ? <b className="sommerce-header__cart-count">{cart.count}</b> : null}</span><span className="sommerce-header__cart-copy"><small>Coșul meu</small><strong>{cart.total}</strong></span><span className="sommerce-header__cart-mobile-summary">{cart.total}</span></a>}
       </div>
-      <div className="sommerce-header__menu"><Menu items={menuItems} label="MENU" /></div>
+      <div className="sommerce-header__menu"><Menu items={navigationItems} label="MENU" /></div>
     </div></div>
   </div>
 }
