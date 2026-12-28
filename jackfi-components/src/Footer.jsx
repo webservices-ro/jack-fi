@@ -47,7 +47,7 @@ function DefaultFooter({ menuHtml, hoursHtml, footerSidebarHtml }) {
       </section>
       {footerSidebarHtml ? (
         <section className="footer-sidebar">
-          <h3>Pentru a fi la curent cu ultimele noutăți și știri, abonați-vă la Newsletter</h3>
+          <h3>Hai în comunitatea noastră de newsletter!</h3>
           <Html html={footerSidebarHtml} />
         </section>
       ) : null}
