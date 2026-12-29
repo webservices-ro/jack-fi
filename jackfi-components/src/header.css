@@ -1,5 +1,9 @@
 @import "./theme.css";
 
+.select2-container {
+  vertical-align: initial;
+}
+
 .sommerce-header .screen-reader-text {
   border: 0 !important;
   clip: rect(1px, 1px, 1px, 1px) !important;
@@ -529,6 +533,7 @@
     padding: 0;
   }
   .sommerce-header__cart {
+    align-items: center;
     box-sizing: border-box;
     height: 48px;
     justify-content: center;
@@ -1213,11 +1218,14 @@
     font-size: 13px;
   }
   .sommerce-header__cart-copy {
-    display: none;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
   }
   .sommerce-header__cart-mobile-summary {
-    display: block;
-    white-space: nowrap;
+    display: none;
   }
   .sommerce-menu-root,
   .sommerce-menu__toggle {
