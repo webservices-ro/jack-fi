@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './ProductGallery.css'
+import MobileGalleryControls from './MobileGalleryControls'
 
 export default function ProductGallery({ data = {} }) {
   const { title = '', images = [], thumbnailOnly = false } = data
@@ -10,11 +11,17 @@ export default function ProductGallery({ data = {} }) {
   const touchStart = useRef(null)
   const panStart = useRef(null)
   const image = images[selected] || images[0]
+  const closeModal = () => {
+    setOpen(false)
+    setEnlarged(false)
+    setPan({ x: 0, y: 0 })
+    panStart.current = null
+  }
   useEffect(() => {
     if (!open) return undefined
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        setOpen(false)
+        closeModal()
         return
       }
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
@@ -38,7 +45,7 @@ export default function ProductGallery({ data = {} }) {
       setPan({ x: 0, y: 0 })
       return
     }
-    setOpen(false)
+    closeModal()
   }
   const panImage = (event) => {
     if (!enlarged) return
@@ -99,7 +106,7 @@ export default function ProductGallery({ data = {} }) {
       <div className="jackfi-product-gallery__dialog">
         <strong className="jackfi-product-gallery__counter">{selected + 1} / {images.length}</strong>
         <h2 className="jackfi-product-gallery__title">{title}</h2>
-        <button className="jackfi-product-gallery__close" type="button" onClick={() => setOpen(false)} aria-label="Închide">×</button>
+        <button className="jackfi-product-gallery__close" type="button" onClick={closeModal} aria-label="Închide">×</button>
         <div className="jackfi-product-gallery__viewer-row">
           <div className={`jackfi-product-gallery__viewer${enlarged ? ' is-pannable' : ''}`} onMouseDown={handleModalMouseDown} onMouseMove={panImage} onMouseLeave={() => enlarged && setPan({ x: 0, y: 0 })} onTouchStart={startSwipe} onTouchMove={panTouch} onTouchEnd={finishSwipe}>
             {images.length > 1 && <><button className="jackfi-product-gallery__arrow is-previous" type="button" onClick={() => move(-1)} aria-label="Imaginea anterioară">‹</button><button className="jackfi-product-gallery__arrow is-next" type="button" onClick={() => move(1)} aria-label="Imaginea următoare">›</button></>}
@@ -110,6 +117,7 @@ export default function ProductGallery({ data = {} }) {
           </div>
         </div>
         {images.length > 1 && tiles('jackfi-product-gallery__tiles--modal')}
+        {images.length > 1 && <MobileGalleryControls current={selected + 1} total={images.length} onPrevious={() => move(-1)} onNext={() => move(1)} />}
       </div>
     </div>}
   </div>

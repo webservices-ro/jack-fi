@@ -1,3 +1,7 @@
+.jackfi-product-gallery {
+  --jackfi-gallery-thumbnail-radius: 5px;
+}
+
 .jackfi-product-gallery__main {
   background: #fff;
   border: 0;
@@ -142,9 +146,11 @@
   border: 0;
   height: 100px;
   width: 120px;
+  border-radius: var(--jackfi-gallery-thumbnail-radius);
 }
 .jackfi-product-gallery__tiles--modal button.is-selected {
-  border: 4px solid #f05b45;
+  border: 1px solid #f05b45;
+  border-radius: var(--jackfi-gallery-thumbnail-radius);
 }
 @media (max-width: 600px) {
   .jackfi-product-gallery__modal {
@@ -171,12 +177,16 @@
     font-size: 38px;
   }
   .jackfi-product-gallery__viewer {
-    height: calc(100% - 120px);
+    height: calc(100% - 220px);
     top: 60px;
+    overflow: visible;
   }
   .jackfi-product-gallery__tiles--modal button {
     height: 58px;
     width: 70px;
+  }
+  .jackfi-product-gallery__tiles--modal {
+    bottom: 48px;
   }
 }
 .jackfi-product-gallery__viewer.is-pannable {
@@ -532,5 +542,77 @@
 @media (max-width: 700px) {
   .jackfi-product-gallery__tiles--grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.jackfi-product-gallery__mobile-controls {
+  display: none;
+}
+@media (max-width: 600px) {
+  .jackfi-product-gallery__tiles--modal {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+    width: 95vw;
+  }
+  .jackfi-product-gallery__tiles--modal button {
+    flex: 0 0 70px;
+  }
+  .jackfi-product-gallery__viewer > .jackfi-product-gallery__arrow,
+  .jackfi-product-gallery__counter {
+    display: none;
+  }
+  .jackfi-product-gallery__mobile-controls {
+    align-items: center;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    left: 0;
+    position: absolute;
+    right: 0;
+  }
+  .jackfi-product-gallery__mobile-controls .jackfi-product-gallery__arrow {
+    flex: 0 0 44px;
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+  }
+  .jackfi-product-gallery__mobile-counter {
+    color: #fff;
+    font-family: 'Yanone Kaffeesatz', sans-serif;
+    font-size: 18px;
+  }
+  .jackfi-product-gallery__mobile-controls .jackfi-product-gallery__arrow:hover {
+    background: transparent;
+    transform: none;
+  }
+  .jackfi-product-gallery__dialog {
+    display: block;
+  }
+  .jackfi-product-gallery__title {
+    left: 50%;
+    max-width: calc(100% - 120px);
+    position: absolute;
+    text-align: center;
+    top: 20px;
+    transform: translateX(-50%);
+    width: max-content;
+  }
+  .jackfi-product-gallery__close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+  }
+  .jackfi-product-gallery__image-control .jackfi-product-gallery__enlarge {
+    left: 20px;
+    margin: 0;
+    position: fixed;
+    top: 20px;
+    z-index: 3;
   }
 }
