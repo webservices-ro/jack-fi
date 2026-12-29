@@ -104,7 +104,8 @@ body #primary #content ul.products > li.product {
   position: relative; width: calc((100% - 72px) / 5) !important;
 }
 body #primary #content ul.products > li.product:has(.jackfi-product-card-root) {
-  height: 270px !important; min-height: 270px !important; padding: 0 !important;
+  height: var(--jackfi-product-card-height) !important;
+  min-height: var(--jackfi-product-card-height) !important; padding: 0 !important;
 }
 body #primary #content ul.products > li.product .thumbnail { padding: 0; }
 body #primary #content ul.products > li.product img {

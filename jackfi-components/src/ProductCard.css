@@ -1,3 +1,5 @@
+:root { --jackfi-product-card-height: 300px; }
+
 .jackfi-product-card-root { height: auto; }
 .jackfi-product-card { background: #fff; box-shadow: 0 0 20px rgba(0, 0, 0, .18); box-sizing: border-box; display: flex; flex-direction: column; height: auto; padding: 7px; position: relative; text-align: center; }
 .jackfi-product-card__image-link { background: #fff; border: 0; box-sizing: border-box; cursor: pointer; display: block; flex: 0 0 150px; padding: 0; width: 100%; }
@@ -70,5 +72,5 @@
 
 @media (min-width: 701px) {
   .jackfi-product-card-root { height: 100%; }
-  .jackfi-product-card { height: 270px; }
+  .jackfi-product-card { height: var(--jackfi-product-card-height); }
 }
