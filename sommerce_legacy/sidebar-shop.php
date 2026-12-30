@@ -90,18 +90,27 @@
                         }
                         echo '</ul></div>';
                     }
-                    $hide_producer_price_filter = null;
-                    if ( $is_brand_filtered && ( class_exists( 'WC_Widget_Price_Filter' ) || class_exists( 'WC_Widget_Layered_Nav' ) ) ) {
-                        $hide_producer_price_filter = static function ( $instance, $widget, $args ) {
-                            $is_price_filter = class_exists( 'WC_Widget_Price_Filter' ) && $widget instanceof WC_Widget_Price_Filter;
-                            $is_layered_nav = class_exists( 'WC_Widget_Layered_Nav' ) && $widget instanceof WC_Widget_Layered_Nav;
-                            return $is_price_filter || $is_layered_nav ? false : $instance;
+                    if ( $is_producer_archive && class_exists( 'WC_Widget_Price_Filter' ) ) {
+                        the_widget( 'WC_Widget_Price_Filter' );
+                    }
+                    if ( $is_producer_archive && ! class_exists( 'WC_Widget_Price_Filter' ) ) {
+                        $price_filter_url = remove_query_arg( array( 'min_price', 'max_price' ) );
+                        echo '<div class="widget sommerce-price-filter"><h3>' . esc_html__( 'Filtru preț', 'yiw' ) . '</h3>';
+                        echo '<form method="get" action="' . esc_url( $price_filter_url ) . '">';
+                        echo '<p><label>' . esc_html__( 'Preț minim', 'yiw' ) . '<input type="number" min="0" step="0.01" name="min_price" value="' . esc_attr( isset( $_GET['min_price'] ) ? wp_unslash( $_GET['min_price'] ) : '' ) . '"></label></p>';
+                        echo '<p><label>' . esc_html__( 'Preț maxim', 'yiw' ) . '<input type="number" min="0" step="0.01" name="max_price" value="' . esc_attr( isset( $_GET['max_price'] ) ? wp_unslash( $_GET['max_price'] ) : '' ) . '"></label></p>';
+                        echo '<button type="submit">' . esc_html__( 'Filtrează', 'yiw' ) . '</button></form></div>';
+                    }
+                    $hide_sidebar_price_filter = null;
+                    if ( $is_producer_archive && class_exists( 'WC_Widget_Price_Filter' ) ) {
+                        $hide_sidebar_price_filter = static function ( $instance, $widget ) {
+                            return $widget instanceof WC_Widget_Price_Filter ? false : $instance;
                         };
-                        add_filter( 'widget_display_callback', $hide_producer_price_filter, 10, 3 );
+                        add_filter( 'widget_display_callback', $hide_sidebar_price_filter, 10, 2 );
                     }
                     $shop_sidebar_rendered = function_exists( 'dynamic_sidebar' ) && dynamic_sidebar( 'Shop Sidebar' );
-                    if ( $hide_producer_price_filter ) {
-                        remove_filter( 'widget_display_callback', $hide_producer_price_filter, 10 );
+                    if ( $hide_sidebar_price_filter ) {
+                        remove_filter( 'widget_display_callback', $hide_sidebar_price_filter, 10 );
                     }
 
                     if ( ! $shop_sidebar_rendered ) {

@@ -92,6 +92,15 @@ function sommerce_scope_category_archive_query( $query ) {
 		);
 	}
 	$query->set( 'tax_query', $tax_query );
+
+	$meta_query = (array) $query->get( 'meta_query' );
+	if ( isset( $_GET['min_price'] ) && is_numeric( $_GET['min_price'] ) ) {
+		$meta_query[] = array( 'key' => '_price', 'value' => (float) $_GET['min_price'], 'compare' => '>=', 'type' => 'DECIMAL' );
+	}
+	if ( isset( $_GET['max_price'] ) && is_numeric( $_GET['max_price'] ) ) {
+		$meta_query[] = array( 'key' => '_price', 'value' => (float) $_GET['max_price'], 'compare' => '<=', 'type' => 'DECIMAL' );
+	}
+	$query->set( 'meta_query', $meta_query );
 }
 add_action( 'pre_get_posts', 'sommerce_scope_category_archive_query', 20 );
 
@@ -102,13 +111,17 @@ function sommerce_producer_archive_title( $title ) {
 		return $title;
 	}
 
-	$title = preg_replace( '/\s*Archives\b\s*/i', ' ', $title );
-	return trim( preg_replace( '/\s+/', ' ', $title ) );
+	return single_term_title( '', false );
 }
 add_filter( 'woocommerce_page_title', 'sommerce_producer_archive_title' );
 
 /** Remove the legacy Archives label from the browser document title. */
 function sommerce_legacy_document_title( $title ) {
+	$producer_taxonomies = array( 'producator', 'producer', 'brand', 'pa_producator', 'pa_producer', 'pa_brand', 'product_brand' );
+	if ( is_tax( $producer_taxonomies ) ) {
+		return single_term_title( '', false ) . ' | ';
+	}
+
 	$title = preg_replace( '/\s*Archives\b\s*/i', ' ', $title );
 	return trim( preg_replace( '/\s+/', ' ', $title ) );
 }

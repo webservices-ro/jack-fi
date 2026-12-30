@@ -125,9 +125,42 @@
   width: 100vw;
   z-index: 0;
 }
+.jackfi-footer-follow {
+  align-items: center;
+  border-top: 1px solid #c8c8c8;
+  color: #071b49;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1440px;
+  min-height: 108px;
+  padding: 0 9%;
+}
+.jackfi-footer-follow span { font-size: 26px; font-weight: 700; }
+.jackfi-footer-follow-links { align-items: center; display: flex; gap: 34px; }
+.jackfi-footer-follow a {
+  align-items: center;
+  color: #071b49 !important;
+  display: flex;
+  font-size: 20px;
+  font-weight: bold;
+  gap: 10px;
+  text-decoration: none;
+}
+.jackfi-footer-follow a + a { padding-left: 0; }
+.jackfi-footer-follow a svg { fill: currentColor; height: 28px; width: 28px; }
+.jackfi-footer-follow a:first-child svg { fill: #ef241d; }
+.jackfi-footer-follow a:last-child svg { fill: #1877f2; }
+@media (max-width: 700px) {
+  .jackfi-footer-follow { align-items: flex-start; flex-direction: column; gap: 18px; padding: 24px; }
+  .jackfi-footer-follow a + a { padding-left: 20px; }
+}
 .jackfi-footer-fallback > * {
   position: relative;
   z-index: 1;
+}
+.jackfi-footer-fallback > .jackfi-footer-follow {
+  position: absolute;
 }
 .jackfi-footer-fallback > .widget {
   float: none;
