@@ -95,6 +95,53 @@ function sommerce_scope_category_archive_query( $query ) {
 }
 add_action( 'pre_get_posts', 'sommerce_scope_category_archive_query', 20 );
 
+/** Remove the generic Archives suffix from producer archive titles. */
+function sommerce_producer_archive_title( $title ) {
+	$producer_taxonomies = array( 'producator', 'producer', 'brand', 'pa_producator', 'pa_producer', 'pa_brand', 'product_brand' );
+	if ( ! is_tax( $producer_taxonomies ) ) {
+		return $title;
+	}
+
+	$title = preg_replace( '/\s*Archives\b\s*/i', ' ', $title );
+	return trim( preg_replace( '/\s+/', ' ', $title ) );
+}
+add_filter( 'woocommerce_page_title', 'sommerce_producer_archive_title' );
+
+/** Remove the legacy Archives label from the browser document title. */
+function sommerce_legacy_document_title( $title ) {
+	$title = preg_replace( '/\s*Archives\b\s*/i', ' ', $title );
+	return trim( preg_replace( '/\s+/', ' ', $title ) );
+}
+add_filter( 'wp_title', 'sommerce_legacy_document_title' );
+add_filter( 'pre_get_document_title', 'sommerce_legacy_document_title' );
+add_filter( 'wpseo_title', 'sommerce_legacy_document_title' );
+
+/** Fall back to a product tag when a legacy producer URL has no producer term. */
+function sommerce_resolve_legacy_producer_request( $query_vars ) {
+	if ( is_admin() || empty( $query_vars['producator'] ) ) {
+		return $query_vars;
+	}
+
+	$slug = sanitize_title( $query_vars['producator'] );
+	if ( get_term_by( 'slug', $slug, 'producator' ) ) {
+		return $query_vars;
+	}
+
+	$tag = get_term_by( 'slug', $slug, 'product_tag' );
+	if ( ! $tag ) {
+		$tag = get_term_by( 'name', sanitize_text_field( $query_vars['producator'] ), 'product_tag' );
+	}
+	if ( ! $tag ) {
+		return $query_vars;
+	}
+
+	unset( $query_vars['producator'] );
+	$query_vars['product_tag'] = $tag->slug;
+	$query_vars['post_type']   = 'product';
+	return $query_vars;
+}
+add_filter( 'request', 'sommerce_resolve_legacy_producer_request', 20 );
+
 /**
  * Register the React navigation bundle shipped with the theme.
  */
