@@ -476,6 +476,11 @@ $yiw_options['general'] = array (
 					'value' => 1
 				),
         	   'std' => 'sidebar-right'),  
+
+        array( 'name' => __('YouTube label', 'yiw'), 'id' => 'footer_social_1_label', 'type' => 'text', 'std' => 'YouTube' ),
+        array( 'name' => __('YouTube URL', 'yiw'), 'id' => 'footer_social_1_url', 'type' => 'text', 'std' => 'https://www.youtube.com/@jackfi' ),
+        array( 'name' => __('Facebook label', 'yiw'), 'id' => 'footer_social_2_label', 'type' => 'text', 'std' => 'Facebook' ),
+        array( 'name' => __('Facebook URL', 'yiw'), 'id' => 'footer_social_2_url', 'type' => 'text', 'std' => 'https://www.facebook.com/jackfi.ro' ),
          
         array( 'name' => __('Columns of footer main section.', 'yiw'),
         	   'desc' => __('Select number of columns for the main footer section.', 'yiw'),

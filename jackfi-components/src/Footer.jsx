@@ -65,15 +65,20 @@ export default function Footer({ data = {} }) {
     footerSidebarHtml = "",
     showNewsletter = false,
     showFooter = true,
+    socialLinks = [],
   } = data;
+
+  const links = socialLinks.length ? socialLinks : [
+    { label: 'YouTube', url: 'https://www.youtube.com/@jackfi' },
+    { label: 'Facebook', url: 'https://www.facebook.com/jackfi.ro' },
+  ];
 
   return (
     <div className="jackfi-footer-root">
       <div className="jackfi-footer-follow" aria-label="Urmărește-ne pe rețelele sociale">
         <span>Urmărește-ne pe rețelele sociale</span>
         <div className="jackfi-footer-follow-links">
-          <a href="https://www.youtube.com/@jackfi" target="_blank" rel="noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.9 4.7 12 4.7 12 4.7s-5.9 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 1.9 12a30 30 0 0 0 .5 4.8 2.9 2.9 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.9 2.9 0 0 0 2-2 30 30 0 0 0 .5-4.8 30 30 0 0 0-.5-4.8ZM10 15.6V8.4l6 3.6-6 3.6Z" /></svg>YouTube</a>
-          <a href="https://www.facebook.com/jackfi.ro" target="_blank" rel="noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z" /></svg>Facebook</a>
+          {links.map((link, index) => <a className={index === 0 ? 'is-youtube' : 'is-facebook'} href={link.url} target="_blank" rel="noreferrer" aria-label={link.label} key={`${link.url}-${index}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={index === 0 ? 'M21.6 7.2a2.9 2.9 0 0 0-2-2C17.9 4.7 12 4.7 12 4.7s-5.9 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 1.9 12a30 30 0 0 0 .5 4.8 2.9 2.9 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.9 2.9 0 0 0 2-2 30 30 0 0 0 .5-4.8 30 30 0 0 0-.5-4.8ZM10 15.6V8.4l6 3.6-6 3.6Z' : 'M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z'} /></svg>{link.label}</a>)}
         </div>
       </div>
       {showFooter ? (

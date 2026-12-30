@@ -71,6 +71,20 @@ wp_nav_menu(
 );
 $footer_menu_html = ob_get_clean();
 
+$social_links = array();
+$social_links[] = array( 'label' => sanitize_text_field( yiw_get_option( 'footer_social_1_label', 'YouTube' ) ), 'url' => esc_url_raw( yiw_get_option( 'footer_social_1_url', 'https://www.youtube.com/@jackfi' ) ) );
+$social_links[] = array( 'label' => sanitize_text_field( yiw_get_option( 'footer_social_2_label', 'Facebook' ) ), 'url' => esc_url_raw( yiw_get_option( 'footer_social_2_url', 'https://www.facebook.com/jackfi.ro' ) ) );
+$locations = get_nav_menu_locations();
+if ( ! empty( $locations['social-nav'] ) ) {
+	$menu_items = wp_get_nav_menu_items( $locations['social-nav'] );
+	foreach ( is_array( $menu_items ) ? $menu_items : array() as $menu_item ) {
+		$social_links[] = array(
+			'label' => wp_strip_all_tags( $menu_item->title ),
+			'url'   => esc_url_raw( $menu_item->url ),
+		);
+	}
+}
+
 ob_start();
 
 if ( 'two-columns' === $copyright_type ) {
@@ -95,6 +109,7 @@ $footer_data = array(
 	'footerSidebarHtml' => $footer_sidebar_html,
 	'footerMenuHtml'    => $footer_menu_html,
 	'footerHoursHtml'   => $footer_hours_html,
+	'socialLinks'       => array_slice( $social_links, 0, 2 ),
 	'copyrightClass'    => $copyright_type,
 	'copyrightHtml'     => $copyright_html,
 );

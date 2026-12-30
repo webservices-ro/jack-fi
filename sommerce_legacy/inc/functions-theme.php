@@ -111,7 +111,8 @@ function yiw_theme_setup() {
         array(
             'nav'           => __( 'Navigation' ),
             'linksbar'      => __( 'Links Bar' ),
-            'footer-nav'    => __( 'Footer Navigation' )
+            'footer-nav'    => __( 'Footer Navigation' ),
+            'social-nav'    => __( 'Social Links' )
         )
     );
 

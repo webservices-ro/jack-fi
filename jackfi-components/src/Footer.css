@@ -152,7 +152,8 @@
 .jackfi-footer-follow a:first-child svg { fill: #ef241d; }
 .jackfi-footer-follow a:last-child svg { fill: #1877f2; }
 @media (max-width: 700px) {
-  .jackfi-footer-follow { align-items: flex-start; flex-direction: column; gap: 18px; padding: 24px; }
+  .jackfi-footer-follow { align-items: center; flex-direction: column; gap: 18px; padding: 24px; text-align: center; }
+  .jackfi-footer-follow-links { justify-content: center; }
   .jackfi-footer-follow a + a { padding-left: 20px; }
 }
 .jackfi-footer-fallback > * {
