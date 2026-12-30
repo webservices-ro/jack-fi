@@ -135,6 +135,8 @@ h2.sommerce-phone-banner {
 .bgLight 	{ background:url('images/bg/light.png') no-repeat top center; position:relative; width:100%; }
 /* ====================== END MAIN ELEMENTS ====================== */
 
+#header { position:relative; z-index:2147483647!important; }
+#nav.elegant { position:relative; z-index:2147483647; }
 
 
 #nav.elegant ul.sub-menu li:hover, #nav.elegant ul.children li:hover { background-color:#444; }      

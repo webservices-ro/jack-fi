@@ -183,3 +183,34 @@ body #primary #content ul.products > li.product .buttons a {
     grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px) !important;
   }
 }
+
+@media (min-width: 981px) {
+  .wrapper.group {
+    overflow: visible !important;
+  }
+
+  #header {
+    position: relative;
+    z-index: 10000;
+  }
+
+  #header,
+  #header-container,
+  #nav,
+  nav:has(.sommerce-menu__producer-grid) {
+    position: relative;
+    z-index: 10000;
+    overflow: visible;
+  }
+
+  .sommerce-menu__producer-grid {
+    z-index: 10001 !important;
+  }
+
+  #footer,
+  #copyright,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+}

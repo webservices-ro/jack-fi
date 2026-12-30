@@ -187,6 +187,16 @@
   }
   .jackfi-product-gallery__tiles--modal {
     bottom: 48px;
+    justify-content: flex-start;
+    max-width: calc(100vw - 28px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0 14px;
+    scrollbar-width: none;
+    width: calc(100vw - 28px);
+  }
+  .jackfi-product-gallery__tiles--modal::-webkit-scrollbar {
+    display: none;
   }
 }
 .jackfi-product-gallery__viewer.is-pannable {

@@ -10,6 +10,7 @@ export default function ProductGallery({ data = {} }) {
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const touchStart = useRef(null)
   const panStart = useRef(null)
+  const modalThumbnails = useRef(null)
   const image = images[selected] || images[0]
   const closeModal = () => {
     setOpen(false)
@@ -35,6 +36,11 @@ export default function ProductGallery({ data = {} }) {
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [images.length, open])
+  useEffect(() => {
+    if (!open || !window.matchMedia('(max-width: 600px)').matches) return
+    const selectedThumbnail = modalThumbnails.current?.querySelector('.is-selected')
+    selectedThumbnail?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+  }, [open, selected])
   if (!image) return null
   const choose = (index) => { setSelected(index); setEnlarged(false); setPan({ x: 0, y: 0 }); panStart.current = null }
   const toggleEnlarged = () => { setEnlarged((value) => !value); setPan({ x: 0, y: 0 }); panStart.current = null }
@@ -91,7 +97,7 @@ export default function ProductGallery({ data = {} }) {
     move(deltaX < 0 ? 1 : -1)
   }
   const move = (offset) => choose((selected + offset + images.length) % images.length)
-  const tiles = (className = '') => <div className={`jackfi-product-gallery__tiles ${className}`}>
+  const tiles = (className = '') => <div ref={className.includes('modal') ? modalThumbnails : undefined} className={`jackfi-product-gallery__tiles ${className}`}>
     {images.map((item, index) => <button className={index === selected ? 'is-selected' : ''} type="button" key={`${className}-${item.src}-${index}`} onClick={() => {
       choose(index)
       if (thumbnailOnly) setOpen(true)
