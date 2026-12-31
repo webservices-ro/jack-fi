@@ -735,8 +735,8 @@
 
 @media (min-width: 981px) {
   .sommerce-menu__item.is-producers-menu > .sommerce-menu__producer-grid {
-    gap: 14px 24px;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px 16px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     left: var(--sommerce-producer-center, 50%);
     min-width: min(430px, calc(100vw - 32px));
     padding: 20px 24px 24px;
@@ -765,13 +765,13 @@
     align-items: center;
     background: #080808;
     justify-content: center;
-    height: 80px;
-    min-height: 80px;
-    padding: 6px 10px;
+      height: 64px;
+      min-height: 64px;
+      padding: 5px 8px;
   }
   .sommerce-menu__item.is-producers-menu .sommerce-menu__brand-logo {
     height: 100% !important;
-    max-height: 64px !important;
+    max-height: 52px !important;
     max-width: 100% !important;
     width: 100% !important;
   }

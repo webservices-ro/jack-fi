@@ -13,7 +13,7 @@ small.note{display:block;color:#999;font-size:11px;line-height:21px;margin-top:1
 #breadcrumb a{color:#999 !important;}
 input.text, input.email, input.password, textarea.uniform{border-color:#AAAAAA #CCCCCC #CCCCCC #AAAAAA;border-radius:3px 3px 3px 3px;border-style:solid;border-width:1px;color:#777777;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;font-weight:normal;outline:0 none;padding:3px;}
 h1.page-title{float:left;}
-.term-description{clear:both;}
+.term-description{clear:both;margin-bottom:10px;}
 form.woocommerce_ordering{float:right;margin:0.8em 0 0.3em;line-height:5em;}
 form.woocommerce_ordering select{border:1px solid #B2B0B0;padding:5px;margin-left:5px;}
 .term_description{clear:both;}

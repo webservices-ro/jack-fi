@@ -111,7 +111,9 @@ function sommerce_producer_archive_title( $title ) {
 		return $title;
 	}
 
-	return single_term_title( '', false );
+	$term = get_queried_object();
+	$tag  = $term instanceof WP_Term ? get_term_by( 'slug', $term->slug, 'product_tag' ) : false;
+	return $tag && ! is_wp_error( $tag ) ? $tag->name : single_term_title( '', false );
 }
 add_filter( 'woocommerce_page_title', 'sommerce_producer_archive_title' );
 
@@ -119,7 +121,10 @@ add_filter( 'woocommerce_page_title', 'sommerce_producer_archive_title' );
 function sommerce_legacy_document_title( $title ) {
 	$producer_taxonomies = array( 'producator', 'producer', 'brand', 'pa_producator', 'pa_producer', 'pa_brand', 'product_brand' );
 	if ( is_tax( $producer_taxonomies ) ) {
-		return single_term_title( '', false ) . ' | ';
+		$term = get_queried_object();
+		$tag  = $term instanceof WP_Term ? get_term_by( 'slug', $term->slug, 'product_tag' ) : false;
+		$name = $tag && ! is_wp_error( $tag ) ? $tag->name : single_term_title( '', false );
+		return $name . ' | ';
 	}
 
 	$title = preg_replace( '/\s*Archives\b\s*/i', ' ', $title );
@@ -129,6 +134,29 @@ add_filter( 'wp_title', 'sommerce_legacy_document_title' );
 add_filter( 'pre_get_document_title', 'sommerce_legacy_document_title' );
 add_filter( 'wpseo_title', 'sommerce_legacy_document_title' );
 
+/** Use the matching product-tag name in producer breadcrumbs. */
+function sommerce_producer_breadcrumb_links( $links ) {
+	$producer_taxonomies = array( 'producator', 'producer', 'brand', 'pa_producator', 'pa_producer', 'pa_brand', 'product_brand' );
+	if ( ! is_tax( array_merge( $producer_taxonomies, array( 'product_tag' ) ) ) || empty( $links ) ) {
+		return $links;
+	}
+
+	$term = get_queried_object();
+	$tag  = $term instanceof WP_Term
+		? ( 'product_tag' === $term->taxonomy ? $term : get_term_by( 'slug', $term->slug, 'product_tag' ) )
+		: false;
+	if ( $tag && ! is_wp_error( $tag ) ) {
+		$last_link = count( $links ) - 1;
+		if ( isset( $links[ $last_link ]['text'] ) ) {
+			$links[ $last_link ]['text'] = $tag->name;
+		} elseif ( isset( $links[ $last_link ][0] ) ) {
+			$links[ $last_link ][0] = $tag->name;
+		}
+	}
+	return $links;
+}
+add_filter( 'wpseo_breadcrumb_links', 'sommerce_producer_breadcrumb_links' );
+
 /** Fall back to a product tag when a legacy producer URL has no producer term. */
 function sommerce_resolve_legacy_producer_request( $query_vars ) {
 	if ( is_admin() || empty( $query_vars['producator'] ) ) {
@@ -136,21 +164,20 @@ function sommerce_resolve_legacy_producer_request( $query_vars ) {
 	}
 
 	$slug = sanitize_title( $query_vars['producator'] );
-	if ( get_term_by( 'slug', $slug, 'producator' ) ) {
-		return $query_vars;
-	}
-
 	$tag = get_term_by( 'slug', $slug, 'product_tag' );
 	if ( ! $tag ) {
 		$tag = get_term_by( 'name', sanitize_text_field( $query_vars['producator'] ), 'product_tag' );
 	}
-	if ( ! $tag ) {
+	if ( $tag && ! is_wp_error( $tag ) ) {
+		unset( $query_vars['producator'] );
+		$query_vars['product_tag'] = $tag->slug;
+		$query_vars['post_type']   = 'product';
 		return $query_vars;
 	}
 
-	unset( $query_vars['producator'] );
-	$query_vars['product_tag'] = $tag->slug;
-	$query_vars['post_type']   = 'product';
+	if ( ! get_term_by( 'slug', $slug, 'producator' ) ) {
+		return $query_vars;
+	}
 	return $query_vars;
 }
 add_filter( 'request', 'sommerce_resolve_legacy_producer_request', 20 );

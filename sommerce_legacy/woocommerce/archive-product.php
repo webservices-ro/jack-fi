@@ -29,7 +29,19 @@ get_header( 'shop' ); ?>
 
         <?php // This is used instead of woocommerce_archive_description hook ?>
         <?php if ( is_tax() && get_query_var( 'paged' ) == 0 ) : ?>
-            <?php echo '<div class="term-description">' . wpautop( wptexturize( term_description() ) ) . '</div>'; ?>
+            <?php
+            $archive_description = term_description();
+            if ( ! $archive_description ) {
+                $archive_term = get_queried_object();
+                $archive_tag  = $archive_term instanceof WP_Term ? get_term_by( 'slug', $archive_term->slug, 'product_tag' ) : false;
+                if ( $archive_tag && ! is_wp_error( $archive_tag ) ) {
+                    $archive_description = $archive_tag->description;
+                }
+            }
+            if ( $archive_description ) {
+                echo '<div class="term-description">' . wpautop( wptexturize( wp_kses_post( $archive_description ) ) ) . '</div>';
+            }
+            ?>
         <?php elseif ( ! is_search() && get_query_var( 'paged' ) == 0 && ! empty( $shop_page ) && is_object( $shop_page ) ) : ?>
             <?php echo '<div class="page-description">' . apply_filters( 'the_content', $shop_page->post_content ) . '</div>'; ?>
         <?php endif; ?>
