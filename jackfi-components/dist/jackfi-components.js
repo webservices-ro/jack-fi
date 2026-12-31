@@ -1,336 +1,238 @@
-import { useCallback as e, useEffect as t, useId as n, useLayoutEffect as r, useRef as i, useState as a } from "react";
-import { Fragment as o, jsx as s, jsxs as c } from "react/jsx-runtime";
-// jackfi-components/src/Footer.jsx
-function l({ html: e }) {
-	return e ? /* @__PURE__ */ s("div", {
+import { Fragment as e, jsx as t, jsxs as n } from "react/jsx-runtime";
+import { useCallback as r, useEffect as i, useId as a, useLayoutEffect as o, useRef as s, useState as c } from "react";
+// src/AnpcLogo.jsx
+function l() {
+	return /* @__PURE__ */ t("div", {
+		className: "jackfi-footer-anpc",
+		children: /* @__PURE__ */ t("a", {
+			href: "https://reclamatiisal.anpc.ro/",
+			target: "_blank",
+			rel: "noreferrer",
+			children: /* @__PURE__ */ t("img", {
+				src: "/wp-content/uploads/2026/12/sal_litigii.png",
+				alt: "Soluționarea alternativă a litigiilor - ANPC",
+				loading: "lazy"
+			})
+		})
+	});
+}
+// src/Footer.jsx
+function u({ html: e }) {
+	return e ? /* @__PURE__ */ t("div", {
 		dangerouslySetInnerHTML: { __html: e },
 		style: { display: "contents" }
 	}) : null;
 }
-var u = (e) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70"><rect width="90" height="70" fill="#222"/><rect x="22" y="12" width="46" height="46" rx="4" fill="${e}"/><circle cx="45" cy="35" r="13" fill="#111"/><circle cx="45" cy="35" r="7" fill="#444"/><rect x="28" y="57" width="34" height="3" fill="#aaa"/></svg>`)}`, d = [
-	[
-		"JBL Stage 220P",
-		"3715 lei",
-		"2890 lei",
-		u("#353535")
-	],
-	[
-		"JBL Stage 200P",
-		"3080 lei",
-		"2390 lei",
-		u("#51443c")
-	],
-	[
-		"JBL Stage 280F",
-		"7700 lei",
-		"6490 lei",
-		u("#e8e8e8")
-	],
-	[
-		"JBL Stage 260F",
-		"6600 lei",
-		"4990 lei",
-		u("#f2f2f2")
-	],
-	[
-		"Neotech Neet 1008 2m",
-		"2550 lei",
-		"1990 lei",
-		u("#151515")
-	]
-];
-function f({ form: e }) {
-	let [t, n] = a(!1), r = e?.action?.trim();
-	return /* @__PURE__ */ c("section", {
-		className: "jackfi-footer-newsletter",
+function d({ menuHtml: e, hoursHtml: r, footerSidebarHtml: i }) {
+	return /* @__PURE__ */ n("div", {
+		className: "jackfi-footer-fallback has-newsletter",
 		children: [
-			/* @__PURE__ */ s("h3", { children: "Pentru a fi la curent cu ultimele noutăți și știri, abonați-vă la Newsletter" }),
-			/* @__PURE__ */ c("form", {
-				className: "jackfi-newsletter-form",
-				action: r || void 0,
-				method: e?.method || "post",
-				onSubmit: (e) => {
-					r || (e.preventDefault(), n(!0));
-				},
-				children: [
-					/* @__PURE__ */ c("label", { children: ["Email Address*", /* @__PURE__ */ s("input", {
-						type: "email",
-						name: e?.emailFieldName || "EMAIL",
-						required: !0
-					})] }),
-					/* @__PURE__ */ c("label", { children: ["First Name", /* @__PURE__ */ s("input", {
-						type: "text",
-						name: "FNAME"
-					})] }),
-					/* @__PURE__ */ c("label", { children: ["Last Name", /* @__PURE__ */ s("input", {
-						type: "text",
-						name: "LNAME"
-					})] }),
-					/* @__PURE__ */ s("small", { children: "* = câmp necesar" }),
-					/* @__PURE__ */ c("fieldset", { children: [
-						/* @__PURE__ */ s("legend", { children: "Preferred Format" }),
-						/* @__PURE__ */ c("label", { children: [
-							/* @__PURE__ */ s("input", {
-								type: "radio",
-								name: "EMAILTYPE",
-								value: "html",
-								defaultChecked: !0
-							}),
-							" ",
-							"HTML"
-						] }),
-						/* @__PURE__ */ c("label", { children: [/* @__PURE__ */ s("input", {
-							type: "radio",
-							name: "EMAILTYPE",
-							value: "text"
-						}), " Text"] })
-					] }),
-					(e?.hiddenFields || []).map(({ name: e, value: t }) => /* @__PURE__ */ s("input", {
-						type: "hidden",
-						name: e,
-						value: t
-					}, e)),
-					/* @__PURE__ */ s("button", {
-						type: "submit",
-						children: "Abonează-te"
-					})
-				]
-			}),
-			t ? /* @__PURE__ */ s("p", {
-				className: "jackfi-newsletter-warning",
-				role: "alert",
-				children: "Formularul de abonare nu este configurat."
-			}) : null
-		]
-	});
-}
-function p({ newsletterForm: e, showNewsletter: t }) {
-	return /* @__PURE__ */ c("div", {
-		className: `jackfi-footer-fallback${t ? " has-newsletter" : ""}`,
-		children: [
-			/* @__PURE__ */ c("section", { children: [
-				/* @__PURE__ */ s("h3", { children: "Linkuri Utile" }),
-				/* @__PURE__ */ s("a", {
-					href: "/termeni-conditii/",
-					children: "Termeni & Condiții"
-				}),
-				/* @__PURE__ */ s("a", {
-					href: "/blog/",
-					children: "BLOG"
-				}),
-				/* @__PURE__ */ s("a", {
-					href: "/contact/",
-					children: "Contact"
-				}),
-				/* @__PURE__ */ s("a", {
-					href: "/cum-cumpar/",
-					children: "Cum Cumpăr"
-				}),
-				/* @__PURE__ */ s("a", {
-					href: "/retur/",
-					children: "Returnarea produselor"
-				}),
-				/* @__PURE__ */ s("a", {
-					href: "/contul-meu/",
-					children: "Contul Meu"
-				}),
-				/* @__PURE__ */ s("a", {
-					href: "/status-comanda/",
-					children: "Status Comanda"
-				}),
-				/* @__PURE__ */ s("a", {
-					href: "/contact/",
-					children: "Find us on Google+"
-				})
+			/* @__PURE__ */ n("section", { children: [
+				/* @__PURE__ */ t("h3", { children: "Linkuri Utile" }),
+				e ? /* @__PURE__ */ t("div", {
+					className: "jackfi-footer-menu",
+					children: /* @__PURE__ */ t(u, { html: e })
+				}) : null,
+				/* @__PURE__ */ t(l, {})
 			] }),
-			/* @__PURE__ */ c("section", { children: [
-				/* @__PURE__ */ s("h3", { children: "Cum ne găsești" }),
-				/* @__PURE__ */ s("strong", { children: "Office:" }),
-				/* @__PURE__ */ c("p", { children: [
-					/* @__PURE__ */ s("a", {
+			/* @__PURE__ */ n("section", { children: [
+				/* @__PURE__ */ t("h3", { children: "Cum ne găsești" }),
+				/* @__PURE__ */ t("strong", { children: "Office:" }),
+				/* @__PURE__ */ n("p", { children: [
+					/* @__PURE__ */ t("a", {
 						href: "tel:0724065445",
 						children: "0724.065.445"
 					}),
-					/* @__PURE__ */ s("br", {}),
-					/* @__PURE__ */ s("a", {
+					/* @__PURE__ */ t("br", {}),
+					/* @__PURE__ */ t("a", {
 						href: "tel:0723425255",
 						children: "0723.425.255"
 					})
 				] }),
-				/* @__PURE__ */ s("a", {
+				/* @__PURE__ */ t("a", {
 					href: "mailto:support@jack-fi.ro",
 					children: "support@jack-fi.ro"
 				}),
-				/* @__PURE__ */ s("strong", { children: "Departament Vânzări:" }),
-				/* @__PURE__ */ s("p", { children: /* @__PURE__ */ s("a", {
+				/* @__PURE__ */ t("strong", { children: "Departament Vânzări:" }),
+				/* @__PURE__ */ t("p", { children: /* @__PURE__ */ t("a", {
 					href: "tel:0724065445",
 					children: "0724.065.445"
 				}) }),
-				/* @__PURE__ */ s("a", {
+				/* @__PURE__ */ t("a", {
 					href: "mailto:sales@audioconcept.ro",
 					children: "sales@audioconcept.ro"
 				}),
-				/* @__PURE__ */ s("strong", { children: "Departament Tehnic:" }),
-				/* @__PURE__ */ s("p", { children: /* @__PURE__ */ s("a", {
+				/* @__PURE__ */ t("strong", { children: "Departament Tehnic:" }),
+				/* @__PURE__ */ t("p", { children: /* @__PURE__ */ t("a", {
 					href: "tel:0724065445",
 					children: "0724.065.445"
 				}) }),
-				/* @__PURE__ */ s("a", {
+				/* @__PURE__ */ t("a", {
 					href: "mailto:sales@audioconcept.ro",
 					children: "sales@audioconcept.ro"
-				}),
-				/* @__PURE__ */ s("strong", { children: "Adresa noastră este:" }),
-				/* @__PURE__ */ c("p", {
-					className: "jackfi-footer-address",
-					children: [
-						"Str. IZVOR 82-84",
-						/* @__PURE__ */ s("br", {}),
-						"ORAR Luni-Vineri 12-20",
-						/* @__PURE__ */ s("br", {}),
-						"Sâmbăta cu programare",
-						/* @__PURE__ */ s("br", {}),
-						"PREALABILA 11-16",
-						/* @__PURE__ */ s("br", {}),
-						"Pentru detalii și programări inclusiv sâmbăta vă rugăm sunați la",
-						" ",
-						/* @__PURE__ */ s("a", {
-							href: "tel:0724065445",
-							children: "0724.065.445"
-						})
-					]
-				}),
-				/* @__PURE__ */ s("img", {
-					className: "jackfi-footer-map",
-					src: "https://www.jack-fi.ro/wp-content/uploads/2012/04/minimap.jpg",
-					alt: "Hartă - Str. Izvor 82-84",
-					loading: "lazy"
-				}),
-				/* @__PURE__ */ c("p", { children: [/* @__PURE__ */ s("a", {
-					href: "/protectia-consumatorului/",
-					children: "ANPC"
-				}), " Asociația Națională pentru Protecția Consumatorului"] })
+				})
 			] }),
-			/* @__PURE__ */ c("section", { children: [/* @__PURE__ */ s("h3", { children: "Cele mai căutate produse" }), d.map(([e, t, n, r]) => /* @__PURE__ */ c("a", {
-				className: "jackfi-footer-product",
-				href: "/categorie/boxe/",
-				children: [/* @__PURE__ */ s("img", {
-					src: r,
-					alt: ""
-				}), /* @__PURE__ */ c("span", { children: [/* @__PURE__ */ s("b", { children: e }), /* @__PURE__ */ c("small", { children: [
-					/* @__PURE__ */ s("del", { children: t }),
-					" ",
-					n
-				] })] })]
-			}, e))] }),
-			t ? /* @__PURE__ */ s(f, { form: e }) : null
+			/* @__PURE__ */ n("section", {
+				className: "jackfi-footer-location",
+				children: [
+					/* @__PURE__ */ t("h3", { children: "Unde ne găsești" }),
+					r ? /* @__PURE__ */ t(u, { html: r }) : /* @__PURE__ */ n("p", {
+						className: "jackfi-footer-address",
+						children: [
+							"Str. IZVOR 82-84",
+							/* @__PURE__ */ t("br", {}),
+							"ORAR Luni-Vineri 12-20",
+							/* @__PURE__ */ t("br", {}),
+							"Sâmbăta cu programare",
+							/* @__PURE__ */ t("br", {}),
+							"PREALABILA 11-16",
+							/* @__PURE__ */ t("br", {}),
+							"Pentru detalii și programări inclusiv sâmbăta vă rugăm sunați la ",
+							/* @__PURE__ */ t("a", {
+								href: "tel:0724065445",
+								children: "0724.065.445"
+							})
+						]
+					}),
+					/* @__PURE__ */ t("iframe", {
+						className: "jackfi-footer-google-map",
+						src: "https://www.google.com/maps?q=Strada+Izvor+82-84,+Bucuresti&output=embed",
+						title: "Hartă Google Maps - Str. Izvor 82-84",
+						loading: "lazy",
+						referrerPolicy: "no-referrer-when-downgrade"
+					})
+				]
+			}),
+			i ? /* @__PURE__ */ n("section", {
+				className: "footer-sidebar",
+				children: [/* @__PURE__ */ t("h3", { children: "Hai în comunitatea noastră de newsletter!" }), /* @__PURE__ */ t(u, { html: i })]
+			}) : null
 		]
 	});
 }
-function m({ data: e = {} }) {
-	let { copyrightClass: t = "", copyrightHtml: n = "", footerClass: r = "", footerMainHtml: i = "", footerSidebarHtml: a = "", newsletterForm: o = null, showNewsletter: u = !1, showFooter: d = !0 } = e;
-	return /* @__PURE__ */ c("div", {
+function f({ data: e = {} }) {
+	let { copyrightHtml: r = "", footerClass: i = "", footerMainHtml: a = "", footerMenuHtml: o = "", footerHoursHtml: s = "", footerSidebarHtml: c = "", showNewsletter: l = !1, showFooter: f = !0, socialLinks: p = [] } = e, m = p.length ? p : [{
+		label: "YouTube",
+		url: "https://www.youtube.com/@jackfi"
+	}, {
+		label: "Facebook",
+		url: "https://www.facebook.com/jackfi.ro"
+	}];
+	return /* @__PURE__ */ n("div", {
 		className: "jackfi-footer-root",
-		children: [d ? /* @__PURE__ */ s("div", {
-			className: `group ${r}`,
-			id: "footer",
-			children: /* @__PURE__ */ c("div", {
-				className: "inner",
-				children: [
-					i ? /* @__PURE__ */ c("div", {
-						className: `jackfi-footer-fallback${u ? " has-newsletter" : ""}`,
-						children: [/* @__PURE__ */ s(l, { html: i }), u ? /* @__PURE__ */ s(f, { form: o }) : null]
-					}) : /* @__PURE__ */ s(p, {
-						newsletterForm: o,
-						showNewsletter: u
-					}),
-					a ? /* @__PURE__ */ s("div", {
-						className: "footer-sidebar",
-						children: /* @__PURE__ */ s(l, { html: a })
-					}) : null,
-					/* @__PURE__ */ s("div", { className: "clear" })
-				]
+		children: [
+			/* @__PURE__ */ n("div", {
+				className: "jackfi-footer-follow",
+				"aria-label": "Urmărește-ne pe rețelele sociale",
+				children: [/* @__PURE__ */ t("span", { children: "Urmărește-ne pe rețelele sociale" }), /* @__PURE__ */ t("div", {
+					className: "jackfi-footer-follow-links",
+					children: m.map((e, r) => /* @__PURE__ */ n("a", {
+						className: r === 0 ? "is-youtube" : "is-facebook",
+						href: e.url,
+						target: "_blank",
+						rel: "noreferrer",
+						"aria-label": e.label,
+						children: [/* @__PURE__ */ t("svg", {
+							viewBox: "0 0 24 24",
+							"aria-hidden": "true",
+							children: /* @__PURE__ */ t("path", { d: r === 0 ? "M21.6 7.2a2.9 2.9 0 0 0-2-2C17.9 4.7 12 4.7 12 4.7s-5.9 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 1.9 12a30 30 0 0 0 .5 4.8 2.9 2.9 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.9 2.9 0 0 0 2-2 30 30 0 0 0 .5-4.8 30 30 0 0 0-.5-4.8ZM10 15.6V8.4l6 3.6-6 3.6Z" : "M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z" })
+						}), e.label]
+					}, `${e.url}-${r}`))
+				})]
+			}),
+			f ? /* @__PURE__ */ t("div", {
+				className: `group ${i}`,
+				id: "footer",
+				children: /* @__PURE__ */ n("div", {
+					className: "inner",
+					children: [/* @__PURE__ */ t(d, {
+						menuHtml: o,
+						hoursHtml: s,
+						footerSidebarHtml: c
+					}), /* @__PURE__ */ t("div", { className: "clear" })]
+				})
+			}) : null,
+			/* @__PURE__ */ t("div", {
+				id: "copyright",
+				children: /* @__PURE__ */ t("div", {
+					className: "jackfi-footer-copyright",
+					children: /* @__PURE__ */ t(u, { html: r })
+				})
 			})
-		}) : null, /* @__PURE__ */ s("div", {
-			className: `group ${t}`,
-			id: "copyright",
-			children: /* @__PURE__ */ s("div", {
-				className: "inner group",
-				children: /* @__PURE__ */ s(l, { html: n })
-			})
-		})]
+		]
 	});
 }
-// jackfi-components/src/MobileDrawer.jsx
-function h({ children: e, id: n, open: r, onClose: i, title: a = "MENU" }) {
-	return t(() => {
-		if (!r) return;
+// src/MobileDrawer.jsx
+function p({ children: r, id: a, open: o, onClose: s, title: c = "MENU" }) {
+	return i(() => {
+		if (!o) return;
 		let e = document.body.style.overflow, t = (e) => {
-			e.key === "Escape" && i();
+			e.key === "Escape" && s();
 		};
 		return document.body.style.overflow = "hidden", document.addEventListener("keydown", t), () => {
 			document.body.style.overflow = e, document.removeEventListener("keydown", t);
 		};
-	}, [r, i]), /* @__PURE__ */ c(o, { children: [/* @__PURE__ */ s("button", {
-		"aria-label": `Close ${a.toLowerCase()}`,
+	}, [o, s]), /* @__PURE__ */ n(e, { children: [/* @__PURE__ */ t("button", {
+		"aria-label": `Close ${c.toLowerCase()}`,
 		className: "jackfi-drawer__backdrop",
-		onClick: i,
-		tabIndex: r ? 0 : -1,
+		onClick: s,
+		tabIndex: o ? 0 : -1,
 		type: "button"
-	}), /* @__PURE__ */ c("div", {
-		"aria-label": a,
-		"aria-modal": r ? "true" : void 0,
+	}), /* @__PURE__ */ n("div", {
+		"aria-label": c,
+		"aria-modal": o ? "true" : void 0,
 		className: "jackfi-drawer__panel sommerce-menu__panel",
-		id: n,
-		role: r ? "dialog" : void 0,
-		children: [/* @__PURE__ */ c("div", {
+		id: a,
+		role: o ? "dialog" : void 0,
+		children: [/* @__PURE__ */ n("div", {
 			className: "jackfi-drawer__header",
-			children: [/* @__PURE__ */ s("strong", { children: a }), /* @__PURE__ */ s("button", {
-				"aria-label": `Close ${a.toLowerCase()}`,
+			children: [/* @__PURE__ */ t("strong", { children: c }), /* @__PURE__ */ t("button", {
+				"aria-label": `Close ${c.toLowerCase()}`,
 				className: "jackfi-drawer__close",
-				onClick: i,
+				onClick: s,
 				type: "button",
 				children: "×"
 			})]
-		}), e]
+		}), r]
 	})] });
 }
-// jackfi-components/src/MobileNavbar.jsx
-function g(e = "") {
+// src/MobileNavbar.jsx
+function m(e = "") {
 	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes("producator");
 }
-function _(e = "") {
+function h(e = "") {
 	return e.replace(/^\s*-\s*/, "");
 }
-function v(e = "") {
+function g(e = "") {
 	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes("oferte speciale");
 }
-function y({ items: e, closeMenu: t }) {
-	let n = i(null), a = e?.length === 1 && e[0].children?.length ? e[0] : null, o = a?.label || "Branduri", l = (a?.children || e || []).filter((e) => e.image);
-	return r(() => {
-		let e = n.current, t = e?.closest(".is-producers-menu");
+function _({ items: e, closeMenu: r }) {
+	let i = s(null), a = e?.length === 1 && e[0].children?.length ? e[0] : null, c = a?.label || "Branduri", l = (a?.children || e || []).filter((e) => e.image);
+	return o(() => {
+		let e = i.current, t = e?.closest(".is-producers-menu");
 		if (!e || !t) return;
-		let r = () => {
+		let n = () => {
 			let n = t.getBoundingClientRect().left;
 			e.style.setProperty("--sommerce-producer-center", `${window.innerWidth / 2 - n}px`);
 		};
-		return r(), window.addEventListener("resize", r), () => window.removeEventListener("resize", r);
-	}, []), l.length ? /* @__PURE__ */ c("ul", {
+		return n(), window.addEventListener("resize", n), () => window.removeEventListener("resize", n);
+	}, []), l.length ? /* @__PURE__ */ n("ul", {
 		className: "sommerce-menu__list sommerce-menu__producer-grid",
 		"data-depth": "1",
-		ref: n,
-		children: [/* @__PURE__ */ s("li", {
+		ref: i,
+		children: [/* @__PURE__ */ t("li", {
 			className: "sommerce-menu__producer-heading",
-			children: o
-		}), l.map((e) => /* @__PURE__ */ s("li", {
+			children: c
+		}), l.map((e) => /* @__PURE__ */ t("li", {
 			className: "sommerce-menu__item",
-			children: /* @__PURE__ */ s("a", {
+			children: /* @__PURE__ */ t("a", {
 				"aria-label": e.label,
 				className: "sommerce-menu__link",
 				href: e.url,
-				onClick: t,
+				onClick: r,
 				title: e.label,
-				children: /* @__PURE__ */ s("img", {
-					alt: _(e.label),
+				children: /* @__PURE__ */ t("img", {
+					alt: h(e.label),
 					className: "sommerce-menu__brand-logo",
 					loading: "lazy",
 					src: e.image
@@ -339,283 +241,295 @@ function y({ items: e, closeMenu: t }) {
 		}, e.id ?? `${e.label}-${e.url}`))]
 	}) : null;
 }
-function b({ items: e, closeMenu: t, depth: n = 0, parentUrl: r = "" }) {
-	return e?.length ? /* @__PURE__ */ c("ul", {
+function v({ items: e, closeMenu: r, depth: i = 0, parentUrl: a = "" }) {
+	return e?.length ? /* @__PURE__ */ n("ul", {
 		className: "sommerce-menu__list",
-		"data-depth": n,
-		children: [n > 0 && r ? /* @__PURE__ */ s("li", {
+		"data-depth": i,
+		children: [i > 0 && a ? /* @__PURE__ */ t("li", {
 			className: "sommerce-menu__view-all",
-			children: /* @__PURE__ */ c("a", {
-				href: r,
-				onClick: t,
-				children: ["Vezi toate ", /* @__PURE__ */ s("span", {
+			children: /* @__PURE__ */ n("a", {
+				href: a,
+				onClick: r,
+				children: ["Vezi toate ", /* @__PURE__ */ t("span", {
 					"aria-hidden": "true",
 					children: "→"
 				})]
 			})
-		}) : null, e.map((e) => /* @__PURE__ */ s(w, {
-			closeMenu: t,
-			depth: n,
+		}) : null, e.map((e) => /* @__PURE__ */ t(S, {
+			closeMenu: r,
+			depth: i,
 			item: e
-		}, e.id ?? `${n}-${e.label}-${e.url}`))]
+		}, e.id ?? `${i}-${e.label}-${e.url}`))]
 	}) : null;
 }
-function x({ closeMenu: e, depth: t, hasChildren: n = !1, item: r, onParentClick: i }) {
-	let a = !t && v(r.label);
-	return /* @__PURE__ */ c("a", {
-		"aria-current": r.current ? "page" : void 0,
+function y({ closeMenu: e, depth: r, hasChildren: i = !1, item: a, onParentClick: o }) {
+	let s = !r && g(a.label);
+	return /* @__PURE__ */ n("a", {
+		"aria-current": a.current ? "page" : void 0,
 		className: "sommerce-menu__link",
-		href: r.url,
-		onClick: n ? i : e,
+		href: a.url,
+		onClick: i ? o : e,
 		children: [
-			a ? /* @__PURE__ */ c("svg", {
+			s ? /* @__PURE__ */ n("svg", {
 				"aria-hidden": "true",
 				className: "sommerce-menu__sale-icon",
 				viewBox: "0 0 24 24",
-				children: [/* @__PURE__ */ s("path", { d: "M2 14 14 2h8v8L10 22z" }), /* @__PURE__ */ s("circle", {
+				children: [/* @__PURE__ */ t("path", { d: "M2 14 14 2h8v8L10 22z" }), /* @__PURE__ */ t("circle", {
 					cx: "17.5",
 					cy: "6.5",
 					r: "1.3"
 				})]
 			}) : null,
-			/* @__PURE__ */ s("span", { children: _(r.label) }),
-			n ? /* @__PURE__ */ s("span", {
+			/* @__PURE__ */ t("span", { children: h(a.label) }),
+			i ? /* @__PURE__ */ t("span", {
 				"aria-hidden": "true",
-				className: `sommerce-menu__arrow sommerce-menu__link-arrow${t > 0 ? " is-sideways" : ""}`
+				className: `sommerce-menu__arrow sommerce-menu__link-arrow${r > 0 ? " is-sideways" : ""}`
 			}) : null
 		]
 	});
 }
-function S({ closeMenu: e, depth: t, item: n }) {
-	let [r, i] = a(!1), o = t === 0 && g(n.label);
-	return /* @__PURE__ */ c("li", {
-		className: `sommerce-menu__item has-children${n.current ? " is-current" : ""}${r ? " is-submenu-open" : ""}${o ? " is-producers-menu" : ""}`,
+function b({ closeMenu: e, depth: r, item: i }) {
+	let [a, o] = c(!1), s = r === 0 && m(i.label);
+	return /* @__PURE__ */ n("li", {
+		className: `sommerce-menu__item has-children${i.current ? " is-current" : ""}${a ? " is-submenu-open" : ""}${s ? " is-producers-menu" : ""}`,
 		children: [
-			/* @__PURE__ */ s(x, {
+			/* @__PURE__ */ t(y, {
 				closeMenu: e,
-				depth: t,
+				depth: r,
 				hasChildren: !0,
-				item: n,
+				item: i,
 				onParentClick: (t) => {
-					window.innerWidth <= 980 ? (t.preventDefault(), t.stopPropagation(), i((e) => !e)) : e();
+					window.innerWidth <= 980 ? (t.preventDefault(), t.stopPropagation(), o((e) => !e)) : e();
 				}
 			}),
-			/* @__PURE__ */ s("button", {
-				"aria-expanded": r,
-				"aria-label": `${r ? "Collapse" : "Expand"} ${n.label}`,
+			/* @__PURE__ */ t("button", {
+				"aria-expanded": a,
+				"aria-label": `${a ? "Collapse" : "Expand"} ${i.label}`,
 				className: "sommerce-menu__submenu-toggle",
-				onClick: () => i((e) => !e),
+				onClick: () => o((e) => !e),
 				type: "button",
-				children: /* @__PURE__ */ s("span", {
+				children: /* @__PURE__ */ t("span", {
 					"aria-hidden": "true",
 					className: "sommerce-menu__arrow"
 				})
 			}),
-			o ? /* @__PURE__ */ s(y, {
-				items: n.children,
+			s ? /* @__PURE__ */ t(_, {
+				items: i.children,
 				closeMenu: e
-			}) : /* @__PURE__ */ s(b, {
-				items: n.children,
+			}) : /* @__PURE__ */ t(v, {
+				items: i.children,
 				closeMenu: e,
-				depth: t + 1,
-				parentUrl: n.url
+				depth: r + 1,
+				parentUrl: i.url
 			})
 		]
 	});
 }
-function C({ closeMenu: e, depth: t, item: n }) {
-	return /* @__PURE__ */ s("li", {
-		className: `sommerce-menu__item${n.current ? " is-current" : ""}`,
-		children: /* @__PURE__ */ s(x, {
+function x({ closeMenu: e, depth: n, item: r }) {
+	return /* @__PURE__ */ t("li", {
+		className: `sommerce-menu__item${r.current ? " is-current" : ""}`,
+		children: /* @__PURE__ */ t(y, {
 			closeMenu: e,
-			depth: t,
-			item: n
+			depth: n,
+			item: r
 		})
 	});
 }
-function w(e) {
-	return e.item.children?.length ? /* @__PURE__ */ s(S, { ...e }) : /* @__PURE__ */ s(C, { ...e });
+function S(e) {
+	return e.item.children?.length ? /* @__PURE__ */ t(b, { ...e }) : /* @__PURE__ */ t(x, { ...e });
 }
-function T({ items: t, label: r = "Menu" }) {
-	let [i, o] = a(!1), l = n(), u = e(() => o(!1), []);
-	return /* @__PURE__ */ c("nav", {
-		"aria-label": r,
-		className: `sommerce-menu${i ? " is-open" : ""}`,
-		children: [/* @__PURE__ */ c("button", {
+function C({ items: e, label: i = "Menu" }) {
+	let [o, s] = c(!1), l = a(), u = r(() => s(!1), []);
+	return /* @__PURE__ */ n("nav", {
+		"aria-label": i,
+		className: `sommerce-menu${o ? " is-open" : ""}`,
+		children: [/* @__PURE__ */ n("button", {
 			"aria-controls": l,
-			"aria-expanded": i,
+			"aria-expanded": o,
 			className: "sommerce-menu__toggle",
-			onClick: () => o((e) => !e),
+			onClick: () => s((e) => !e),
 			type: "button",
-			children: [/* @__PURE__ */ c("span", {
+			children: [/* @__PURE__ */ n("span", {
 				"aria-hidden": "true",
 				className: "sommerce-menu__toggle-icon",
 				children: [
-					/* @__PURE__ */ s("i", {}),
-					/* @__PURE__ */ s("i", {}),
-					/* @__PURE__ */ s("i", {})
+					/* @__PURE__ */ t("i", {}),
+					/* @__PURE__ */ t("i", {}),
+					/* @__PURE__ */ t("i", {})
 				]
-			}), /* @__PURE__ */ s("span", { children: r })]
-		}), /* @__PURE__ */ s(h, {
+			}), /* @__PURE__ */ t("span", { children: i })]
+		}), /* @__PURE__ */ t(p, {
 			id: l,
 			onClose: u,
-			open: i,
+			open: o,
 			title: "MENU",
-			children: /* @__PURE__ */ s(b, {
-				items: t,
+			children: /* @__PURE__ */ t(v, {
+				items: e,
 				closeMenu: u
 			})
 		})]
 	});
 }
-// jackfi-components/src/Header.jsx
-function E(e) {
+// src/HeaderMarkup.jsx
+function w(e) {
 	if (e.icon && e.icon !== "lock") return e.icon;
 	if (e.icon === "lock") return /login/i.test(e.label) ? "login" : "logout";
 	let t = e.label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 	return t.includes("logout") || t.includes("deconect") ? "logout" : t.includes("login") || t.includes("autentif") ? "login" : t.includes("showroom") ? "showroom" : t.includes("contact") ? "contact" : t.includes("cum cumpar") ? "how-to-buy" : "";
 }
-function D({ name: e }) {
-	return e ? /* @__PURE__ */ s("svg", {
+function T({ name: r }) {
+	return r ? /* @__PURE__ */ t("svg", {
 		"aria-hidden": "true",
 		className: "sommerce-header__utility-icon",
 		fill: "none",
 		viewBox: "0 0 24 24",
-		children: /* @__PURE__ */ s("g", {
+		children: /* @__PURE__ */ t("g", {
 			stroke: "currentColor",
 			strokeLinecap: "round",
 			strokeLinejoin: "round",
 			strokeWidth: "1.7",
 			children: {
-				login: /* @__PURE__ */ c(o, { children: [/* @__PURE__ */ s("path", { d: "M10 5V3h8v18h-8v-2" }), /* @__PURE__ */ s("path", { d: "m3 12 4-4m-4 4 4 4m-4-4h11" })] }),
-				logout: /* @__PURE__ */ c(o, { children: [/* @__PURE__ */ s("path", { d: "M14 5V3H6v18h8v-2" }), /* @__PURE__ */ s("path", { d: "m21 12-4-4m4 4-4 4m4-4H10" })] }),
-				showroom: /* @__PURE__ */ c(o, { children: [
-					/* @__PURE__ */ s("path", { d: "M4 10h16l-2-6H6l-2 6Z" }),
-					/* @__PURE__ */ s("path", { d: "M5 10v10h14V10M9 20v-6h6v6" }),
-					/* @__PURE__ */ s("path", { d: "M4 10c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0" })
+				login: /* @__PURE__ */ n(e, { children: [/* @__PURE__ */ t("path", { d: "M10 5V3h8v18h-8v-2" }), /* @__PURE__ */ t("path", { d: "m3 12 4-4m-4 4 4 4m-4-4h11" })] }),
+				logout: /* @__PURE__ */ n(e, { children: [/* @__PURE__ */ t("path", { d: "M14 5V3H6v18h8v-2" }), /* @__PURE__ */ t("path", { d: "m21 12-4-4m4 4-4 4m4-4H10" })] }),
+				showroom: /* @__PURE__ */ n(e, { children: [
+					/* @__PURE__ */ t("path", { d: "M4 10h16l-2-6H6l-2 6Z" }),
+					/* @__PURE__ */ t("path", { d: "M5 10v10h14V10M9 20v-6h6v6" }),
+					/* @__PURE__ */ t("path", { d: "M4 10c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0" })
 				] }),
-				contact: /* @__PURE__ */ c(o, { children: [/* @__PURE__ */ s("path", { d: "M3 5h18v14H3z" }), /* @__PURE__ */ s("path", { d: "m3 6 9 7 9-7" })] }),
-				"how-to-buy": /* @__PURE__ */ c(o, { children: [
-					/* @__PURE__ */ s("path", { d: "M4 5h2l2 10h9l2-7H7" }),
-					/* @__PURE__ */ s("circle", {
+				contact: /* @__PURE__ */ n(e, { children: [/* @__PURE__ */ t("path", { d: "M3 5h18v14H3z" }), /* @__PURE__ */ t("path", { d: "m3 6 9 7 9-7" })] }),
+				"how-to-buy": /* @__PURE__ */ n(e, { children: [
+					/* @__PURE__ */ t("path", { d: "M4 5h2l2 10h9l2-7H7" }),
+					/* @__PURE__ */ t("circle", {
 						cx: "10",
 						cy: "19",
 						r: "1"
 					}),
-					/* @__PURE__ */ s("circle", {
+					/* @__PURE__ */ t("circle", {
 						cx: "17",
 						cy: "19",
 						r: "1"
 					}),
-					/* @__PURE__ */ s("path", { d: "M14 3a3 3 0 0 1 0 5c-1 .5-1 1-1 2m0 2h.01" })
+					/* @__PURE__ */ t("path", { d: "M14 3a3 3 0 0 1 0 5c-1 .5-1 1-1 2m0 2h.01" })
 				] })
-			}[e]
+			}[r]
 		})
 	}) : null;
 }
-function O({ data: e = {} }) {
-	let { siteName: t = "Jack-fi", homeUrl: n = "/", logoUrl: r = "", description: i = "", utilityItems: a = [], searchAction: o = "/", cart: l = null, menuItems: u = [] } = e;
-	return /* @__PURE__ */ s("div", {
-		className: "sommerce-header sommerce-header--modern",
-		children: /* @__PURE__ */ s("div", {
+function E({ data: e = {}, modifier: r = "" }) {
+	let { siteName: i = "Jack-fi", homeUrl: a = "/", logoUrl: o = "", description: s = "", utilityItems: c = [], searchAction: l = "/", cart: u = null, menuItems: d = [], mobileMenuItems: f = d } = e, p = r.includes("mobile") ? f : d;
+	return /* @__PURE__ */ t("div", {
+		className: `sommerce-header ${r}`.trim(),
+		children: /* @__PURE__ */ t("div", {
 			className: "sommerce-header__container",
-			children: /* @__PURE__ */ c("div", {
+			children: /* @__PURE__ */ n("div", {
 				className: "sommerce-header__inner",
 				children: [
-					/* @__PURE__ */ s("nav", {
+					/* @__PURE__ */ t("nav", {
 						"aria-label": "Utility navigation",
 						className: "sommerce-header__utility",
-						children: a.map((e) => {
-							let t = E(e);
-							return /* @__PURE__ */ c("a", {
-								className: t ? `has-icon is-${t}` : "",
+						children: c.map((e) => {
+							let r = w(e);
+							return /* @__PURE__ */ n("a", {
+								className: r ? `has-icon is-${r}` : "",
 								href: e.url,
-								children: [/* @__PURE__ */ s(D, { name: t }), e.label]
+								children: [/* @__PURE__ */ t(T, { name: r }), e.label]
 							}, `${e.label}-${e.url}`);
 						})
 					}),
-					/* @__PURE__ */ c("div", {
+					/* @__PURE__ */ n("div", {
 						className: "sommerce-header__middle",
 						children: [
-							/* @__PURE__ */ c("a", {
+							/* @__PURE__ */ n("a", {
 								className: "sommerce-header__logo",
-								href: n,
-								title: t,
-								children: [r ? /* @__PURE__ */ s("img", {
-									alt: `${t} logo`,
-									src: r
-								}) : /* @__PURE__ */ s("span", { children: t }), i && /* @__PURE__ */ s("small", { children: i })]
+								href: a,
+								title: i,
+								children: [o ? /* @__PURE__ */ t("img", {
+									alt: `${i} logo`,
+									src: o
+								}) : /* @__PURE__ */ t("span", { children: i }), s && /* @__PURE__ */ t("small", { children: s })]
 							}),
-							/* @__PURE__ */ c("form", {
-								action: o,
+							/* @__PURE__ */ n("form", {
+								action: l,
 								className: "sommerce-header__search",
 								method: "get",
 								role: "search",
 								children: [
-									/* @__PURE__ */ s("label", {
+									/* @__PURE__ */ t("label", {
 										className: "screen-reader-text",
 										htmlFor: "sommerce-header-search",
 										children: "Search"
 									}),
-									/* @__PURE__ */ s("input", {
+									/* @__PURE__ */ t("input", {
 										id: "sommerce-header-search",
 										name: "s",
 										placeholder: "Caută produse sau branduri...",
 										type: "search"
 									}),
-									/* @__PURE__ */ s("button", {
+									/* @__PURE__ */ t("input", {
+										name: "post_type",
+										type: "hidden",
+										value: "product"
+									}),
+									/* @__PURE__ */ t("button", {
 										"aria-label": "Caută",
 										type: "submit",
-										children: /* @__PURE__ */ c("svg", {
+										children: /* @__PURE__ */ n("svg", {
 											"aria-hidden": "true",
 											className: "sommerce-header__search-icon",
 											viewBox: "0 0 24 24",
-											children: [/* @__PURE__ */ s("circle", {
+											children: [/* @__PURE__ */ t("circle", {
 												cx: "10",
 												cy: "10",
 												r: "7.5"
-											}), /* @__PURE__ */ s("path", { d: "m16 16 6 6" })]
+											}), /* @__PURE__ */ t("path", { d: "m16 16 6 6" })]
 										})
 									})
 								]
 							}),
-							l && /* @__PURE__ */ c("a", {
+							u && /* @__PURE__ */ n("a", {
 								className: "sommerce-header__cart",
-								href: l.url,
-								children: [/* @__PURE__ */ c("span", {
-									className: "sommerce-header__cart-icon-wrap",
-									children: [/* @__PURE__ */ c("svg", {
-										"aria-hidden": "true",
-										className: "sommerce-header__cart-icon",
-										viewBox: "0 0 24 24",
-										children: [
-											/* @__PURE__ */ s("path", { d: "M1 3h3l3 13h13l2-10H5" }),
-											/* @__PURE__ */ s("circle", {
-												cx: "9",
-												cy: "20",
-												r: "1.5"
-											}),
-											/* @__PURE__ */ s("circle", {
-												cx: "18",
-												cy: "20",
-												r: "1.5"
-											})
-										]
-									}), l.count ? /* @__PURE__ */ s("b", {
-										className: "sommerce-header__cart-count",
-										children: l.count
-									}) : null]
-								}), /* @__PURE__ */ c("span", {
-									className: "sommerce-header__cart-copy",
-									children: [/* @__PURE__ */ s("small", { children: "Coșul meu" }), /* @__PURE__ */ s("strong", { children: l.total })]
-								})]
+								href: u.url,
+								children: [
+									/* @__PURE__ */ n("span", {
+										className: "sommerce-header__cart-icon-wrap",
+										children: [/* @__PURE__ */ n("svg", {
+											"aria-hidden": "true",
+											className: "sommerce-header__cart-icon",
+											viewBox: "0 0 24 24",
+											children: [
+												/* @__PURE__ */ t("path", { d: "M1 3h3l3 13h13l2-10H5" }),
+												/* @__PURE__ */ t("circle", {
+													cx: "9",
+													cy: "20",
+													r: "1.5"
+												}),
+												/* @__PURE__ */ t("circle", {
+													cx: "18",
+													cy: "20",
+													r: "1.5"
+												})
+											]
+										}), u.count ? /* @__PURE__ */ t("b", {
+											className: "sommerce-header__cart-count",
+											children: u.count
+										}) : null]
+									}),
+									/* @__PURE__ */ n("span", {
+										className: "sommerce-header__cart-copy",
+										children: [/* @__PURE__ */ t("small", { children: "Coșul meu" }), /* @__PURE__ */ t("strong", { children: u.total })]
+									}),
+									/* @__PURE__ */ t("span", {
+										className: "sommerce-header__cart-mobile-summary",
+										children: u.total
+									})
+								]
 							})
 						]
 					}),
-					/* @__PURE__ */ s("div", {
+					/* @__PURE__ */ t("div", {
 						className: "sommerce-header__menu",
-						children: /* @__PURE__ */ s(T, {
-							items: u,
+						children: /* @__PURE__ */ t(C, {
+							items: p,
 							label: "MENU"
 						})
 					})
@@ -624,59 +538,81 @@ function O({ data: e = {} }) {
 		})
 	});
 }
-// jackfi-components/src/ProductCard.jsx
-function k(e) {
+// src/HeaderDesktop.jsx
+function D({ data: e }) {
+	return /* @__PURE__ */ t(E, {
+		data: e,
+		modifier: "sommerce-header--modern"
+	});
+}
+// src/HeaderMobile.jsx
+function O({ data: e }) {
+	return /* @__PURE__ */ t(E, {
+		data: e,
+		modifier: "sommerce-header--mobile"
+	});
+}
+// src/Header.jsx
+function k({ data: e = {} }) {
+	let [n, r] = c(() => typeof window < "u" && window.matchMedia("(min-width: 981px)").matches);
+	return i(() => {
+		let e = window.matchMedia("(min-width: 981px)"), t = (e) => r(e.matches);
+		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
+	}, []), t(n ? D : O, { data: e });
+}
+// src/ProductCard.jsx
+function A(e) {
 	return e.replace(/pre(?:ț|t)ul\s+ini(?:ț|t)ial\s+a\s+fost\s*:?/gi, "").replace(/pre(?:ț|t)ul\s+curent\s+este\s*:?/gi, "").replace(/\s*interval\s+de\s+pre(?:ț|t)uri\s*:\s*[\d.,]+\s*lei\s*p(?:â|a)na\s+la\s*[\d.,]+\s*lei/gi, "").replace(/(\d{4,}(?:[.,]\d+)?)\s*(?:lei\s*)?[-–—]\s*\d{4,}(?:[.,]\d+)?(\s*lei)?/gi, "$1$2").replace(/\b\d{4,}(?:[.,]\d+)?\b/g, (e) => {
 		let t = /^\d{1,3}(?:\.\d{3})+$/.test(e) ? e.replace(/\./g, "") : e.replace(",", "."), n = Number(t);
 		return Number.isFinite(n) ? n.toLocaleString("ro-RO") : e;
 	});
 }
-function A(e) {
+function j(e) {
 	let t = document.createElement("textarea");
 	return t.innerHTML = e, t.value;
 }
-function j(e) {
-	return A(k(e.replace(/<[^>]+>/g, " ").replace(/.*?interval\s+de\s+pre(?:ț|t)uri.*?:\s*[\d.,]+\s*lei\s*p(?:â|a)na\s+la\s*[\d.,]+\s*lei.*/i, "")).replace(/\s+/g, " ").trim());
-}
 function M(e) {
-	let t = k(e), n = t.match(/<del[^>]*>([\s\S]*?)<\/del>/i), r = t.match(/<ins[^>]*>([\s\S]*?)<\/ins>/i);
-	if (n || r) return /* @__PURE__ */ c(o, { children: [n && /* @__PURE__ */ s("del", { children: j(n[1]) }), r && /* @__PURE__ */ s("ins", { children: j(r[1]) })] });
-	let i = t.replace(/<[^>]+>/g, " ");
-	if (/interval\s+de\s+pre(?:ț|t)uri|p(?:â|a)na\s+la/i.test(i)) {
-		let e = i.match(/\d{1,3}(?:[.\s]\d{3})*(?:[.,]\d+)?/);
+	return j(A(e.replace(/<[^>]+>/g, " ").replace(/.*?interval\s+de\s+pre(?:ț|t)uri.*?:\s*[\d.,]+\s*lei\s*p(?:â|a)na\s+la\s*[\d.,]+\s*lei.*/i, "")).replace(/\s+/g, " ").trim());
+}
+function N(r) {
+	let i = A(r), a = i.match(/<del[^>]*>([\s\S]*?)<\/del>/i), o = i.match(/<ins[^>]*>([\s\S]*?)<\/ins>/i);
+	if (a || o) return /* @__PURE__ */ n(e, { children: [a && /* @__PURE__ */ t("del", { children: M(a[1]) }), o && /* @__PURE__ */ t("ins", { children: M(o[1]) })] });
+	let s = i.replace(/<[^>]+>/g, " ");
+	if (/interval\s+de\s+pre(?:ț|t)uri|p(?:â|a)na\s+la/i.test(s)) {
+		let e = s.match(/\d{1,3}(?:[.\s]\d{3})*(?:[.,]\d+)?/);
 		if (e) return `${e[0]} lei`;
 	}
-	return j(t);
+	return M(i);
 }
-function N({ data: e = {} }) {
-	let { image: t = "", imageAlt: n = "", images: r = [], gallery: i = [], title: a = "", price: o = "", priceHtml: l = "", rating: u = 0, ratingCount: d = 0, ratingHtml: f = "", url: p = "#", detailsUrl: m = p, optionsUrl: h = p, optionsLabel: g = "Opțiuni" } = e, _ = (Array.isArray(r) && r.length ? r : Array.isArray(i) && i.length ? i : t ? [t] : []).map((e) => typeof e == "string" ? { src: e } : e).filter((e) => e?.src || e?.url || e?.image), v = _[0], y = v?.src || v?.url || v?.image, b = v?.alt || n || a;
-	return /* @__PURE__ */ c("article", {
+function P({ data: e = {} }) {
+	let { image: r = "", imageAlt: i = "", images: a = [], gallery: o = [], title: s = "", price: c = "", priceHtml: l = "", rating: u = 0, ratingCount: d = 0, ratingHtml: f = "", url: p = "#", detailsUrl: m = p, optionsUrl: h = p, optionsLabel: g = "Opțiuni" } = e, _ = (Array.isArray(a) && a.length ? a : Array.isArray(o) && o.length ? o : r ? [r] : []).map((e) => typeof e == "string" ? { src: e } : e).filter((e) => e?.src || e?.url || e?.image), v = _[0], y = v?.src || v?.url || v?.image, b = v?.alt || i || s;
+	return /* @__PURE__ */ n("article", {
 		className: `jackfi-product-card${d > 0 || u > 0 || f ? " has-reviews" : ""}`,
 		children: [
-			_.length > 0 && /* @__PURE__ */ s("a", {
+			_.length > 0 && /* @__PURE__ */ t("a", {
 				className: "jackfi-product-card__image-link",
 				href: p,
-				children: /* @__PURE__ */ s("img", {
+				children: /* @__PURE__ */ t("img", {
 					className: "jackfi-product-card__image",
 					src: y,
 					alt: b
 				})
 			}),
-			/* @__PURE__ */ s("h2", {
+			/* @__PURE__ */ t("h2", {
 				className: "jackfi-product-card__title",
-				children: /* @__PURE__ */ s("a", {
+				children: /* @__PURE__ */ t("a", {
 					href: p,
-					children: a
+					children: s
 				})
 			}),
-			(l || o) && /* @__PURE__ */ s("div", {
+			(l || c) && /* @__PURE__ */ t("div", {
 				className: "jackfi-product-card__price",
-				children: l ? /* @__PURE__ */ s("span", { children: M(l) }) : o
+				children: l ? /* @__PURE__ */ t("span", { children: N(l) }) : c
 			}),
-			(f || d > 0 || u > 0) && /* @__PURE__ */ c("div", {
+			(f || d > 0 || u > 0) && /* @__PURE__ */ n("div", {
 				className: "jackfi-product-card__rating",
 				"aria-label": `${u || 5} out of 5 stars`,
-				children: [f ? /* @__PURE__ */ s("span", { dangerouslySetInnerHTML: { __html: f } }) : "★★★★★", d > 0 && /* @__PURE__ */ c("span", {
+				children: [f ? /* @__PURE__ */ t("span", { dangerouslySetInnerHTML: { __html: f } }) : "★★★★★", d > 0 && /* @__PURE__ */ n("span", {
 					className: "jackfi-product-card__review-count",
 					children: [
 						"(",
@@ -685,13 +621,13 @@ function N({ data: e = {} }) {
 					]
 				})]
 			}),
-			/* @__PURE__ */ c("div", {
+			/* @__PURE__ */ n("div", {
 				className: "jackfi-product-card__actions",
-				children: [/* @__PURE__ */ s("a", {
+				children: [/* @__PURE__ */ t("a", {
 					className: "jackfi-product-card__details",
 					href: m,
 					children: "DETALII"
-				}), /* @__PURE__ */ s("a", {
+				}), /* @__PURE__ */ t("a", {
 					className: "jackfi-product-card__options",
 					href: h,
 					children: g
@@ -700,4 +636,4 @@ function N({ data: e = {} }) {
 		]
 	});
 }
-export { m as Footer, O as Header, T as Menu, T as MobileNavbar, h as MobileDrawer, N as ProductCard };
+export { f as Footer, k as Header, C as Menu, C as MobileNavbar, p as MobileDrawer, P as ProductCard };

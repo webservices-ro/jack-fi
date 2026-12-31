@@ -774,6 +774,18 @@
     max-height: 52px !important;
     max-width: 100% !important;
     width: 100% !important;
+    transition: transform 180ms ease, filter 180ms ease;
+  }
+  .sommerce-menu__item.is-producers-menu
+    > .sommerce-menu__producer-grid
+    > .sommerce-menu__item
+    > .sommerce-menu__link:hover .sommerce-menu__brand-logo,
+  .sommerce-menu__item.is-producers-menu
+    > .sommerce-menu__producer-grid
+    > .sommerce-menu__item
+    > .sommerce-menu__link:focus-visible .sommerce-menu__brand-logo {
+    filter: brightness(1.2);
+    transform: scale(1.06);
   }
 }
 
